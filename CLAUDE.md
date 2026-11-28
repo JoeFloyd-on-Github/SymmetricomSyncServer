@@ -18,9 +18,12 @@ reference system.
 
 ## Receivers
 - Original (failed): Furuno **GT-8036** (GT-8031 + MSP430 Motorola emulation;
-  "Pentar SA101" carrier). Base 2003-02-02, wrapped 2022-09-18. The owner
+  "Pentar SA101" carrier). Base 2003-02-02, wrapped 2022-09-18 (Furuno
+  SE18-100-034-02). The owner
   still has it for bench tests.
-- Installed now: Furuno **GT-8736** (drop-in, reported rollover 2032).
+- Installed now: Furuno **GT-8736** (drop-in). Window 2012-12-30 →
+  **2032-08-15** per Furuno SE18-100-034-02; it fails again after that
+  date on the next power cycle unless a `@@Gb` date hint is added.
 
 ## System architecture (confirmed 2026-11-28)
 M12 GPS receiver → HC12 microcontroller (`/var/hc12/ChronosHc12.sx`) →

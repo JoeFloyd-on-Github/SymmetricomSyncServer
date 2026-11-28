@@ -52,6 +52,13 @@ Evidence chain:
    ZDA date-setting route (valid to 2079).
    The exact model is to be read from the label (GT-8031 / GT-8031H /
    GT-8031F).
+1b. **Confirmed (Furuno primary source, SE18-100-034-02 rev 2,
+   2022-03-01):** GT-80/GO-80/**GT-8031** and **GT-8036**/GT-8037 have an
+   internal rollover on **2022-09-18 (week 2228)**, after which they output
+   dates from **2003-02-02**. The GT-8036 accepts the Motorola **`@@Gb`**
+   date command (valid to 2079) to re-centre its window. A receiver that is
+   power-cycled without backup date and without a preset gives a wrong date.
+   (`docs/datasheets/furuno-week-rollover-SE18-100-034.md`)
 2. **Confirmed (vendor notice, cited):** Microchip notice 098-50620-110
    (2022-07-28) and FSB 098-50620-106 (2022-08-01) cover S200/S250/S300/S350
    units from about 2007 onward with the Furuno receiver: a date change on
@@ -71,7 +78,8 @@ Evidence chain:
    fixed the date (Verbeure 2024-08-18).
 6. **Confirmed (owner):** replacing only the receiver fixed the unit (same
    HC12 and Linux firmware). **The replacement is a Furuno GT-8736 (owner
-   confirmed 2026-11-28)**, reported rollover 2032, which "restores
+   confirmed 2026-11-28)**. Furuno lists its window as 2012-12-30 →
+   **2032-08-15** (week 2745), which "restores
    full operation" in S300/S350 (`community/eevblog/s200-gps-lock-question.md`).
 
 Still to confirm:
@@ -89,6 +97,14 @@ The iLotus M12M variant (Goshay adaptor) has its own rollover on
 **2024-08-17** (base 2005-01-01; Synergy/iLotus 2019). That's documented in
 `docs/datasheets/m12m-1024-week-rollover.md` and still relevant to M12M
 units, but **not** to this unit's original receiver.
+
+## Outlook for the installed GT-8736 (confirmed from Furuno SE18-100-034-02)
+- It outputs correct dates until **2032-08-15**. After that, the first
+  restart or power cycle without retained date will bring the same failure
+  back, because the S350's HC12 still sends no date hint.
+- The GT-8736 accepts `@@Gb` in M12 mode (to 2099). The same fixes would
+  extend it: an HCS12 firmware patch, or an interposer that sends `@@Gb`
+  after the host's init.
 
 ## Why it may have looked like a *leap second* error (hypotheses)
 The owner reports the failure as a "GPS leap second / week rollover" error.

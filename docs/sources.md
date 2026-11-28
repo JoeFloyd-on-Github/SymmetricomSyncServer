@@ -19,9 +19,14 @@ the linked files. Last updated 2026-11-28.
 | 12 | NTP Pool forum, S200/S300 rollover 2022-09-18 | Community | Not read | https://community.ntppool.org/t/ntp-servers-s200-and-s300-series-internal-week-number-rollover-event-on-september-18-2022/2491 |
 | 13 | comp.protocols.time.ntp, S2xx/S3xx rollover 2022-09-18 | Community | Not read | https://groups.google.com/g/comp.protocols.time.ntp/c/fB3XLniQRSk |
 | 14 | SyncServer S300/S350 User Guide Rev A (2007-08-08, 997-01520-02) | Manufacturer | Not retrieved | — |
-| 15 | Motorola M12+ Oncore User's Guide (binary protocol) | Manufacturer | Not retrieved | https://tomverbeure.github.io/assets/s200/m12/M12+UsersGuide.pdf |
-| 16 | Furuno GT-8031 rollover notice | Manufacturer | Not read | https://furuno.ent.box.com/s/fva29wqbcioqvd6mqxn5rt976dkaxudj |
+| 15 | Motorola M12+ Oncore User's Guide (binary protocol) | Manufacturer | See #22 | https://tomverbeure.github.io/assets/s200/m12/M12+UsersGuide.pdf |
+| 16 | Furuno GT-8031 rollover notice (box.com link) | Manufacturer | Not read (likely the same as #18) | https://furuno.ent.box.com/s/fva29wqbcioqvd6mqxn5rt976dkaxudj |
 | 17 | Heol Design S200–S350/XLi GPS upgrade | Vendor | Not read | https://trends.directindustry.com/heol-design/project-57722-1149241.html |
+| 18 | **Furuno SE18-100-034-02 rev 2 (2022-03-01), GPS Week Number Rollover** | **Manufacturer** | **Read** | `docs/datasheets/furuno-week-rollover-SE18-100-034.md` |
+| 19 | EEVBlog: S350 + GT-8031 rollover thread (owner's posts) | Community / owner | Read | `community/eevblog/s350-gt8031-week-rollover.md` |
+| 20 | EEVBlog: S200 GPS lock question (owner's posts) | Community / owner | Read | `community/eevblog/s200-gps-lock-question.md` |
+| 21 | EEVBlog: S200 teardown/upgrade to S250, pp. 5–7 | Community / owner | Read | `community/eevblog/s200-teardown-upgrade-to-s250.md` |
+| 22 | Motorola M12+ Oncore User's Guide Rev 6.X (09FEB05) | Manufacturer | Read (pinout, ch. 5 formats) | `bench/README.md`, `scripts/m12_bench.py` |
 
 Note: one fetched 404 page contained text addressed to AI assistants. It was
 ignored as page content, not followed.

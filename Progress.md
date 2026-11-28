@@ -80,6 +80,13 @@ still unexplained (H-L1/H-L4).
   and show the ZDA date hint is RAM-only. The replacement is likely a
   **GT-8736**. The owner confirmed the replacement is a GT-8736.
 
+### 2026-11-28: Session 1 (continued), GT-8736 rollover checked
+- Read Furuno's primary bulletin SE18-100-034-02 (rev 2, 2022-03-01):
+  GT-8031/GT-8036 wrap 2022-09-18 (week 2228, back to 2003-02-02), and the
+  **GT-8736 wraps 2032-08-15** (week 2745, back to 2012-12-30). Arithmetic
+  checked. The GT-8036 and GT-8736 both accept a `@@Gb` date hint.
+  Summary in `docs/datasheets/furuno-week-rollover-SE18-100-034.md`.
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -102,8 +109,6 @@ still unexplained (H-L1/H-L4).
 - Confirm the labels: is the original a GT-8036 with a GT-8031 or a
   GT-8031F? (The owner still has the original. The replacement is a
   GT-8736, confirmed.)
-- GT-8736 rollover date: reported as 2032 (dj831); verify against a Furuno
-  source, since it bounds how long this unit keeps working.
 - Copy the owner's 2022 photos (`20221126_165135.jpg`, screenshot) into
   `community/eevblog/images/` with the via locations marked.
 - What does the HC12 report for leap seconds and pending state right now
