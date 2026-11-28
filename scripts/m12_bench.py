@@ -99,8 +99,11 @@ def cmd_time(ser, a):
     ser.write(frame(b"Gb" + b"\xff" * 10))
     p = read_msg(ser, b"Gb")
     mo, d, yy, h, mi, s, sg, gh, gm = struct.unpack(">BBHBBBBBB", p)
-    t = dt.datetime(yy, mo, d, h, mi, s, tzinfo=dt.timezone.utc)
-    print(f"@@Gb receiver date/time: {describe_date(t)}  GMT offset {'-' if sg else '+'}{gh:02d}:{gm:02d}")
+    try:
+        ds = describe_date(dt.datetime(yy, mo, d, h, mi, s, tzinfo=dt.timezone.utc))
+    except ValueError:
+        ds = f"INVALID date fields yy={yy} mo={mo} d={d} (raw {p[0:4].hex(' ')}); time {h:02d}:{mi:02d}:{s:02d}"
+    print(f"@@Gb receiver date/time: {ds}  GMT offset {'-' if sg else '+'}{gh:02d}:{gm:02d}")
 
 
 def decode_ha(p):
@@ -118,7 +121,9 @@ def decode_ha(p):
         t = dt.datetime(yy, mo, d, h, mi, min(s, 59), tzinfo=dt.timezone.utc)
         ds = describe_date(t)
     except ValueError:
-        ds = f"invalid date {yy}-{mo}-{d} {h}:{mi}:{s}"
+        # Seen by the owner on the GT-8031/SA101 after its 2022-09-18 rollover: time OK, date zeroed.
+        ds = (f"INVALID date fields yy={yy} mo={mo} d={d} (raw {p[0:4].hex(' ')}); "
+              f"time {h:02d}:{mi:02d}:{s:02d}.{ns:09d}")
     return ds, f"{fixmode}; vis {vis} trk {trk}; antenna {ant}; {' '.join(flags) or '-'}; {utc_s}"
 
 

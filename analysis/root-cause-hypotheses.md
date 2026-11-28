@@ -12,8 +12,9 @@ Motorola `@@` binary so the board drops into the M12 slot.
 
 The GT-8031 resolves the 10-bit GPS week against an **internal base date of
 2003-02-02**, so it **wrapped on 2022-09-18** (2003-02-02 + 7168 days,
-checked). Since then it reports dates 1024 weeks in the past (today it would
-say about 2007-04-14). Nothing upstream corrects this:
+checked). After the wrap the module's date is wrong (1024 weeks back, or flagged
+invalid), and the MSP430 emulation then sends **zeroed date fields** in
+`@@Ha`. The owner observed this directly; the time of day stays correct. Nothing upstream corrects this:
 - the MSP430 passes the module's date through as Motorola messages, and
 - the S350's HC12 firmware never sends a date hint (`@@Gb`) at startup.
 
@@ -29,6 +30,13 @@ GT-8031 (Furuno NMEA/binary, base 2003-02-02)
 ```
 
 Evidence chain:
+0. **Confirmed (owner, first-hand, EEVBlog reply #118, 2022-11-17):** on a
+   SyncServer with the original Furuno board, the decoded `@@Ha` messages
+   carried the **correct time of day but zeroed or invalid date fields**
+   ("too many zeros"), and the unit wouldn't accept GPS time or date. So the
+   host doesn't receive a 1024-week-old date; it receives **no valid date**.
+   (Observed on the owner's S200s; same receiver and adaptor family.) See
+   `community/eevblog/s200-teardown-upgrade-to-s250.md`.
 1. **Confirmed (owner):** the original receiver is a Furuno GT-type board.
    The exact model is to be read from the label (GT-8031 / GT-8031H /
    GT-8031F).
@@ -54,8 +62,10 @@ Evidence chain:
 
 Still to confirm:
 - The exact GT model and the adaptor board (photo or label).
-- On the bench: the reported date is about 1024 weeks behind, and a `@@Gb`
-  date hint fixes it until the next power cycle.
+- On the bench: `@@Ha` shows zeroed or invalid date fields (or a date 1024
+  weeks back), and a `@@Gb` date hint fixes it until the next power cycle.
+- The exact Furuno model: the owner's 2022 post says "GT-8036"; others say
+  GT-8031/8031F. Read the label.
 - When the unit first failed (expected on or after 2022-09-18).
 - The replacement receiver's identity.
 - The owner's EEVBlog posts on tapping the Motorola-side data at the M12

@@ -86,9 +86,11 @@ python3 scripts/m12_bench.py /dev/ttyUSB0 utc     # @@Co: dtLS, WN_LSF, DN, dtLS
 python3 scripts/m12_bench.py /dev/ttyUSB0 leap    # @@Bj
 python3 scripts/m12_bench.py /dev/ttyUSB0 utcoff  # @@Bo
 ```
-**Expected if the root cause is right:** satellites tracked and a fix, but
-a date of **about 2007-04** (today − 1024 weeks; 2026-11-28 → 2007-04-14),
-flagged by the script as the wrong epoch.
+**Expected if the root cause is right:** satellites tracked and the time of
+day correct, but **zeroed or invalid date fields** in `@@Ha`. The owner saw
+this on the same board family in 2022 (EEVBlog #118), and the script prints
+the raw date bytes. A less likely alternative is a date **about 1024 weeks
+back** (2026-11-28 → 2007-04-14), which the script flags as the wrong epoch.
 
 **C. Date hint, then re-check:** (Verbeure found the hint only took when
 sent *after* the init messages, not straight after `@@Cf`) this changes the receiver's RAM/RTC, so it
@@ -97,7 +99,8 @@ needs `--yes`:
 python3 scripts/m12_bench.py /dev/ttyUSB0 sethint "$(date -u +%F)" "$(date -u +%T)" --yes
 python3 scripts/m12_bench.py /dev/ttyUSB0 watch
 ```
-**Expected:** the date corrects to today once it has time from a satellite.
+**Expected:** the date becomes valid (today) once the module has time from
+a satellite.
 Power-cycle it and the wrong date should come back, which proves the fault
 is the epoch and not a dead receiver.
 

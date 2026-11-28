@@ -63,9 +63,13 @@ still unexplained (H-L1/H-L4).
 - Bench procedure revised for the SA101: measure the S350 header's supply
   and the TxD idle level first, because the adaptor's levels aren't
   documented.
-- The owner has posted on EEVBlog about decoding the Motorola time and date
-  data via vias on the board. **Need the thread link(s) or forum handle** to
-  summarise them in `community/eevblog/`.
+- The owner (EEVBlog user **JoeFloyd**) supplied their thread. Summarised in
+  `community/eevblog/s200-teardown-upgrade-to-s250.md`. Key first-hand fact
+  (reply #118, 2022-11-17): with the original Furuno board, `@@Ha` had the
+  correct time but **zeroed date fields**. The bench expectation and the
+  analysis were updated, and the script now prints raw bytes for an invalid
+  date. The via locations and tapping method weren't in the pages read
+  (pages 5–7); they may be in other posts.
 
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
@@ -107,7 +111,9 @@ still unexplained (H-L1/H-L4).
 2. **Bench-test the original Furuno/SA101 receiver** per `bench/README.md`
    (identify the board; measure the supply and logic levels first; 9600
    8N1). Expected: a date of about 2007-04 (today − 1024 weeks), corrected
-   by `sethint`. Alternatively, sniff it in the S350 via the vias. This is
+   by `sethint`. Expected: correct time but zeroed `@@Ha` date (as the owner
+   saw in 2022), fixed by `sethint`. Alternatively, sniff it in the S350
+   via the vias. This is
    the decisive confirmation.
 3. Read-only HC12 queries via `X86HC12Comm` *get* options (leap info, GPS
    status), after reviewing its menu with the owner.
