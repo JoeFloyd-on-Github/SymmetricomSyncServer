@@ -16,6 +16,12 @@ reference system.
   login; Claude does not type the password. Claude then runs read-only
   commands in that session.
 
+## Receivers
+- Original (failed): Furuno **GT-8036** (GT-8031 + MSP430 Motorola emulation;
+  "Pentar SA101" carrier). Base 2003-02-02, wrapped 2022-09-18. The owner
+  still has it for bench tests.
+- Installed now: Furuno **GT-8736** (drop-in, reported rollover 2032).
+
 ## System architecture (confirmed 2026-11-28)
 M12 GPS receiver → HC12 microcontroller (`/var/hc12/ChronosHc12.sx`) →
 PCI FPGA timing card (`/dev/fpga`) → Linux (MontaVista 4.0.1, i686) daemons

@@ -78,7 +78,7 @@ still unexplained (H-L1/H-L4).
   TX/RX vias are under a sticker; the GT-8031 has an NMEA header.
   dj831's measurements confirm the 2003-02-02 base and the 2022-09-18 wrap,
   and show the ZDA date hint is RAM-only. The replacement is likely a
-  **GT-8736**.
+  **GT-8736**. The owner confirmed the replacement is a GT-8736.
 
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
@@ -100,7 +100,10 @@ still unexplained (H-L1/H-L4).
 
 ## Open questions
 - Confirm the labels: is the original a GT-8036 with a GT-8031 or a
-  GT-8031F? Is the replacement a GT-8736? (The owner still has the original.)
+  GT-8031F? (The owner still has the original. The replacement is a
+  GT-8736, confirmed.)
+- GT-8736 rollover date: reported as 2032 (dj831); verify against a Furuno
+  source, since it bounds how long this unit keeps working.
 - Copy the owner's 2022 photos (`20221126_165135.jpg`, screenshot) into
   `community/eevblog/images/` with the via locations marked.
 - What does the HC12 report for leap seconds and pending state right now

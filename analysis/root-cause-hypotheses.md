@@ -70,8 +70,8 @@ Evidence chain:
    On an S200 with a GT-8031, injecting `@@Gb` after the host's init burst
    fixed the date (Verbeure 2024-08-18).
 6. **Confirmed (owner):** replacing only the receiver fixed the unit (same
-   HC12 and Linux firmware). Per the owner's 2023 posts the replacement is
-   most likely a **Furuno GT-8736** (reported rollover 2032), which "restores
+   HC12 and Linux firmware). **The replacement is a Furuno GT-8736 (owner
+   confirmed 2026-11-28)**, reported rollover 2032, which "restores
    full operation" in S300/S350 (`community/eevblog/s200-gps-lock-question.md`).
 
 Still to confirm:
@@ -81,7 +81,6 @@ Still to confirm:
 - The exact Furuno model: the owner's 2022 post says "GT-8036"; others say
   GT-8031/8031F. Read the label.
 - When the unit first failed (expected on or after 2022-09-18).
-- The replacement receiver's identity (GT-8736?).
 - The owner's EEVBlog posts on tapping the Motorola-side data at the M12
   board's vias, to link into `community/eevblog/`.
 
