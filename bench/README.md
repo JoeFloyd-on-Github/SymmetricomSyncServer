@@ -62,7 +62,7 @@ python3 scripts/m12_bench.py /dev/ttyUSB0 leap    # @@Bj
 python3 scripts/m12_bench.py /dev/ttyUSB0 utcoff  # @@Bo
 ```
 **Expected if the root cause is right:** a 3D fix, but a date of **about
-2007-03** (today − 1024 weeks), flagged by the script as the wrong epoch.
+2007-04** (today − 1024 weeks; 2026-11-28 → 2007-04-14), flagged by the script as the wrong epoch.
 
 **C. Date hint, then re-check:** this changes the receiver's RAM/RTC, so it
 needs `--yes`:
