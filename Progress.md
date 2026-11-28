@@ -87,6 +87,22 @@ still unexplained (H-L1/H-L4).
   checked. The GT-8036 and GT-8736 both accept a `@@Gb` date hint.
   Summary in `docs/datasheets/furuno-week-rollover-SE18-100-034.md`.
 
+### 2026-11-28: Session 1 (continued), fix options research
+- Researched how others fixed the rollover. Written up in
+  `analysis/fix-options.md`:
+  - software: Forencich's HCS12 patch (`@@Gb` after `@@Cf`; S350 and XLi;
+    BDM/USBDM; not distributed)
+  - hardware: Verbeure's RP2040 interposer (`@@Gb` after `@@Gd`, about $25)
+  - replacements: GT-8736, Heol HD8737, Jackson Labs (about $399), Synergy
+    SSR-6T
+- New lead (S2): the HC12 already exposes "Set UTC Time & Date" and
+  TimeToHC12d pushes Linux time to it. If the HC12 forwards that to the
+  receiver as `@@Gb`, a Linux-side boot script could fix it with no
+  reflash. The on-device `/home/hc12burn` flasher means S1 may not need
+  BDM.
+- Recommendation: keep the GT-8736 (faster lock) and develop the HC12
+  `@@Gb` fix to revive the GT-8036 and carry the GT-8736 past 2032-08-15.
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -125,19 +141,15 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. Owner: exact error text and failure date; the label/part number of the
-   original receiver; whether the original is still available.
-2. **Bench-test the original Furuno/SA101 receiver** per `bench/README.md`
-   (identify the board; measure the supply and logic levels first; 9600
-   8N1). Expected: correct time but zeroed `@@Ha` date (as the owner
-   saw in 2022), fixed by `sethint`. Alternatively, sniff it in the S350
-   via the vias. This is
-   the decisive confirmation.
-3. Read-only HC12 queries via `X86HC12Comm` *get* options (leap info, GPS
-   status), after reviewing its menu with the owner.
-4. Get `ChronosHc12.sx` off the device for static analysis of the init
-   sequence and the leap logic.
-5. Web UI inspection: `leapevent.php`, `timing.php`, `status.php`,
-   alarms → `web-inspection/`.
-6. Further research: NTP Pool and comp.protocols.time.ntp 2022 threads,
-   EEVBlog threads after 2024-08, Heol Design's leap-second explanation.
+1. Get `ChronosHc12.sx`, `X86HC12Comm` and `TimeToHC12d` off the device
+   (agree a read-only transfer method with the owner) and disassemble the
+   HC12 image in Ghidra: init sequence, UART TX, time-set handler, and any
+   `@@Gb` emitter (decides S2 against S1 in `analysis/fix-options.md`).
+2. Bench-test the spare GT-8036 per `bench/README.md`: confirm the zeroed
+   date, then prove `sethint`, after `@@Cf` and after `@@Gd`.
+3. Sniff the S350 boot sequence on the Motorola-side vias (owner's method)
+   to capture the real HC12 init burst.
+4. Owner: the exact error text and the approximate failure date with the
+   GT-8036.
+5. Web UI inspection (`leapevent.php`, `timing.php`, `status.php`, alarms)
+   → `web-inspection/`.

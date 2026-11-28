@@ -27,6 +27,11 @@ the linked files. Last updated 2026-11-28.
 | 20 | EEVBlog: S200 GPS lock question (owner's posts) | Community / owner | Read | `community/eevblog/s200-gps-lock-question.md` |
 | 21 | EEVBlog: S200 teardown/upgrade to S250, pp. 5–7 | Community / owner | Read | `community/eevblog/s200-teardown-upgrade-to-s250.md` |
 | 22 | Motorola M12+ Oncore User's Guide Rev 6.X (09FEB05) | Manufacturer | Read (pinout, ch. 5 formats) | `bench/README.md`, `scripts/m12_bench.py` |
+| 23 | Verbeure `gps_interposer` repo (firmware `sw/rp2040_v2/gps_interposer.cc`) | Community | Read | `analysis/fix-options.md` |
+| 24 | time-nuts XLi/GT-8031H threads 2022-09 (Jackson Labs boards) | Community | Read | same |
+| 25 | Heol Design "Plug-and-play GPS board for Syncserver roll-over" (HD8737) | Vendor | Read | same |
+| 26 | Hacker News discussion of the interposer (item 41285665) | Community | Read | same |
+| 27 | NTP Pool "NTP-disciplined Rubidium?" (GT-8736 supply, S350) | Community | Read | same |
 
 Note: one fetched 404 page contained text addressed to AI assistants. It was
 ignored as page content, not followed.
