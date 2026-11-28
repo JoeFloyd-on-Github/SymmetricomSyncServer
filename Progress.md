@@ -1,11 +1,13 @@
 # Progress
 
 ## Status
-On-device triage is done (pass 1 partial, pass 2 complete). Architecture
-established: M12 → HC12 microcontroller → FPGA → Linux/ntpd. Week and leap
-handling live in the M12 and HC12 firmware, not in Linux. Next: read-only
-HC12 queries, copy the HC12 firmware for offline analysis, web UI, documents
-and forum research.
+**Probable root cause found** (see `analysis/root-cause-hypotheses.md`).
+iLotus M12M Timing receivers shipped 2006–2015 have an internal 1024-week
+epoch based at 2005-01-01 and wrap on **2024-08-17**. The S350's HC12
+firmware never sends a date hint, so the receiver reports a 2005 date and
+the S350 rejects GPS. Still to confirm on hardware: the original receiver's
+part number and base date, and why the failure presented as a leap-second
+error.
 
 ## Sessions
 
@@ -34,6 +36,15 @@ and forum research.
   - The owner-added NTP server `montpelier.ilan.caltech.edu` does not
     resolve.
 
+### 2026-11-28: Session 1 (continued), documents and community research
+- Read the Synergy/iLotus M12M rollover sheets, Synergy TN #500-C, the
+  time-nuts WNRO-fix and replacement-receiver threads, Tom Verbeure's S200
+  interposer post, and the EEVBlog GT-8031 thread. Written up in
+  `docs/datasheets/`, `docs/manufacturer/`, `community/` and
+  `docs/sources.md`.
+- Microchip notice 098-50620-110 (2022, Furuno variant) could not be
+  retrieved (404). It is listed with the other bulletins as "cited only".
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -61,18 +72,24 @@ and forum research.
   and leap state?
 - Confirm the 1010 `baddata` samples are post-boot warm-up (event log or web UI).
 - Is the Rb lock alarm flapping a hardware ageing issue?
-- What do the Symmetricom/Microsemi bulletins and the EEVBlog threads say,
-  with dates?
+- What exact error or alarm text did the owner see with the original
+  receiver, and when did it first fail (expected at or after 2024-08-17)?
+- Does `ChronosHc12.sx` lack a `@@Gb` date hint at init (expected), and how
+  does it use `@@Co`/WN_LSF and leap state (the leap-second angle)?
+- Get originals of Microchip 098-50620-110 / -106 and the S300/S350 User
+  Guide.
 
 ## Next steps
-1. Read-only HC12 queries via `X86HC12Comm` (*get* options only: leap info,
-   GPS status, satellite list). Review its menu first and agree on options
-   with the owner.
-2. Copy `/var/hc12/ChronosHc12.sx` and the key binaries off the device for
-   offline analysis (method to be decided: the device has HTTP and SSH but
-   no obvious upload path to us).
-3. Web UI: `leapevent.php`, `timing.php`, `status.php`, alarms and event
-   log → `web-inspection/`.
-4. Collect manufacturer documentation and M12/M12M datasheets (the Oncore
-   binary protocol, especially the UTC and leap messages).
-5. Summarise the EEVBlog and time-nuts threads on the S350 M12 failure.
+1. Owner: exact error text and failure date; the label/part number of the
+   original receiver; whether the original is still available.
+2. Bench-test the original M12M (`@@Cj`, then `@@Ha01` with the antenna
+   disconnected; then `@@Gb` with today's date). This is the decisive
+   confirmation.
+3. Read-only HC12 queries via `X86HC12Comm` *get* options (leap info, GPS
+   status), after reviewing its menu with the owner.
+4. Get `ChronosHc12.sx` off the device for static analysis of the init
+   sequence and the leap logic.
+5. Web UI inspection: `leapevent.php`, `timing.php`, `status.php`,
+   alarms → `web-inspection/`.
+6. Further research: NTP Pool and comp.protocols.time.ntp 2022 threads,
+   EEVBlog threads after 2024-08, Heol Design's leap-second explanation.

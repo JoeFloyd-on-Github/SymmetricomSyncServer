@@ -1,66 +1,88 @@
-# Root cause: working hypotheses
+# Root cause analysis
 
-Everything here is a **hypothesis** until a primary source or on-device
-evidence confirms it.
+Updated 2026-11-28 after on-device triage and document research.
+Labels: **confirmed** = seen on the device or in a primary/vendor source;
+**reported** = community source; **hypothesis** = ours, not yet tested.
 
-## Background (general GPS facts)
-- The legacy GPS L1 C/A navigation message carries the week number (WN) in
-  10 bits, so it wraps every 1024 weeks (about 19.6 years). Rollovers
-  happened on 1999-08-22 and 2019-04-07. The next one is in 2038.
-- A receiver has to work out which 1024-week era it is in. Firmware usually
-  does this with a fixed pivot date, often tied to its build date. Once the
-  real date passes pivot + 1024 weeks, the receiver reports a date about 19.6
-  years in the past.
-- The UTC/leap-second parameters (subframe 4, page 18) include `WN_LSF`, the
-  week of the next leap second event. It is only **8 bits**, so it is
-  ambiguous every 256 weeks (about 4.9 years). Firmware that resolves `WN_LSF`
-  wrongly can schedule a phantom leap second, or apply ΔtLS wrongly, long
-  before the 10-bit rollover.
+## Probable root cause (strong; one link still to confirm on hardware)
+The original receiver was most likely an **iLotus M12M Timing** board
+(IL-GPS-0010-B or IL-GPS-0030-A/-B, shipped 2006–2015). These boards have an
+**internal 1024-week epoch anchored at 2005-01-01**, so they **wrap on
+2024-08-17**. After that date the receiver puts the satellites' 10-bit GPS
+week into the 2005–2024 window and reports a date about 19.6 years in the
+past (around January 2005). The S350's HC12 firmware never gives the
+receiver a date hint (`@@Gb`) at startup, which is the one thing that would
+let the receiver pick the right epoch. So the S350 receives an impossible
+date and UTC/leap data, refuses GPS lock, and raises alarms.
 
-## Candidate failure modes for the original M12
-1. **Pivot-date week rollover:** the firmware's 1024-week window ended, so
-   the receiver reports the wrong date and the S350 rejects it or alarms.
-2. **8-bit `WN_LSF` misresolution:** the receiver thinks a leap second event
-   is pending or past at the wrong week, so the UTC offset or leap flag
-   reported to the S350 is wrong.
-3. **Host-side handling:** the S350 software, not the receiver, misinterprets
-   valid receiver output (e.g. a date sanity check that fails).
+Evidence chain:
+1. **Confirmed (vendor):** M12M Timing receivers shipped 2006–2015 have base
+   date 2005-01-01 and roll over on 2024-08-17. M12M shipped from 2016 use a
+   "Dynamic Base Year" (2016 → 2035-08-17). Source: Synergy/iLotus sheet,
+   2019-04-23 (`docs/datasheets/m12m-1024-week-rollover.md`). Arithmetic
+   checked.
+2. **Confirmed (vendor):** SyncServer S1xx–S3xx and XLi shipped with either
+   a Furuno GT-8031 on a Pentar adaptor *or* an **iLotus M12M on a Goshay
+   adaptor**, both speaking Motorola binary (Synergy TN #500-C).
+3. **Confirmed (device):** on this S350 the receiver is driven by an
+   **HC12** (`/var/hc12/ChronosHc12.sx`). Linux has no week or rollover
+   logic of its own.
+4. **Reported:** the S300/S350 HCS12 firmware sends no date hint; patching
+   it to send one fixes M12M and GT-8031 units (Forencich, time-nuts
+   2024-05-30). Sending `@@Gb` after the host init fixes an S200 (Verbeure,
+   2024-08-18).
+5. **Confirmed (owner):** swapping only the receiver fixed it, with the same
+   HC12 firmware and the same Linux build. That's what you'd expect if the
+   new receiver has a later epoch (e.g. an M12M with a dynamic base year
+   2016+, or a u-blox-based SSR clone).
+6. **Sister case, confirmed (vendor notice cited by many):** the Furuno
+   GT-8031 variant failed the same way on **2022-09-18** (base 2003-02-02 +
+   1024 weeks, checked), which is the subject of Microchip notice
+   098-50620-110 / FSB 098-50620-106.
 
-## What on-device triage established (2026-11-28)
-See `on-device/triage/2026-11-28-triage2-findings.md`. In short:
+Still to confirm:
+- The original receiver's **part number** (label) and its **base date**
+  (`@@Ha01` on the bench with the antenna disconnected; `@@Cj` is known to
+  be misleading on M12M).
+- **When** the unit first failed. Expect at or soon after **2024-08-17**,
+  or after a later power cycle or re-acquisition.
+- The replacement receiver's identity and base date, to explain why it
+  works.
 
-```
-M12 GPS receiver ──► HC12 microcontroller (fw: /var/hc12/ChronosHc12.sx)
-                         │  GPS module, leap-second info and pending state,
-                         │  GPS override mode, manual leap module
-                         ▼
-                     FPGA timing card (PCI, /dev/fpga, chronos_fpga.bin)
-                         ▼
-Linux: TimeToHC12d / insstated / ntpd refclock 127.127.45.0 ──► NTP clients
-```
+## Why it may have looked like a *leap second* error (hypotheses)
+The owner reports the failure as a "GPS leap second / week rollover" error.
+Candidate explanations, to test:
+- **H-L1 (wrong-epoch UTC parameters):** the S350 host asks for the UTC
+  parameters (`@@Bp` → `@@Co`: ΔtLS, WNt, **WN_LSF (8-bit)**, DN, ΔtLSF;
+  Verbeure capture). With the receiver's week 1024 weeks off, the HC12 or
+  `insstated` may resolve the 8-bit WN_LSF relative to a 2005 date. It would
+  then see a leap event "pending" or a ΔtLS (18 s today) that's impossible
+  for 2005 (when it was 14 s), and raise a leap alarm or reject the time.
+- **H-L2 (Datum leap-second WNRO workaround, reported):** Heol Design told a
+  time-nuts poster that Datum/Tymserve "attempted to avoid GPS WNRO using
+  leap seconds" and that a related 1 s / 1 h error recurs every 70–71 weeks.
+  Second-hand and unverified, but it suggests the HC12 firmware has
+  leap-second-based epoch logic worth finding in `ChronosHc12.sx`.
+- **H-L3 (UI wording only):** the web UI or alarm text may group the
+  failure under a leap or UTC heading. Check `leapevent.php` and
+  `timing.php`, and ask the owner for the exact message seen.
 
-- Linux userland has **no** week-number or rollover logic (no matching
-  strings in `TimeToHC12d` or `insstated`). It only consumes the leap state
-  from the HC12.
-- Hypothesis 3 (Linux host-side handling) is therefore **less likely**. A
-  host-side fault would have to be in the **HC12 firmware**, which sits
-  between the receiver and Linux. Hypotheses 1 and 2 (the M12 itself) and a
-  new hypothesis 3b (HC12 firmware misinterprets valid M12 output) remain.
-- The swap result points at the receiver. Same HC12 firmware and same Linux
-  build, with only the receiver changed, and the fault went away. That
-  favours 1 or 2 over 3b, *unless* the new M12 just reports differently
-  (e.g. a different message set) in a way that sidesteps an HC12 bug.
+## Rejected or deprioritised
+- **Linux-side bug:** no week or leap-resolution code in the Linux daemons
+  (strings); ntpd has no leap file and takes leap only from the timing
+  engine.
+- **Constellation WNRO 2019-04-06:** the M12M was tested by iLotus through
+  it and passed; the failure is the receiver's own later epoch.
 
-## Evidence to gather
-- Receiver firmware IDs (original and replacement). Option: the HC12 menu
-  tool `/home/X86HC12Comm` may expose receiver ID or status through *get*
-  options only. Never use its *set* options.
-- Read-only leap state from the HC12 (`X86HC12Comm` option 23, "Get Leap
-  Second info"), compared with the real state (no leap second pending in
-  late 2026; TAI−UTC = 37 s, GPS−UTC = 18 s).
-- A copy of `/var/hc12/ChronosHc12.sx` for offline static analysis: what
-  M12 messages it parses and how it derives the week and leap fields.
-- The web UI pages `leapevent.php` and `timing.php`.
-- When the original receiver was swapped, compared with the 2026-07-12 boot
-  and the `baddata=1010` refclock counter.
-- Dates and explanations from manufacturer notices and community threads.
+## Next experiments
+1. Ask the owner for the exact error or alarm text and the approximate
+   failure date.
+2. Bench-test the original M12M if it's available: 9600 8N1 Motorola
+   binary, antenna disconnected, `@@Cj` (ID) and `@@Ha01` (base date).
+   Then with the antenna connected: observe the reported date, and send
+   `@@Gb` with today's date to confirm the epoch is fixed.
+3. On the S350 (read-only): `X86HC12Comm` *get* options for leap-second
+   info and GPS status, to see what the HC12 reports with the good receiver.
+4. Static analysis of `ChronosHc12.sx`: which `@@` messages it sends at
+   init (look for `@@Gb` absence), and how it uses `@@Co`/WN_LSF and leap
+   state. This would also test H-L1 and H-L2.
