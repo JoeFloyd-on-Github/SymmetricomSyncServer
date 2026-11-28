@@ -1,0 +1,45 @@
+# CLAUDE.md: Symmetricom SyncServer S350 investigation
+
+## Goal
+Find out why the S350's original Motorola/i-Lotus M12-family GPS timing receiver
+fails with a GPS week rollover / leap second error, and document the whole
+system (hardware, firmware, software, web UI) in depth. The unit now has an
+updated M12 receiver that does not show the fault, so it is a working
+reference system.
+
+## Device
+- Symmetricom SyncServer S350 on the LAN at `192.168.1.35` (web + telnet).
+- **Credentials are not stored in this repo.** The user keeps them. Never write
+  passwords, keys or tokens into any committed file, including raw captures:
+  scrub them before committing.
+- A root bash shell can be reached from the telnet CLI. The user does the
+  login; Claude does not type the password. Claude then runs read-only
+  commands in that session.
+
+## Ground rules for on-device work
+- **Read-only by default.** No config changes, restarts, flash writes,
+  firmware loads or receiver commands that change state unless the user
+  explicitly asks for that specific action.
+- Save raw output under `on-device/raw/` with an ISO timestamp in the
+  filename, unedited apart from credential scrubbing.
+- Put interpreted summaries in `on-device/triage/`.
+
+## Layout
+| Path | Contents |
+|---|---|
+| `on-device/raw/` | Unedited captures from the device shell (timestamped) |
+| `on-device/triage/` | Per-area findings from the shell (hardware, OS, services, GPS) |
+| `web-inspection/` | Web UI notes, saved pages, screenshots |
+| `docs/manufacturer/` | Symmetricom/Microsemi manuals, release notes, bulletins |
+| `docs/datasheets/` | M12/M12M receiver docs, Oncore binary protocol references |
+| `community/eevblog/` | EEVBlog thread notes (summaries + links, no bulk copying) |
+| `community/other/` | Other forums, blogs, time-nuts list |
+| `analysis/` | Root-cause analysis, hypotheses, timelines |
+| `scripts/` | Tooling, e.g. `triage.sh` (run on the device) |
+
+## Working conventions
+- Label every claim as **confirmed** (seen on the device or in a primary
+  source, with the source cited) or **hypothesis**.
+- Summarise third-party text; don't paste large copyrighted excerpts.
+- Update `Progress.md` at the end of every session: what was done, what was
+  found, open questions, next steps.
