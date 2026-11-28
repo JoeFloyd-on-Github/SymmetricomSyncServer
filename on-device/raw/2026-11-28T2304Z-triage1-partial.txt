@@ -1,0 +1,152 @@
+# S350 triage pass 1: partial capture
+# Source: scrollback of the user's telnet + bash session (the session was not
+# logged to a file). Device time at end of run: Sat Nov 28 23:04:19 UTC 2026.
+# The first sections (identity, hardware, storage, boot_and_kernel,
+# processes, network) and the start of filesystem_layout scrolled off and are
+# not here. The recursive /etc listing is cut down to the noteworthy
+# entries; the other sections below are verbatim.
+# Redactions: a PostgreSQL role name is replaced with <db-role>.
+# Commands that printed "head: `-200' option is obsolete" failed on the
+# device's old coreutils and produced no data (fixed in scripts/triage.sh).
+
+##### filesystem_layout (excerpt of ls -laR /etc)
+/etc: modified Nov 28 12:47 (directory mtime)
+/etc/xinetd.d/telnet       304 bytes  May 13 2026   <- only xinetd file changed after the Mar 10 2016 firmware build
+/etc/xinetd.d/{daytime,daytime-udp,time,time-udp,firebird}  Mar 10 2016
+/etc/init.d: TimeToHC12d apache chksavecfg dispd insstated ledd nviboot ntp optinit pmd postgresql ptp setserial slaved snmpd ssh swclkd sysplex watchdog xinetd ... (all Mar 10 2016)
+/etc/rc.d/rc3.d start order: S10syslog-ipv6 S11watchdog S12insstated S15dispd S15ledd S15swclkd S30makedev S30nscd S50setserial S51sysplex S55apache S56snmpd S56ssh S56xinetd S58ntp S59ptp S60TimeToHC12d S61postgresql S89cron S90optinit S91pmd S92slaved S99rmnologin
+/etc/rc.d/rcS.d includes S05setpersist -> /sbin/setpersist, S70nviboot
+/etc/network/interfaces  Jul 12 21:13; /etc/dhcpc/dhcpcd-eth0.info Jul 12 21:14 (DHCP)
+/etc/pam.d/pam_tacplus, /etc/raddb/server  (TACACS+/RADIUS support present)
+/etc/apache/ssl.prm/ssl.{crt,key}/server.{crt,key}  Mar 10 2016
+/etc/ssh/ssh_host_*_key   Dec 31 2005
+
+$ ls -la /usr/local /opt /home /root 2>/dev/null
+/home:
+-rwxr-xr-x   1 root root 36716 Mar 10  2016 X86HC12Comm
+-rwxr-xr-x   1 root root  1083 Mar 10  2016 cp-usbfpga
+-rwxr-xr-x   1 root root 41264 Mar 10  2016 fpgademo
+-rwxr-xr-x   1 root root   195 Mar 10  2016 hc12burn
+-rwxr-xr-x   1 root root  6404 Mar 10  2016 manualLeapTest
+-rwxr-xr-x   1 root root   388 Mar 10  2016 putdata
+-rw-r--r--   1 root root  1024 Mar 10  2016 test.vf
+-rwxr-xr-x   1 root root 14376 Mar 10  2016 vftool
+
+/opt:
+drwxr-xr-x   3 root     root      1024 Dec 31  2005 Smarty-2.6.7
+drwxr-xr-x   5 firebird firebird  1024 Dec 31  2005 firebird
+drwxr-xr-x  10 root     root      1024 Dec 31  2005 html
+drwxrwxrwt   2 root     root        40 Jul 12 21:13 ptp
+-rw-r--r--   1 root     root     19566 Mar 10  2016 symm-smi.mib
+
+/root: (empty)
+
+/usr/local: bin etc firebird->../../var/firebird games include lib man sbin share src
+
+##### time_services
+$ cat /etc/ntp.conf
+# Restrict general traffic to ntp queries
+#restrict default kod nomodify notrap nopeer noquery
+restrict default kod nomodify notrap nopeer noquery
+restrict -6 default kod nomodify notrap nopeer noquery
+
+# Let the loopback in
+restrict 127.0.0.1
+restrict ::1
+
+server 127.127.45.0 prefer # pseudoaddress for the timing engine
+
+driftfile /etc/ntp.drift
+server montpelier.ilan.caltech.edu burst minpoll 4 maxpoll 4
+
+$ ntpq -pn 127.0.0.1
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+*127.127.45.0    .GPS.            0 l    4   16  377    0.000    0.000   0.001
+
+$ ntpq -c rv 127.0.0.1
+assID=0 status=0064 leap_none, sync_unspec, 6 events, event_peer/strat_chg,
+version="ntpd 4.2.4p8@1.1607-o Thu Mar 10 18:46:30 UTC 2016 (1)",
+processor="i686",
+system="Linux/2.6.10_mvl401-pc_target.Gryphon.2.10.2009.1201126",
+leap=00, stratum=1, precision=-20, rootdelay=0.000,
+rootdispersion=0.294, peer=18264, refid=GPS,
+reftime=eeb5dc6d.acafb165  Sat, Nov 28 2026 18:04:13.674, poll=6,
+clock=eeb5dc71.1f9094af  Sat, Nov 28 2026 18:04:17.123, state=4,
+offset=0.000, frequency=-79.659, jitter=0.001, noise=0.001,
+stability=0.000, tai=0
+
+$ ntpq -c clockvar 127.0.0.1
+assID=0 status=0606 clk_badtime, last_clk_badtime,
+type=45, timecode="331 23:04:13.674383030 1", poll=726071, noreply=0,
+badformat=0, baddata=1010, fudgetime1=0.000, stratum=0, refid=GPS,
+flags=0
+
+$ ls -la /var/log
+-rw-r--r--   1 root     root     491 Oct 20  2025 auth.log
+-rw-r--r--   1 root     root   21408 Nov 28 17:58 daemon.log
+-rw-r--r--   1 root     root  103488 Nov 26 06:23 daemon.log.1
+-rw-r--r--   1 root     root   10082 Jul 12 21:14 dmesg
+-rw-r--r--   1 root     root    1760 Jul 13 01:52 kern.log
+-rw-r--r--   1 root     root    1332 Jul 12 21:14 krfschk.log
+-rw-r--r--   1 root     root  147460 Oct 20  2025 lastlog.1
+-rw-r--r--   1 root     root   33652 Nov 28 18:03 messages
+-rw-r--r--   1 root     root   29714 Nov 28 05:45 messages.1
+-rw-r--r--   1 postgres users   1798 Jul 12 21:14 postgresql
+-rw-r--r--   1 root     root       0 Jul 15 05:18 ptp.log
+-rw-r--r--   1 root     root    3066 Nov  7 05:31 syslog
+-rw-rw-r--   1 root     utmp     768 Nov 28 18:02 wtmp
+-rw-rw-r--   1 root     utmp   15360 Jul 12 21:14 wtmp.1
+(plus daily setuid.changes* rotation files)
+
+##### gps_receiver_hints
+$ ls -l /dev/ttyS* /dev/tty[A-Z]* /dev/gps* /dev/pps* 2>/dev/null
+lrwxrwxrwx  1 root root 10 Jul 12 21:13 /dev/ttyS1 -> /dev/tts/3
+
+$ (process command lines from /proc/*/cmdline)
+1: init [3]
+503: udevd
+650: /usr/local/firebird/bin/fb_lock_mgr
+740: /sbin/dhcpcd-bin -h SyncServer -Y -N -H -D -R -L /etc/dhcpc -t 30 eth0
+970: /sbin/syslogd-ipv6 -r
+975: /sbin/klogd -x
+987: /usr/bin/insstated
+991: /usr/local/firebird/bin/fb_lock_mgr
+992: /usr/bin/dispd
+995: /usr/sbin/ledd
+1012: /usr/bin/sysplex -an -b9600 -d8 -po -qX -s1
+1019: /usr/sbin/httpd   (plus workers 2077 3364 3786 7207 18734 21214)
+1044: /usr/sbin/snmpd -Lsd -Lf /dev/null -p /var/run/snmpd.pid
+1080: /usr/sbin/sshd
+1101: /usr/sbin/xinetd -reuse
+1176: /usr/sbin/ntpd -g -f /etc/ntp.drift
+1203: /usr/sbin/ntpd -g -f /etc/ntp.drift
+1233: /usr/bin/TimeToHC12d
+1251: /usr/bin/postgres -D /postgres/db8  (+ writer, wal writer, autovacuum, stats)
+1291: /usr/sbin/cron
+1312: /usr/bin/pmd
+1313/1320/1323: postgres: <db-role> <db-role> [local] idle
+1322: /usr/bin/slaved
+1326-1342: /sbin/getty 38400 vc/1..6
+1357: /sbin/getty -L tts/0 9600 vt100
+1358: /bin/sh /usr/sbin/svscanboot
+1368: svscan /var/service
+1369: readproctitle service errors: ...: ptpd.
+      Add iptables rule: ptpd. / Starting PTP daemon: ptpd.   (repeated: ptpd restart loop)
+1373-1408: supervise {ntp ptp syslog xinet led apache ssh klog disp swclk timetohc12 cron pmd slaved snmp sysplex insstate}
+1476: /usr/sbin/swclkd
+6808: /usr/bin/ptpd -d -z
+17142: in.telnetd: Dell7820 -> -Shell -> sh -c /bin/cat /dev/null && bash   (a second, concurrent root shell)
+30307: in.telnetd: 192.168.1.217 -> -Shell -> fb_inet_server -> sh -c /bin/cat /dev/null && bash   (this session)
+(many "sleep 10" / "sleep 20" children of the svscan run loops)
+
+$ for p in /proc/[0-9]*; do ls -l $p/fd | grep -i tty ...; done
+(no output -- but this grep for "tty" cannot match the devfs names /dev/tts/N, so it proves nothing; redone in triage2.sh)
+
+##### software_versions
+$ cat /etc/*release* /etc/*version*
+MontaVista Linux Version 4.0.1, Professional Edition (0600996)
+
+##### end
+$ date -u
+Sat Nov 28 23:04:19 UTC 2026

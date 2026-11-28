@@ -52,24 +52,24 @@ sec "filesystem_layout"
 run 'ls -la /'
 run 'ls -laR /etc'
 run 'ls -la /usr/local /opt /home /root 2>/dev/null'
-run 'find / -xdev -type d \( -name proc -o -name sys \) -prune -o -type f -newer /etc/inittab -print 2>/dev/null | head -200'
+run 'find / -xdev -type d \( -name proc -o -name sys \) -prune -o -type f -newer /etc/inittab -print 2>/dev/null | head -n 200'
 
 sec "time_services"
 run 'cat /etc/ntp.conf'
 run 'ntpq -pn 127.0.0.1'
 run 'ntpq -c rv 127.0.0.1'
 run 'ntpq -c clockvar 127.0.0.1'
-run 'ls -la /var/log; tail -200 /var/log/messages'
+run 'ls -la /var/log; tail -n 200 /var/log/messages'
 
 sec "gps_receiver_hints"
-run 'grep -ril -e oncore -e m12 -e motorola -e lotus /etc /usr/local /opt 2>/dev/null | head -100'
+run 'grep -ril -e oncore -e m12 -e motorola -e lotus /etc /usr/local /opt 2>/dev/null | head -n 100'
 run 'ls -l /dev/ttyS* /dev/tty[A-Z]* /dev/gps* /dev/pps* 2>/dev/null'
 run 'for p in /proc/[0-9]*; do c=$(tr "\0" " " < $p/cmdline 2>/dev/null); [ -n "$c" ] && echo "$(basename $p): $c"; done'
-run 'for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null | grep -i tty && echo "^-- pid $(basename $p)"; done'
+run 'for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null | grep -i -e tty -e tts -e usb -e hc12 && echo "^-- pid $(basename $p)"; done'
 
 sec "software_versions"
 run 'cat /etc/*release* /etc/*version* 2>/dev/null'
-run 'find / -xdev \( -iname "*version*" -o -iname "*build*" \) -type f 2>/dev/null | grep -v ^/proc | head -100'
+run 'find / -xdev \( -iname "*version*" -o -iname "*build*" \) -type f 2>/dev/null | grep -v ^/proc | head -n 100'
 
 sec "end"
 run 'date -u'
