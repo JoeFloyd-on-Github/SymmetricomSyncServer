@@ -110,8 +110,7 @@ still unexplained (H-L1/H-L4).
    original receiver; whether the original is still available.
 2. **Bench-test the original Furuno/SA101 receiver** per `bench/README.md`
    (identify the board; measure the supply and logic levels first; 9600
-   8N1). Expected: a date of about 2007-04 (today − 1024 weeks), corrected
-   by `sethint`. Expected: correct time but zeroed `@@Ha` date (as the owner
+   8N1). Expected: correct time but zeroed `@@Ha` date (as the owner
    saw in 2022), fixed by `sethint`. Alternatively, sniff it in the S350
    via the vias. This is
    the decisive confirmation.
