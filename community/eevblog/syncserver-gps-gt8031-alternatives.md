@@ -33,3 +33,20 @@ hint.
 - Search EEVBlog for further S350 / M12M threads (post-2024-08-17 failures),
   and for the "CF card images posted on EEVBlog" mentioned on time-nuts
   (2024-06).
+
+## Update 2026-11-28
+The owner confirmed that this unit's original receiver is a **Furuno GT**
+board, so it *is* the variant discussed in this thread (rollover
+2022-09-18). The "Relevance" section above, written when we assumed an
+M12M, is superseded. See `analysis/root-cause-hypotheses.md`.
+
+Related threads found (not yet read):
+- "Symmetricom S200 Teardown/upgrade to S250" (many pages), e.g.
+  https://www.eevblog.com/forum/metrology/symmetricom-s200-teardownupgrade-to-s250/50/.
+  Per search snippets: SyncServers used the Motorola M12+T (mostly older)
+  and the Furuno GT-8031 (mostly newer "R" versions); one poster proposed
+  intercepting the GT-8031's NMEA ZDA output to the MSP430 and adding the
+  rollover offset.
+- "[FS: US] the end solution for using Motorola M12 GPS, Furuno GT-8736D".
+- The owner's own posts on decoding the Motorola date and time via the
+  board's vias: links to be added.

@@ -2,12 +2,13 @@
 
 ## Status
 **Probable root cause found** (see `analysis/root-cause-hypotheses.md`).
-iLotus M12M Timing receivers shipped 2006–2015 have an internal 1024-week
-epoch based at 2005-01-01 and wrap on **2024-08-17**. The S350's HC12
-firmware never sends a date hint, so the receiver reports a 2005 date and
-the S350 rejects GPS. Still to confirm on hardware: the original receiver's
-part number and base date, and why the failure presented as a leap-second
-error.
+The original receiver is a **Furuno GT-series board** (owner), i.e. the
+GT-8031 on a Pentar SA101 adaptor with an MSP430 emulating Motorola binary.
+The GT-8031's internal epoch is based at 2003-02-02 and wrapped on
+**2022-09-18**, the event in Microchip notice 098-50620-110. The S350's HC12
+firmware never sends a date hint. Still to confirm on the bench: a date
+about 1024 weeks behind, fixed by `@@Gb`. The leap-second presentation is
+still unexplained (H-L1/H-L4).
 
 ## Sessions
 
@@ -55,6 +56,17 @@ error.
 - Found that the live WN_LSF = 137 aliases to 2021-11-27 and 2026-10-24
   (phantom-leap hypothesis H-L1).
 
+### 2026-11-28: Session 1 (continued), receiver identified
+- Owner: the original receiver is a **Furuno GT** board, not an M12M.
+  Revised the root cause to the GT-8031/SA101 variant (rollover
+  2022-09-18). The M12M material stays as reference for that variant.
+- Bench procedure revised for the SA101: measure the S350 header's supply
+  and the TxD idle level first, because the adaptor's levels aren't
+  documented.
+- The owner has posted on EEVBlog about decoding the Motorola time and date
+  data via vias on the board. **Need the thread link(s) or forum handle** to
+  summarise them in `community/eevblog/`.
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -92,10 +104,11 @@ error.
 ## Next steps
 1. Owner: exact error text and failure date; the label/part number of the
    original receiver; whether the original is still available.
-2. **Bench-test the original receiver** per `bench/README.md` (identify
-   the board first; 3.0 V supply, 3 V logic, 9600 8N1). Expected: 3D fix
-   but a date of about 2007-04 (today − 1024 weeks), corrected by `sethint`. This is the decisive
-   confirmation.
+2. **Bench-test the original Furuno/SA101 receiver** per `bench/README.md`
+   (identify the board; measure the supply and logic levels first; 9600
+   8N1). Expected: a date of about 2007-04 (today − 1024 weeks), corrected
+   by `sethint`. Alternatively, sniff it in the S350 via the vias. This is
+   the decisive confirmation.
 3. Read-only HC12 queries via `X86HC12Comm` *get* options (leap info, GPS
    status), after reviewing its menu with the owner.
 4. Get `ChronosHc12.sx` off the device for static analysis of the init

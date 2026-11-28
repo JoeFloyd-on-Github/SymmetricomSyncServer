@@ -4,50 +4,68 @@ Updated 2026-11-28 after on-device triage and document research.
 Labels: **confirmed** = seen on the device or in a primary/vendor source;
 **reported** = community source; **hypothesis** = ours, not yet tested.
 
-## Probable root cause (strong; one link still to confirm on hardware)
-The original receiver was most likely an **iLotus M12M Timing** board
-(IL-GPS-0010-B or IL-GPS-0030-A/-B, shipped 2006–2015). These boards have an
-**internal 1024-week epoch anchored at 2005-01-01**, so they **wrap on
-2024-08-17**. After that date the receiver puts the satellites' 10-bit GPS
-week into the 2005–2024 window and reports a date about 19.6 years in the
-past (around January 2005). The S350's HC12 firmware never gives the
-receiver a date hint (`@@Gb`) at startup, which is the one thing that would
-let the receiver pick the right epoch. So the S350 receives an impossible
-date and UTC/leap data, refuses GPS lock, and raises alarms.
+## Probable root cause (strong; confirm on the bench)
+**Owner, 2026-11-28: the original receiver is a Furuno GT-series board, not
+an M12M.** In SyncServers this is the **Pentar SA101 adaptor carrying a
+Furuno GT-8031**, with an MSP430 that translates the Furuno output into
+Motorola `@@` binary so the board drops into the M12 slot.
+
+The GT-8031 resolves the 10-bit GPS week against an **internal base date of
+2003-02-02**, so it **wrapped on 2022-09-18** (2003-02-02 + 7168 days,
+checked). Since then it reports dates 1024 weeks in the past (today it would
+say about 2007-04-14). Nothing upstream corrects this:
+- the MSP430 passes the module's date through as Motorola messages, and
+- the S350's HC12 firmware never sends a date hint (`@@Gb`) at startup.
+
+So the S350 gets an impossible date and UTC/leap data, refuses GPS lock and
+raises alarms. Microchip documented exactly this failure for S2xx/S3xx units
+with the Furuno receiver.
+
+```
+GT-8031 (Furuno NMEA/binary, base 2003-02-02)
+   └─► MSP430F147 on Pentar SA101 (emulates Motorola @@ protocol)
+         └─► S350 HC12 (ChronosHc12.sx; sends no date hint)
+               └─► FPGA ─► Linux / ntpd
+```
 
 Evidence chain:
-1. **Confirmed (vendor):** M12M Timing receivers shipped 2006–2015 have base
-   date 2005-01-01 and roll over on 2024-08-17. M12M shipped from 2016 use a
-   "Dynamic Base Year" (2016 → 2035-08-17). Source: Synergy/iLotus sheet,
-   2019-04-23 (`docs/datasheets/m12m-1024-week-rollover.md`). Arithmetic
-   checked.
-2. **Confirmed (vendor):** SyncServer S1xx–S3xx and XLi shipped with either
-   a Furuno GT-8031 on a Pentar adaptor *or* an **iLotus M12M on a Goshay
-   adaptor**, both speaking Motorola binary (Synergy TN #500-C).
-3. **Confirmed (device):** on this S350 the receiver is driven by an
-   **HC12** (`/var/hc12/ChronosHc12.sx`). Linux has no week or rollover
-   logic of its own.
-4. **Reported:** the S300/S350 HCS12 firmware sends no date hint; patching
-   it to send one fixes M12M and GT-8031 units (Forencich, time-nuts
-   2024-05-30). Sending `@@Gb` after the host init fixes an S200 (Verbeure,
-   2024-08-18).
-5. **Confirmed (owner):** swapping only the receiver fixed it, with the same
-   HC12 firmware and the same Linux build. That's what you'd expect if the
-   new receiver has a later epoch (e.g. an M12M with a dynamic base year
-   2016+, or a u-blox-based SSR clone).
-6. **Sister case, confirmed (vendor notice cited by many):** the Furuno
-   GT-8031 variant failed the same way on **2022-09-18** (base 2003-02-02 +
-   1024 weeks, checked), which is the subject of Microchip notice
-   098-50620-110 / FSB 098-50620-106.
+1. **Confirmed (owner):** the original receiver is a Furuno GT-type board.
+   The exact model is to be read from the label (GT-8031 / GT-8031H /
+   GT-8031F).
+2. **Confirmed (vendor notice, cited):** Microchip notice 098-50620-110
+   (2022-07-28) and FSB 098-50620-106 (2022-08-01) cover S200/S250/S300/S350
+   units from about 2007 onward with the Furuno receiver: a date change on
+   **2022-09-18**. A 2020 Symmetricom FSB, cited on EEVBlog, says the
+   Furuno can't be reprogrammed in the field. *Originals not yet read
+   (404 / login).*
+3. **Reported, consistent:** GT-8031 base date 2003-02-02, rollover
+   2022-09-18 (Verbeure 2024). The adaptor has an MSP430F147 translating to
+   Motorola `@@` (Verbeure; EEVBlog N1ZYY 2023). Furuno says the GT-8031
+   gives the correct date if its date and time are set at boot (ZDA / time
+   registers; Fleeson via time-nuts 2023).
+4. **Confirmed (device):** this S350 drives the receiver from an **HC12**.
+   Linux has no week or rollover logic.
+5. **Reported:** patching the S300/S350 HCS12 firmware to send a date hint
+   fixes GT-8031F and older M12M units (Forencich, time-nuts 2024-05-30).
+   On an S200 with a GT-8031, injecting `@@Gb` after the host's init burst
+   fixed the date (Verbeure 2024-08-18).
+6. **Confirmed (owner):** replacing only the receiver fixed the unit (same
+   HC12 and Linux firmware). The replacement's base date must be later.
 
 Still to confirm:
-- The original receiver's **part number** (label) and its **base date**
-  (`@@Ha01` on the bench with the antenna disconnected; `@@Cj` is known to
-  be misleading on M12M).
-- **When** the unit first failed. Expect at or soon after **2024-08-17**,
-  or after a later power cycle or re-acquisition.
-- The replacement receiver's identity and base date, to explain why it
-  works.
+- The exact GT model and the adaptor board (photo or label).
+- On the bench: the reported date is about 1024 weeks behind, and a `@@Gb`
+  date hint fixes it until the next power cycle.
+- When the unit first failed (expected on or after 2022-09-18).
+- The replacement receiver's identity.
+- The owner's EEVBlog posts on tapping the Motorola-side data at the M12
+  board's vias, to link into `community/eevblog/`.
+
+### Note on the M12M (not this unit)
+The iLotus M12M variant (Goshay adaptor) has its own rollover on
+**2024-08-17** (base 2005-01-01; Synergy/iLotus 2019). That's documented in
+`docs/datasheets/m12m-1024-week-rollover.md` and still relevant to M12M
+units, but **not** to this unit's original receiver.
 
 ## Why it may have looked like a *leap second* error (hypotheses)
 The owner reports the failure as a "GPS leap second / week rollover" error.
@@ -55,9 +73,9 @@ Candidate explanations, to test:
 - **H-L1 (wrong-epoch UTC parameters):** the S350 host asks for the UTC
   parameters (`@@Bp` → `@@Co`: ΔtLS, WNt, **WN_LSF (8-bit)**, DN, ΔtLSF;
   Verbeure capture). With the receiver's week 1024 weeks off, the HC12 or
-  `insstated` may resolve the 8-bit WN_LSF relative to a 2005 date. It would
+  `insstated` may resolve the 8-bit WN_LSF relative to a 2003–2007 date. It would
   then see a leap event "pending" or a ΔtLS (18 s today) that's impossible
-  for 2005 (when it was 14 s), and raise a leap alarm or reject the time.
+  for 2007 (when it was 14 s), and raise a leap alarm or reject the time.
   - Note: the live broadcast is still describing the 2016-12-31 leap second
     (WN_LSF = 1929 mod 256 = **137**, DN = 7, ΔtLS = ΔtLSF = 18). 8-bit
     WN_LSF 137 also aliases to GPS weeks **2185 (2021-11-27)** and **2441
@@ -69,6 +87,12 @@ Candidate explanations, to test:
   leap seconds" and that a related 1 s / 1 h error recurs every 70–71 weeks.
   Second-hand and unverified, but it suggests the HC12 firmware has
   leap-second-based epoch logic worth finding in `ChronosHc12.sx`.
+- **H-L4 (empty UTC data from the emulator):** in Verbeure's S200 capture
+  the SA101/MSP430 answered the host's `@@Bp` with an **all-zero `@@Co`**
+  (ΔtLS = 0). If the S350 compares ΔtLS = 0 with its expected 18 s, or
+  never gets valid UTC data from the wrong-epoch module, it may report a
+  leap-second or UTC-offset fault. To check on the bench, run `utc` before
+  and after the date hint.
 - **H-L3 (UI wording only):** the web UI or alarm text may group the
   failure under a leap or UTC heading. Check `leapevent.php` and
   `timing.php`, and ask the owner for the exact message seen.
@@ -77,14 +101,16 @@ Candidate explanations, to test:
 - **Linux-side bug:** no week or leap-resolution code in the Linux daemons
   (strings); ntpd has no leap file and takes leap only from the timing
   engine.
-- **Constellation WNRO 2019-04-06:** the M12M was tested by iLotus through
-  it and passed; the failure is the receiver's own later epoch.
+- **Constellation WNRO 2019-04-06 as the trigger:** the GT-8031's own
+  1024-week window (2003-02-02 → 2022-09-18) spans that date, so 2019 is
+  not when it breaks. (iLotus also tested the M12M through 2019 and it
+  passed.)
 
 ## Next experiments
 1. Ask the owner for the exact error or alarm text and the approximate
    failure date.
-2. Bench-test the original M12M (the owner still has it; procedure in
-   `bench/README.md`, tool `scripts/m12_bench.py`): 9600 8N1 Motorola
+2. Bench-test the original Furuno/SA101 receiver (the owner still has it;
+   procedure in `bench/README.md`, tool `scripts/m12_bench.py`): 9600 8N1 Motorola
    binary, antenna disconnected, `@@Cj` (ID) and `@@Ha01` (base date).
    Then with the antenna connected: observe the reported date, and send
    `@@Gb` with today's date to confirm the epoch is fixed.
