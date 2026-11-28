@@ -16,10 +16,22 @@ reference system.
   login; Claude does not type the password. Claude then runs read-only
   commands in that session.
 
+## System architecture (confirmed 2026-11-28)
+M12 GPS receiver → HC12 microcontroller (`/var/hc12/ChronosHc12.sx`) →
+PCI FPGA timing card (`/dev/fpga`) → Linux (MontaVista 4.0.1, i686) daemons
+`TimeToHC12d` and `insstated` → ntpd refclock `127.127.45.0`. The platform
+codename is "Chronos". Week and leap logic is in the M12 and HC12 firmware,
+not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
+
 ## Ground rules for on-device work
 - **Read-only by default.** No config changes, restarts, flash writes,
   firmware loads or receiver commands that change state unless the user
   explicitly asks for that specific action.
+- **Dangerous tools on the device:** `/home/X86HC12Comm` (interactive, has
+  set-leap, set-UTC and override options), `/home/manualLeapTest` (sets
+  manual leap params), `/home/hc12burn` (reflashes the HC12 and reboots),
+  `/home/cp-usbfpga` (remounts / rw and replaces the FPGA image). Never run
+  these except for agreed *read-only* options.
 - Save raw output under `on-device/raw/` with an ISO timestamp in the
   filename, unedited apart from credential scrubbing.
 - Put interpreted summaries in `on-device/triage/`.

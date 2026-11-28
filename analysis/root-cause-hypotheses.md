@@ -26,8 +26,41 @@ evidence confirms it.
 3. **Host-side handling:** the S350 software, not the receiver, misinterprets
    valid receiver output (e.g. a date sanity check that fails).
 
+## What on-device triage established (2026-11-28)
+See `on-device/triage/2026-11-28-triage2-findings.md`. In short:
+
+```
+M12 GPS receiver ──► HC12 microcontroller (fw: /var/hc12/ChronosHc12.sx)
+                         │  GPS module, leap-second info and pending state,
+                         │  GPS override mode, manual leap module
+                         ▼
+                     FPGA timing card (PCI, /dev/fpga, chronos_fpga.bin)
+                         ▼
+Linux: TimeToHC12d / insstated / ntpd refclock 127.127.45.0 ──► NTP clients
+```
+
+- Linux userland has **no** week-number or rollover logic (no matching
+  strings in `TimeToHC12d` or `insstated`). It only consumes the leap state
+  from the HC12.
+- Hypothesis 3 (Linux host-side handling) is therefore **less likely**. A
+  host-side fault would have to be in the **HC12 firmware**, which sits
+  between the receiver and Linux. Hypotheses 1 and 2 (the M12 itself) and a
+  new hypothesis 3b (HC12 firmware misinterprets valid M12 output) remain.
+- The swap result points at the receiver. Same HC12 firmware and same Linux
+  build, with only the receiver changed, and the fault went away. That
+  favours 1 or 2 over 3b, *unless* the new M12 just reports differently
+  (e.g. a different message set) in a way that sidesteps an HC12 bug.
+
 ## Evidence to gather
-- Receiver firmware IDs (original and replacement) from the device logs or a
-  receiver ID query (read-only `@@Cj`-style ID message if the daemon logs it).
-- The S350 daemon's logs and alarms around the failure.
+- Receiver firmware IDs (original and replacement). Option: the HC12 menu
+  tool `/home/X86HC12Comm` may expose receiver ID or status through *get*
+  options only. Never use its *set* options.
+- Read-only leap state from the HC12 (`X86HC12Comm` option 23, "Get Leap
+  Second info"), compared with the real state (no leap second pending in
+  late 2026; TAI−UTC = 37 s, GPS−UTC = 18 s).
+- A copy of `/var/hc12/ChronosHc12.sx` for offline static analysis: what
+  M12 messages it parses and how it derives the week and leap fields.
+- The web UI pages `leapevent.php` and `timing.php`.
+- When the original receiver was swapped, compared with the 2026-07-12 boot
+  and the `baddata=1010` refclock counter.
 - Dates and explanations from manufacturer notices and community threads.
