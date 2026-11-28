@@ -47,6 +47,8 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 | `community/eevblog/` | EEVBlog thread notes (summaries + links, no bulk copying) |
 | `community/other/` | Other forums, blogs, time-nuts list |
 | `analysis/` | Root-cause analysis, hypotheses, timelines |
+| `bench/` | Bench tests of the removed receivers (procedure, captures, results) |
+| `docs/sources.md` | Index of every external source and whether it was read |
 | `scripts/` | Tooling, e.g. `triage.sh` (run on the device) |
 
 ## Working conventions

@@ -45,6 +45,16 @@ error.
 - Microchip notice 098-50620-110 (2022, Furuno variant) could not be
   retrieved (404). It is listed with the other bulletins as "cited only".
 
+### 2026-11-28: Session 1 (continued), bench test prep
+- Owner still has the original receiver.
+- Extracted the M12+ user guide (pinout, 9600 8N1, `@@Cj`/`@@Ha`/`@@Gb`/
+  `@@Bj`/`@@Bo`/`@@Bp`→`@@Co` formats). Wrote `scripts/m12_bench.py`: query
+  commands, plus `sethint` (an `@@Gb` set, which needs `--yes`). Checksums
+  verified against the guide's example hex strings; decoders tested with
+  synthetic frames. Procedure in `bench/README.md`.
+- Found that the live WN_LSF = 137 aliases to 2021-11-27 and 2026-10-24
+  (phantom-leap hypothesis H-L1).
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -82,8 +92,9 @@ error.
 ## Next steps
 1. Owner: exact error text and failure date; the label/part number of the
    original receiver; whether the original is still available.
-2. Bench-test the original M12M (`@@Cj`, then `@@Ha01` with the antenna
-   disconnected; then `@@Gb` with today's date). This is the decisive
+2. **Bench-test the original receiver** per `bench/README.md` (identify
+   the board first; 3.0 V supply, 3 V logic, 9600 8N1). Expected: 3D fix
+   but a date of about 2007-04 (today − 1024 weeks), corrected by `sethint`. This is the decisive
    confirmation.
 3. Read-only HC12 queries via `X86HC12Comm` *get* options (leap info, GPS
    status), after reviewing its menu with the owner.

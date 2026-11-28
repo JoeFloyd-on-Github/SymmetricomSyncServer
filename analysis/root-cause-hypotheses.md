@@ -58,6 +58,12 @@ Candidate explanations, to test:
   `insstated` may resolve the 8-bit WN_LSF relative to a 2005 date. It would
   then see a leap event "pending" or a ΔtLS (18 s today) that's impossible
   for 2005 (when it was 14 s), and raise a leap alarm or reject the time.
+  - Note: the live broadcast is still describing the 2016-12-31 leap second
+    (WN_LSF = 1929 mod 256 = **137**, DN = 7, ΔtLS = ΔtLSF = 18). 8-bit
+    WN_LSF 137 also aliases to GPS weeks **2185 (2021-11-27)** and **2441
+    (2026-10-24)**. Firmware resolving WN_LSF to the nearest week, without
+    checking ΔtLS == ΔtLSF, would see phantom leap events on those dates.
+    (Dates computed; firmware behaviour not yet observed.)
 - **H-L2 (Datum leap-second WNRO workaround, reported):** Heol Design told a
   time-nuts poster that Datum/Tymserve "attempted to avoid GPS WNRO using
   leap seconds" and that a related 1 s / 1 h error recurs every 70–71 weeks.
@@ -77,7 +83,8 @@ Candidate explanations, to test:
 ## Next experiments
 1. Ask the owner for the exact error or alarm text and the approximate
    failure date.
-2. Bench-test the original M12M if it's available: 9600 8N1 Motorola
+2. Bench-test the original M12M (the owner still has it; procedure in
+   `bench/README.md`, tool `scripts/m12_bench.py`): 9600 8N1 Motorola
    binary, antenna disconnected, `@@Cj` (ID) and `@@Ha01` (base date).
    Then with the antenna connected: observe the reported date, and send
    `@@Gb` with today's date to confirm the epoch is fixed.
