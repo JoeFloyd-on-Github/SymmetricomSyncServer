@@ -44,15 +44,22 @@ and forum research.
 - Pasting a script into bash: the `#!/bin/sh` line triggers bash history
   expansion (`event not found`). Harmless, but strip it when pasting.
 
+## Answered
+- The original M12 was swapped out **before** the 2026-07-12 boot (owner,
+  2026-11-28). So nothing on the running system (logs, refclock counters)
+  shows the original fault. Evidence for it has to come from the original
+  receiver itself, the HC12 firmware, documents or community reports.
+  `baddata=1010` (about 4.6 h of polls) is probably post-boot warm-up with
+  the new receiver.
+
 ## Open questions
-- When was the original M12 swapped out, relative to the 2026-07-12 boot?
-  What part numbers and firmware versions do the old and new receivers
-  have? Is the old receiver still available?
+- What part numbers and firmware versions do the old and new receivers
+  have? Is the old receiver still available to test?
 - What does the HC12 report for leap seconds and pending state right now
   (read-only query)?
 - How does `ChronosHc12.sx` parse M12 messages and derive the week, date
   and leap state?
-- What caused the 1010 `baddata` refclock samples?
+- Confirm the 1010 `baddata` samples are post-boot warm-up (event log or web UI).
 - Is the Rb lock alarm flapping a hardware ageing issue?
 - What do the Symmetricom/Microsemi bulletins and the EEVBlog threads say,
   with dates?

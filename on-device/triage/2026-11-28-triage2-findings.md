@@ -72,9 +72,17 @@ syslog history covers only about 28 hours (`messages.1` starts
 - Refclock `127.127.45.0` clockvar: `baddata=1010`, which did **not**
   change between pass 1 (23:04) and pass 2 (23:08) while `poll` went from
   726071 to 726086. So the bad-data events are **historical**, not ongoing.
-  The counter has run since the Jul 12 boot. **Open:** did they happen with
-  the replacement receiver (around boot or acquisition) or with the original?
-  This depends on when the receiver was swapped.
+  The counter has run since the Jul 12 boot.
+  - **Owner confirmed (2026-11-28): the original M12 was swapped out
+    *before* the 2026-07-12 boot.** So all 1010 bad samples came from the
+    **replacement** receiver and tell us nothing directly about the original
+    fault.
+  - 138 d 17:54 uptime ÷ 726 086 polls is about 16.5 s per poll, so 1010
+    polls is about **4.6 h**. *Hypothesis:* they are the warm-up period
+    after the Jul 12 boot (Rb oscillator warm-up plus GPS acquisition and
+    position survey), during which the timing engine flags time as bad. To
+    confirm, find whether a reboot resets the counter and the bad-data
+    period, or whether the web UI's event log shows lock times.
 
 ## Alarms
 - Only one alarm type in about 28 h of logs: **Timing Rubidium Lock Alarm**
