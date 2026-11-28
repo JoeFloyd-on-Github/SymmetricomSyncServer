@@ -103,6 +103,18 @@ still unexplained (H-L1/H-L4).
 - Recommendation: keep the GT-8736 (faster lock) and develop the HC12
   `@@Gb` fix to revive the GT-8036 and carry the GT-8736 past 2032-08-15.
 
+### 2026-11-28: Session 1 (continued), HC12 firmware copied
+- netcat transfer failed: outbound TCP is blocked on the S350, and the shell
+  is uid 504. Used the hex dump instead. Seven files copied and
+  MD5-verified, including `ChronosHc12.sx` and `/sbin/hc12downld`, into the
+  gitignored `firmware/s350/`.
+- First look (`analysis/hc12-firmware-first-look.md`): the S-record maps
+  to an HCS12 with paged flash (entry 0x435D). The receiver command table
+  has **no `Gb`**, which confirms statically that the HC12 never sends a
+  date hint (Linux-side fix S2 unlikely; firmware patch S1 is the path).
+  The HC12 also does its own leap-second scheduling from `@@Co`
+  (dtls/dtlsf debug strings), a likely source of the "leap second" error.
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
@@ -144,15 +156,14 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. Get `ChronosHc12.sx`, `X86HC12Comm` and `TimeToHC12d` off the device
-   (agree a read-only transfer method with the owner) and disassemble the
-   HC12 image in Ghidra: init sequence, UART TX, time-set handler, and any
-   `@@Gb` emitter (decides S2 against S1 in `analysis/fix-options.md`).
-2. Bench-test the spare GT-8036 per `bench/README.md`: confirm the zeroed
-   date, then prove `sethint`, after `@@Cf` and after `@@Gd`.
-3. Sniff the S350 boot sequence on the Motorola-side vias (owner's method)
-   to capture the real HC12 init burst.
-4. Owner: the exact error text and the approximate failure date with the
+1. Second hex dump: `/usr/lib/libChronosHC12.so`, `hc12init`, `hc12inits`,
+   `hc12ver`, `/sbin/upghc12`, `updhc12cnf.pl`.
+2. Ghidra on `ChronosHc12.sx` (HCS12, paged): UART TX, the init sequence
+   walking the command table, the `Cf` send site (patch hook), and the
+   leap-second scheduler reading `Co`.
+3. Reverse `hc12downld` (on-device flash protocol) and identify the HCS12
+   part; plan BDM recovery before any reflash.
+4. Bench-test the spare GT-8036: zeroed date, then `sethint` after `@@Cf`
+   and after `@@Gd`.
+5. Owner: the exact error text and the approximate failure date with the
    GT-8036.
-5. Web UI inspection (`leapevent.php`, `timing.php`, `status.php`, alarms)
-   → `web-inspection/`.

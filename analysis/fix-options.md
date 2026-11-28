@@ -49,7 +49,14 @@ The S350's HC12 never sends it. So every working fix is one of two things:
   image leaves the unit without GPS or timing control until it's
   reflashed over BDM.
 
-### S2. A Linux-side date push through the existing HC12 interface (*our lead, untested*)
+### S2. A Linux-side date push through the existing HC12 interface (*our lead, now unlikely*)
+> **Update 2026-11-28:** static look at `ChronosHc12.sx`: the HC12's
+> receiver command table is `Gd Ge Ha Bp Hn Gf Ga As Aw Bj Gj Cf Co`, and
+> `Gb` doesn't appear anywhere in the image. With no `Gb` emitter, a
+> Linux-side time-set can't reach the receiver as a date hint. S1 (firmware
+> patch) is the realistic software path. See
+> `analysis/hc12-firmware-first-look.md`.
+
 - The HC12 exposes `Set UTC Time & Date`, `GPS_OverrideMode` and
   leap-second set commands (strings in `/home/X86HC12Comm`), and
   `TimeToHC12d` already "transfers Linux time to HC12". **If** the HC12
