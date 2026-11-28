@@ -71,6 +71,15 @@ still unexplained (H-L1/H-L4).
   date. The via locations and tapping method weren't in the pages read
   (pages 5–7); they may be in other posts.
 
+### 2026-11-28: Session 1 (continued), owner's via posts
+- Read the owner's threads: S350/GT-8031 rollover (`s350-gt8031-week-rollover.md`)
+  and S200 GPS lock (`s200-gps-lock-question.md`).
+- New facts: the original is a **GT-8036** (GT-8031 + MSP430). Motorola
+  TX/RX vias are under a sticker; the GT-8031 has an NMEA header.
+  dj831's measurements confirm the 2003-02-02 base and the 2022-09-18 wrap,
+  and show the ZDA date hint is RAM-only. The replacement is likely a
+  **GT-8736**.
+
 ## Lessons for on-device sessions
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
@@ -90,8 +99,10 @@ still unexplained (H-L1/H-L4).
   the new receiver.
 
 ## Open questions
-- What part numbers and firmware versions do the old and new receivers
-  have? Is the old receiver still available to test?
+- Confirm the labels: is the original a GT-8036 with a GT-8031 or a
+  GT-8031F? Is the replacement a GT-8736? (The owner still has the original.)
+- Copy the owner's 2022 photos (`20221126_165135.jpg`, screenshot) into
+  `community/eevblog/images/` with the via locations marked.
 - What does the HC12 report for leap seconds and pending state right now
   (read-only query)?
 - How does `ChronosHc12.sx` parse M12 messages and derive the week, date

@@ -24,9 +24,15 @@ probably doesn't implement that message. That's useful data in itself.
 - Photograph both sides. Record the Furuno module model (GT-8031 /
   GT-8031H / GT-8031F …), the adaptor board name and revision (Pentar
   SA101?), the MSP430 part, and any labels or date codes.
-- Note where the **vias** are that the owner used to tap the Motorola-side
-  data (see the owner's EEVBlog posts; link them in
-  `community/eevblog/`).
+- Tap points (owner, EEVBlog 2022-11-26, photos in that post):
+  - **Motorola side:** two vias on the upward-facing side, **under a
+    sticker**. TX bursts once a second; RX is quiet.
+  - **NMEA side:** the GT-8031's own pin header, between the GT-8031 and
+    the MSP430.
+  Capturing both at once shows whether the GT-8031 flags its date invalid
+  or the MSP430 zeroes it. Reference: dj831's GT-8031 bench notes (power-on
+  default 2002-01-01, ZDA accepted but held in RAM only) in
+  `community/eevblog/s350-gt8031-week-rollover.md`.
 
 ## 1. Power and logic levels: measure before connecting
 The SA101 sits in the M12 slot, so its 10-pin header *should* follow the
@@ -62,7 +68,8 @@ with two UART RX inputs. This records exactly what the HC12 sends (the init
 burst, whether `@@Gb` is ever sent, `@@Bp` requests) and what the receiver
 answers (`@@Ha` date, `@@Co` UTC data). A passive capture can run alongside
 the bench test. It needs a decoder for both directions (to do: add a
-`sniff` mode to the script).
+`sniff` mode to the script). On the bench, an NMEA ZDA sent on the GT-8031
+side is an alternative date hint (Furuno SE18-100-034-02). It's volatile.
 
 ## 2. Procedure
 Install pyserial on the host (`python3 -m pip install pyserial`). The

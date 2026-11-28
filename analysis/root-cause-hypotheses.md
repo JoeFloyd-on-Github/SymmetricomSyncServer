@@ -38,6 +38,18 @@ Evidence chain:
    (Observed on the owner's S200s; same receiver and adaptor family.) See
    `community/eevblog/s200-teardown-upgrade-to-s250.md`.
 1. **Confirmed (owner):** the original receiver is a Furuno GT-type board.
+   Per the owner's 2022 posts it's a **GT-8036**: a GT-8031 plus an MSP430
+   translating NMEA ↔ Motorola binary. Others call the carrier the "Pentar
+   SA101". Motorola TX/RX is reachable at two vias under a sticker; the
+   GT-8031 has its own NMEA header
+   (`community/eevblog/s350-gt8031-week-rollover.md`).
+1a. **Measured by a third party (dj831, EEVBlog 2023-05-22):** a GT-8031
+   given a ZDA date with battery backup later reported a 2003 date, offset
+   from 2003-02-02 by exactly the time elapsed since 2022-09-18. This
+   directly confirms the **2003-02-02 base → 2022-09-18 wrap**. A ZDA date
+   hint is accepted but kept **only in RAM**, so it must be re-sent at every
+   start. Furuno service bulletin **SE18-100-034-02** (cited) documents the
+   ZDA date-setting route (valid to 2079).
    The exact model is to be read from the label (GT-8031 / GT-8031H /
    GT-8031F).
 2. **Confirmed (vendor notice, cited):** Microchip notice 098-50620-110
@@ -58,7 +70,9 @@ Evidence chain:
    On an S200 with a GT-8031, injecting `@@Gb` after the host's init burst
    fixed the date (Verbeure 2024-08-18).
 6. **Confirmed (owner):** replacing only the receiver fixed the unit (same
-   HC12 and Linux firmware). The replacement's base date must be later.
+   HC12 and Linux firmware). Per the owner's 2023 posts the replacement is
+   most likely a **Furuno GT-8736** (reported rollover 2032), which "restores
+   full operation" in S300/S350 (`community/eevblog/s200-gps-lock-question.md`).
 
 Still to confirm:
 - The exact GT model and the adaptor board (photo or label).
@@ -67,7 +81,7 @@ Still to confirm:
 - The exact Furuno model: the owner's 2022 post says "GT-8036"; others say
   GT-8031/8031F. Read the label.
 - When the unit first failed (expected on or after 2022-09-18).
-- The replacement receiver's identity.
+- The replacement receiver's identity (GT-8736?).
 - The owner's EEVBlog posts on tapping the Motorola-side data at the M12
   board's vias, to link into `community/eevblog/`.
 
