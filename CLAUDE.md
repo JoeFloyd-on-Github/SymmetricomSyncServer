@@ -12,9 +12,14 @@ reference system.
 - **Credentials are not stored in this repo.** The user keeps them. Never write
   passwords, keys or tokens into any committed file, including raw captures:
   scrub them before committing.
-- A root bash shell can be reached from the telnet CLI. The user does the
-  login; Claude does not type the password. Claude then runs read-only
-  commands in that session.
+- A bash shell can be reached from the telnet CLI (`root eng sys cat
+  "/dev/null && bash"`). Despite the "root" in the CLI command, it runs as
+  **uid 504 (admin), not root**. The user does the login; Claude does not
+  type the password.
+- Getting data off the device: **outbound TCP from the S350 is blocked**
+  (BusyBox 1.6.0 `nc` never connects; the iptables filter table is loaded;
+  `iptables` isn't usable as admin). Use a logged session (`script -f`)
+  with hex dumps (`scripts/dump_hc12.sh` → `scripts/extract_dump.py`).
 
 ## Receivers
 - Original (failed): Furuno **GT-8036** (GT-8031 + MSP430 Motorola emulation;

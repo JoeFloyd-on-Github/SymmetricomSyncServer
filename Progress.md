@@ -104,6 +104,9 @@ still unexplained (H-L1/H-L4).
   `@@Gb` fix to revive the GT-8036 and carry the GT-8736 past 2032-08-15.
 
 ## Lessons for on-device sessions
+- The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
+  is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
+  with the hex-dump method instead.
 - Log the telnet session from the start:
   `script -f <log> -c "telnet 192.168.1.35"`. The S350 drops the login
   prompt after about 60 s, so log in promptly.
