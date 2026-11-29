@@ -1,0 +1,33 @@
+# Owner-pasted output (chat), 2026-11-29 15:44:20 EST, S350 bash shell.
+# The owner configured 0/1/2.pool.ntp.org and time.cloudflare.com (iburst minpoll 4 maxpoll 4)
+# and restarted ntpd (owner's change). Read-only commands as before.
+< /etc/ntp.conf | grep -v '^ *$'
+Sun Nov 29 15:44:20 EST 2026
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+*127.127.45.0    .GPS.            0 l    6   16   77    0.000   -0.122   0.273
++204.2.134.172   44.24.199.34     3 u    -   16   67   61.489    0.073   0.974
+-144.202.66.214  132.239.1.6      2 u   16   16   37   36.439    2.007   0.943
++2602:81b:9000:: 127.67.113.92    2 u   16   16   37   61.818   -0.601   1.101
+-2606:4700:f1::1 10.222.8.4       3 u   17   16   37    3.744    0.616   0.959
+assID=0 status=0064 leap_none, sync_unspec, 6 events, event_peer/strat_chg,
+version="ntpd 4.2.4p8@1.1607-o Thu Mar 10 18:46:30 UTC 2016 (1)",
+processor="i686",
+system="Linux/2.6.10_mvl401-pc_target.Gryphon.2.10.2009.1201126",
+leap=00, stratum=1, precision=-20, rootdelay=0.000,
+rootdispersion=188.203, peer=13083, refid=GPS,
+reftime=eeb70d1e.5b7a491b  Sun, Nov 29 2026 15:44:14.357, poll=4,
+clock=eeb70d24.7a4231d4  Sun, Nov 29 2026 15:44:20.477, state=4,
+offset=-0.122, frequency=-79.498, jitter=0.273, noise=0.872,
+stability=0.295, tai=0
+***Illegal integer value 127.127.45.0
+restrict default kod nomodify notrap nopeer noquery
+restrict -6 default kod nomodify notrap nopeer noquery
+restrict 127.0.0.1
+restrict ::1
+server 127.127.45.0 prefer # pseudoaddress for the timing engine
+driftfile /etc/ntp.drift
+server 0.pool.ntp.org iburst minpoll 4 maxpoll 4
+server 1.pool.ntp.org iburst minpoll 4 maxpoll 4
+server 2.pool.ntp.org iburst minpoll 4 maxpoll 4
+server time.cloudflare.com iburst minpoll 4 maxpoll 4

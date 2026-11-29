@@ -398,6 +398,11 @@ still unexplained (H-L1/H-L4).
               - Wording corrected: stratum 1 comes from the local
                 refclock, and the oscillator is effectively free-running
                 ("NTP module" = Linux-FPGA bias, not outside NTP).
+              - **With four outside peers** (0/1/2.pool, Cloudflare;
+                IPv6 works), the FPGA clock is within ~1 ms of UTC
+                (Cloudflare 3.7 ms delay: refclock ~0.7 ms behind).
+                - Track over hours/days to measure the free-running
+                  drift.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

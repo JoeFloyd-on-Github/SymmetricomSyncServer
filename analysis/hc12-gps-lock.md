@@ -276,6 +276,31 @@ together.
   - use 3–4 better (lower-delay, lower-stratum) servers;
   - consider `noselect` if they should only monitor.
 
+### Four outside peers (15:44:20 EST)
+The owner configured 0/1/2.pool.ntp.org and time.cloudflare.com. Raw:
+`on-device/raw/2026-11-29T2044Z-ntpq-four-peers-owner-paste.txt`.
+
+| Peer | St | Delay ms | Offset ms | Tally |
+|---|---|---|---|---|
+| FPGA refclock | 0 | — | −0.122 | `*` |
+| 204.2.134.172 | 3 | 61.5 | +0.073 | `+` |
+| 144.202.66.214 | 2 | 36.4 | +2.007 | `-` |
+| 2602:81b:9000:: | 2 | 61.8 | −0.601 | `+` |
+| 2606:4700:f1::1 (Cloudflare) | 3 | 3.7 | +0.616 | `-` |
+
+- **The FPGA clock agrees with outside UTC to within about 1 ms**
+  (confirmed, at this snapshot).
+  - Cloudflare, the lowest delay with a ±1.9 ms bound, puts the
+    refclock about 0.7 ms behind.
+  - The other peers scatter within their larger bounds.
+- **IPv6 works** from the S350.
+- **What this doesn't show:** whether the FPGA's phase and frequency are
+  GPS-disciplined. It *is* consistent with an oscillator that was set
+  from GPS time of day and holds well (possibly the rubidium option seen
+  in the 2026-11-28 alarms).
+- **Next:** repeat over hours or days. A steady drift of the pool and
+  Cloudflare offsets would show the free-running rate.
+
 ## Why ntpd still says stratum 1 (2026-11-29)
 - **The owner's observation:** the S350 reports stratum 1, which matches
   the 2026-11-28 triage: ntpd stratum 1, refid `GPS`, reach 377, offset
