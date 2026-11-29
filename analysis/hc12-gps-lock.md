@@ -110,6 +110,42 @@ signal reaches at least the HC12.
 - **Clue:** after each event the HC12 reads FPGA registers 0x20–0x23 and
   0x10. These are probably a time-interval measurement.
 
+## The FPGA registers read around the event (decoded 2026-11-29)
+Callers were found by hooking `spi_fpga_xfer` (34:8B0D) in the emulator.
+CALL pushes the page byte first, then the return address. Routines not in
+the static listing were disassembled from the raw bytes.
+
+| FPGA register | HC12 routine | Meaning |
+|---|---|---|
+| **0x30** bit 0 | 31:8263 (read), 31:8276 (write 1) | 1PPS event ready / acknowledge |
+| **0x20–0x23** | 31:81DC(channel) → `rt_switch` picks 0x20/0x24/0x28/0x2C/0x3C; reads 4 bytes; masks the top 4 bits | **28-bit FPGA sub-second counter, 5 ns ticks (200 MHz), latched at the 1PPS edge.** `TimeToHC12d` reads the same 28-bit, ×5 ns format from the FPGA clock. 33:98EF reads channel 0 (0x20) on every event into `$1DDC`/`$1DDE`, and copies it to `$1DE0`/`$1DE2` when lock is granted |
+| 0x24, 0x28, 0x2C, 0x3C | same routine, other channels | Other latched timestamps (other references?), not traced |
+| 31:8214(channel) | same registers, top 4 bits (`>> 28`) | A per-channel 4-bit status |
+| **0x10** | 31:82A3: bits 1:0 → 0/2/3; 31:82CB: NOT bit 4; 31:82E6: bit 3 | FPGA status bits, not in the lock path |
+
+- **Confirmed:** the lock decision doesn't use the timestamp value, only
+  the spacing of events.
+- **Where the timestamp goes:** to frequency steering. In the emulator,
+  with the timestamp set to 0x0123456 (5.965 ms), the FreqSteer bias
+  `34,13` reads **5.965158e-03 s**.
+
+## Read-only queries that show whether the FPGA flags the GPS 1PPS (emulator)
+`analysis/emulation-runs/pps-event-sweep-{off,on}.txt`,
+`emulator/tests/pps_event_sweep.py`. Both runs have the GPS module enabled.
+
+| Query | No FPGA events | FPGA events every 1PPS |
+|---|---|---|
+| `34,13` FreqSteer bias (`getHC12ModuleBias`) | 4.375e-06 | **timestamp × 5 ns** (5.965158e-03) |
+| `34,43` current steering source (`getHC12ModuleClkMangCurrentSrc`) | 0 | **1** (GPS) |
+| `34,99` test string | `… HW State 0 …` | `… HW State 1 …`, Tau 25 |
+| `35,99` test string | `out src 0 0` | `out src 1 1` |
+| `34,104/105` | `HW State 0 Src 0 Stratum 16` | `HW State 1 Src 1 Stratum 0` |
+
+**On the S350**, via `X86HC12Comm -d`, all reads:
+- option 2 with module 34 → `34,13`;
+- option 17 → `34,43`;
+- option 99 with module 34 or 35 → `34,99` / `35,99`.
+
 ## Next steps
 1. Find a read-only host query that reports the FPGA's 1PPS
    status/statistics (modules 16 "1PPS Ref" and 34 "FreqSteer"). Do it
