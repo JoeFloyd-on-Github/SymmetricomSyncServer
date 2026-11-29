@@ -31,6 +31,33 @@
   - This decides whether the installed GT-8736 keeps its date across
     power cycles (Furuno: to 2099 with backup).
 
+## GT-87 Hardware Specifications (SE16-410-013-01, 2017-08-23)
+Read 2026-11-29 (owner saved it after accepting Furuno's terms).
+- **Serial formats** (ch. 3): NMEA (default, v4.10, 38400 bps) and
+  **"M12 binary protocol"**. This confirms the GT-87 module itself runs
+  the M12 binary mode.
+- **Inside** (ch. 4):
+  - the eRideOPUS 7 receiver chip (ARM9);
+  - **flash ROM "for firmware and data storage"**;
+  - a TCXO;
+  - a **32 kHz crystal for the RTC**;
+  - a SAW filter and power-on reset.
+- **Backup pin** (ch. 5, pin 22, `VBK`): backup power input, "leave open
+  if battery backup function is not used". 1.4–3.6 V. It draws 9 µA
+  typical (20 µA max) with VCC off, and 0.4 µA while VCC is on
+  (table 6.2).
+- **Not in the hardware spec:** what exactly the flash keeps. The PFEC
+  backup list (ch. 14 above) says the time, almanac and so on return to
+  defaults without backup power. So the date is held by the
+  backup-powered RTC/RAM, not the flash, as far as these documents say.
+- **For the GT-8736:**
+  - The module's `VBK` presumably runs to M12 connector pin 6, "Battery",
+    on the GT-8736 carrier (*hypothesis*; the carrier isn't documented
+    here).
+  - If the S350 leaves pin 6 unconnected, the receiver loses its date at
+    every power cycle and relies on the satellites plus its internal
+    window (to 2032-08-15), or on a `@@Gb` hint.
+
 ## Date/time setting: `ZDA` input (§5.3, p. 6)
 - **Format:** `$..ZDA` sets UTC date and time, plus a local zone. Year
   range 2013–2099. An invalid field voids the whole entry.
