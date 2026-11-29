@@ -13,8 +13,7 @@ import sys
 def main(log, outdir):
     text = open(log, "rb").read().decode("latin-1").replace("\r", "")
     md5 = {}
-    m = re.search(r"##### md5\n(.*?)\n#####", text, re.S)
-    if m:
+    for m in re.finditer(r"##### md5\n(.*?)\n#####", text, re.S):  # one per dump run
         for line in m.group(1).splitlines():
             parts = line.split()
             if len(parts) == 2 and re.fullmatch(r"[0-9a-f]{32}", parts[0]):

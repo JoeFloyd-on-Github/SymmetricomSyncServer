@@ -21,11 +21,57 @@ Other device md5s captured (not copied): `home/cp-usbfpga`
 `9a85c0a2…`, `home/fpgademo` `914098f5…`, `home/putdata` `f5f93677…`,
 `home/test.vf` `1dc973b5…`, `home/vftool` `e1a9d146…`.
 
-**More HC12-related files found, not yet copied** (next dump):
-`/usr/lib/libChronosHC12.so` (host-side HC12 API, probably the most useful),
-`/usr/bin/hc12init`, `/usr/bin/hc12inits`, `/usr/bin/hc12ver`,
-`/usr/bin/hc12tzone`, `/usr/bin/hc12dst`, `/usr/bin/hc12mlreader`,
-`/usr/bin/updhc12cnf.pl`, `/sbin/upghc12`, `/service/timetohc12`.
+### Part 2 (same session, `scripts/dump_hc12_part2.sh`), all verified
+| Device path | Bytes | MD5 |
+|---|---|---|
+| `/usr/lib/libChronosHC12.so` | 153192 | `10f8dc54ad7eb30e859c3e45188ca718` |
+| `/usr/lib/libChronosBasic.so` | 49712 | `79ac9bd75b658cf3218b73b54b233c21` |
+| `/usr/lib/libChronosDB.so` | 123184 | `d38f516fc207024d9eda2a5ca604afd9` |
+| `/usr/lib/libChronosDBemb.so` | 89776 | `f96fda2eb469776a15318cd917ec1fb2` |
+| `/usr/lib/libChronosPM.so` | 13492 | `8ef884564179638382252c586a2a1c83` |
+| `/usr/lib/libChronosRadius.so` | 54584 | `fd830eea4f4d0371d2521d38e301fdcd` |
+| `/usr/lib/libChronosSeeprom.so` | 113676 | `6126b0ffe269878f6bb1ca674f4476b9` |
+| `/usr/lib/libChronosState.so` | 102232 | `29c091f40211e651cabb3eba8d6cb7cc` |
+| `/usr/lib/libChronosTacplus.so` | 44184 | `3eb01b0557ff32ec4378f14269431f4f` |
+| `/usr/lib/libChronosUtils.so` | 110620 | `d0138ba246ea042bd3a0155d03da5700` |
+| `/usr/bin/hc12init` | 41904 | `c3100a3111741a3937f1fc5ea1c7d995` |
+| `/usr/bin/hc12inits` | 41784 | `0de2243262b9591bd37d26c61254b8fe` |
+| `/usr/bin/hc12mlreader` | 50456 | `a726d5bbd9082b3af7262ddd1c6274fc` |
+| `/usr/bin/hc12dst` | 8644 | `5b4389860171382f9d1a6695a3672ba9` |
+| `/usr/bin/hc12tzone` | 8924 | `9511f412c279ecdecc98fe5c66fe1ce6` |
+| `/usr/bin/hc12ver` | 3892 | `b406483e1e8164914c27559512eae9be` |
+| `/usr/bin/updhc12cnf.pl` | 1590 | `7b797e8bf3a6683b4ae57e4dbd2061c7` |
+| `/sbin/upghc12` | 3441 | `c44e04308a184cb572bc6adf031ddc96` |
+| `/service/timetohc12/run` | 415 | `b158fb2b184ca6424a9f529d659e8ea3` |
+
+The full manifest is `firmware/MANIFEST.md5` (26 files, 1.4 MB). The raw
+capture log is in `firmware/capture-logs/` (it contains no password; the
+telnet prompt doesn't echo it).
+
+## Host-side HC12 API (libChronosHC12.so, first look)
+- 542 exported symbols: a C API (`get/setHC12Module…`) plus C++ wrappers
+  (`hc12Wrapper::`, `baseWrapper::`).
+- Time, GPS and leap-related exports include `setHC12ModuleDateTime`,
+  `setHC12ModuleClkEpochTime`, `get/setHC12ModuleGPS_OverrideMode`,
+  `get/setHC12ModuleGpsTraim`, `getHC12ModuleGpsTraimStatus`,
+  `get/setHC12ModuleLeapSecInfo`, `get/setHC12ModuleSystem_LeapSec_Params`,
+  `getHC12ModuleLeapSecondHistory`, `clearHC12ModuleLeapSecondHistory`,
+  `getHC12ModuleLeapSecondEventTimeSrc`, `hc12Wrapper::getUtcValid()`,
+  `hc12Wrapper::getLeapSecOffset()`, `baseWrapper::setIgnoreUTC(long)`,
+  and `baseWrapper::Set/GetManualLeapSecParams`.
+- **Read-only candidates for the next on-device session:**
+  `getHC12ModuleLeapSecondHistory` / `getHC12ModuleLeapSecInfo` (the leap
+  history may show the original failure), `getUtcValid`,
+  `getGPSDescription`.
+
+## Official HC12 upgrade path (`/sbin/upghc12`)
+- This is "HC12 upgrade type 3", run from a firmware update package
+  (`upgradescripts/upgfuncs`, an RPM). This copy is the **SAASM** variant:
+  it checks `/usr/sbin/hasSaasmGps`, puts the receiver in standby with
+  `/usr/bin/setReceiverMode --standby`, and warns that the receiver needs
+  about 15 minutes to reacquire after the HC12 reset.
+- This is the mechanism a non-BDM update package (fix S3) would use to
+  install a patched `ChronosHc12.sx`.
 
 ## ChronosHc12.sx structure
 - S0 header (build path): `C:\Chronos2_HC12Released\bin\ChronosS300S350.prm`.
