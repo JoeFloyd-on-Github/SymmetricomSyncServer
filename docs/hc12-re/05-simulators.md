@@ -74,6 +74,12 @@ lives in receiver RAM, so a receiver reset loses it (test B4).
 `cf_clears_hint=True` makes `@@Cf` forget it too. Real behaviour is
 unknown, so both are tested.
 
+**Known gap (found 2026-11-29):** the default `@@Ha` channel status is
+0x00A2, which has no bit 11 ("used for time solution"). The HC12 builds
+its satellite count (`1,12`) and list (`1,17`) from channels with bit 11
+set, so with the default model both read 0. No other test depends on
+them. `emulator/tests/satlist_probe.py` sets the bits explicitly.
+
 `gb_sets_time=N` (added 2026-11-29) is a **worst-case model, not known
 behaviour**:
 - each `@@Gb` also overwrites the receiver's clock with the hint date and

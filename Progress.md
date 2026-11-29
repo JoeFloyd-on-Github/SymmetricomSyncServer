@@ -324,6 +324,13 @@ still unexplained (H-L1/H-L4).
       - The date is kept in battery-backed RAM, never in flash.
       - **Open:** does the GT-8736's M12 mode use GLONASS? If it does,
         the installed receiver has no 2032 problem.
+      - **Plan for a read-only check** on the S350:
+        `on-device/plans/2026-11-29-gt8736-glonass-check.md`, using
+        `X86HC12Comm` getter options 9/36/35 with piped input.
+        - The emulator shows the HC12 passes satellite IDs above 32 to
+          Linux unchanged (`emulator/tests/satlist_probe.py`).
+        - `X86HC12Comm`'s menu labels for 35 and 36 are swapped relative
+          to its code.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

@@ -63,6 +63,7 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 |---|---|
 | `on-device/raw/` | Unedited captures from the device shell (timestamped) |
 | `on-device/triage/` | Per-area findings from the shell (hardware, OS, services, GPS) |
+| `on-device/plans/` | Planned on-device checks (exact commands, risk notes, how to read the result) |
 | `web-inspection/` | Web UI notes, saved pages, screenshots |
 | `docs/manufacturer/` | Symmetricom/Microsemi manuals, release notes, bulletins |
 | `docs/datasheets/` | M12/M12M receiver docs, Oncore binary protocol references (summaries in our own words) |
