@@ -2,9 +2,10 @@
 
 Copied off the S350 with the hex-dump method (`scripts/dump_hc12.sh` →
 `scripts/extract_dump.py`) in a logged telnet session. Every file matches
-the device's `md5sum`. The copies live in **`firmware/s350/`**, which is
-**gitignored**: these are Symmetricom's copyrighted binaries and must not be
-committed or published. Only hashes and findings are recorded here.
+the device's `md5sum`. The copies are in **`firmware/s350/`**, committed
+at the owner's request for device and API documentation. They are
+Symmetricom's copyrighted files; see `firmware/README.md` for provenance
+and terms.
 
 ## Inventory (all verified against the device md5sum)
 | Device path | Bytes | MD5 | Type |
@@ -44,7 +45,7 @@ Other device md5s captured (not copied): `home/cp-usbfpga`
 | `/sbin/upghc12` | 3441 | `c44e04308a184cb572bc6adf031ddc96` |
 | `/service/timetohc12/run` | 415 | `b158fb2b184ca6424a9f529d659e8ea3` |
 
-The full manifest is `firmware/MANIFEST.md5` (26 files, 1.4 MB). The raw
+The full manifest is `firmware/MANIFEST.md5` (26 files, about 1.4 MB of binaries). The raw
 capture log is in `firmware/capture-logs/` (it contains no password; the
 telnet prompt doesn't echo it).
 

@@ -106,14 +106,23 @@ still unexplained (H-L1/H-L4).
 ### 2026-11-28: Session 1 (continued), HC12 firmware copied
 - netcat transfer failed: outbound TCP is blocked on the S350, and the shell
   is uid 504. Used the hex dump instead. Seven files copied and
-  MD5-verified, including `ChronosHc12.sx` and `/sbin/hc12downld`, into the
-  gitignored `firmware/s350/`.
+  MD5-verified, including `ChronosHc12.sx` and `/sbin/hc12downld`, into
+  `firmware/s350/`.
 - First look (`analysis/hc12-firmware-first-look.md`): the S-record maps
   to an HCS12 with paged flash (entry 0x435D). The receiver command table
   has **no `Gb`**, which confirms statically that the HC12 never sends a
   date hint (Linux-side fix S2 unlikely; firmware patch S1 is the path).
   The HC12 also does its own leap-second scheduling from `@@Co`
   (dtls/dtlsf debug strings), a likely source of the "leap second" error.
+
+### 2026-11-28: Session 1 (continued), part-2 dump and firmware committed
+- Part 2 copied 19 more files (the ten `libChronos*.so` libraries, the
+  `hc12*` tools, `upghc12`, `updhc12cnf.pl`, the timetohc12 run script).
+  All 26 files are MD5-verified against the device.
+- At the owner's request, the recovered files are committed under
+  `firmware/` with a provenance README (`firmware/README.md`): source unit,
+  method, date, hashes, copyright, and purpose (documenting the device and
+  its software API). The repo is public; the owner chose to publish.
 
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350

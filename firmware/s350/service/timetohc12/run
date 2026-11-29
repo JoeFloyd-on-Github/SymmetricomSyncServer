@@ -1,0 +1,18 @@
+#! /bin/sh
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+DAEMON=/usr/bin/TimeToHC12d
+PAUSE=10
+pidfile=/var/run/TimeToHC12d.pid
+
+while :
+do
+	ps -ax | grep $DAEMON | grep -v -q grep
+	if [ $? -ne 0 ]; then
+		[ -f $pidfile ] && rm -f $pidfile
+		echo -n "Starting software transferring Linux time to HC12 daemon: TimeToHC12d"
+		start-stop-daemon --start --quiet --pidfile $pidfile --exec $DAEMON
+		echo "."
+	fi
+	sleep $PAUSE
+done

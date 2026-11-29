@@ -1,0 +1,129 @@
+#!/bin/sh
+
+# Source the functions script. HC12 upgrade type is 3.
+source upgradescripts/upgfuncs $*
+
+
+get_upginfo
+[ $? -ne 0 ] && exit 1
+
+log_message $CATINFO "upgrade type is $UPGTYPE."
+log_message $CATINFO "upgrade rpm is $UPGRPM."
+if [ $DBGOUTPUT -eq 1 ]; then
+	list_dir $MOUNTTMP "beginning upgrading"
+fi
+
+# This function has to be called before performing actual upgrade.
+get_sysinfo
+
+QUERY_SAASM=/usr/sbin/hasSaasmGps
+if [ ! -x ${QUERY_SAASM} ]
+then
+    log_message $CATERROR "Installing SAASM package on wrong system"
+    exit 1
+fi
+res=$(${QUERY_SAASM})
+STATUS=$?
+if [ $STATUS -eq 0 ]
+then
+    log_message $CATERROR "Installing SAASM package on non-SAASM system ($res)"
+    exit 1
+fi
+
+#
+# OK, we know we are on a Saasm system.  So, now we need to put the receiver in
+# standby mode.
+SET_MODE=/usr/bin/setReceiverMode
+if [ ! -x ${SET_MODE} ]
+then
+    log_message $CATERROR "Utility for setting receiver mode is missing: ${SET_MODE}"
+    exit 1
+fi
+res=$(${SET_MODE} --standby)
+STATUS=$?
+if [ ${STATUS} -ne 0 ]
+then
+    log_message $CATERROR "Failed to put receiver in standby mode: ($res)"
+    exit 1
+fi
+
+#
+# Reset user's expectations.  HC12 upgrade will entail a reset.  Resets sometimes
+# entail a wait before complete functionality is restored.
+log_message $CATWARN ""
+log_message $CATWARN "================================================================"
+log_message $CATWARN ""
+log_message $CATWARN "Upgrading the HC12 software image sometimes entails a long wait"
+log_message $CATWARN "for the GPS receiver to reload load information from the GPS"
+log_message $CATWARN "constellation.  Please be prepared to wait for a quarter of an"
+log_message $CATWARN "hour or so after reboot for the system to be fully functional."
+log_message $CATWARN ""
+log_message $CATWARN "================================================================"
+log_message $CATWARN ""
+sleep 10
+
+# Create temp rpm db for installing the file system package.
+init_rpmdb
+RETVAL=$?
+if [ $RETVAL -ne 0 ]; then
+	log_message $CATERROR "initialize rpm database failed."
+	exit 1
+fi
+
+# Install the upgrade hc12 image.
+rpm -i $RPMVERBOSE --prefix $MOUNTTMP --dbpath $RPMDBDIR --nodeps $UPGRPM >> $UPGLOG 2>&1
+RETVAL=$?
+if [ $RETVAL -ne 0 ]; then
+	log_message $CATERROR "install $UPGRPM failed."
+	exit 1
+fi
+log_message $CATINFO "$UPGRPM is installed successfully."
+
+# Remove the temp rpm database.
+rm_rpmdb
+
+# Upgrade the hc12 image
+cd $MOUNTTMP
+if [ ! -f /sbin/hc12downld ]; then
+	log_message $CATERROR "hc12downld is not available."
+	exit 1
+fi
+
+HC12BIN=$(ls Chronos*.sx)
+if [ -z "$HC12BIN" ]; then
+	log_message $CATERROR "hc12 image was not in the rpm package."
+	exit 1
+fi
+
+# Perform the download.
+log_message $CATINFO "start downloading hc12 image. Please wait..."
+/sbin/hc12downld $HC12BIN >> $UPGLOG 2>&1
+
+RETVAL=$?
+if [ $RETVAL -ne 0 ]; then
+	[ -f $HC12BIN ] && rm -f $HC12BIN
+	log_message $CATERROR "download hc12 image failed."
+	exit 1
+fi
+log_message $CATINFO "finished downloading hc12 image."
+
+# Copy the current image to /var/hc12.
+if [ -f $HC12BIN ]; then
+	[ ! -d /var/hc12 ] && mkdir -p /var/hc12
+	cp -f $HC12BIN /var/hc12
+	log_message $CATINFO "save the current configuration."
+	/usr/bin/save-curr-cfg	
+	rm -f $HC12BIN
+fi
+
+# Do the clean up.
+rm -rf $UPGINFO
+log_message $CATINFO "removed $UPGINFO."
+
+# Remove the rpm package.
+rm -rf $UPGRPM
+log_message $CATINFO "removed $UPGRPM."
+
+echo "Information: finished upgrading the hc12 image." >> $UPGHIST
+
+exit 0

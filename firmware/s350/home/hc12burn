@@ -1,0 +1,13 @@
+#!/bin/sh
+
+HC12BIN=/var/hc12/ChronosHc12.sx
+if [ -f $HC12BIN ]; then
+    hc12downld $HC12BIN
+    echo
+    echo "Rebooting..."
+    reboot
+else
+    echo "Error: cannot locate $HC12BIN."
+fi
+
+exit 0

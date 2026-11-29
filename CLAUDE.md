@@ -62,6 +62,7 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 | `community/other/` | Other forums, blogs, time-nuts list |
 | `analysis/` | Root-cause analysis, hypotheses, timelines |
 | `bench/` | Bench tests of the removed receivers (procedure, captures, results) |
+| `firmware/` | Files recovered from the S350 (HC12 image, host tools, libs), with provenance README and MD5 manifest |
 | `docs/sources.md` | Index of every external source and whether it was read |
 | `scripts/` | Tooling, e.g. `triage.sh` (run on the device) |
 
