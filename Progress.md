@@ -309,6 +309,12 @@ still unexplained (H-L1/H-L4).
       S350 feed the receiver's backup pin?
     - The PDFs are kept locally in `docs/references/` (gitignored; the
       manifest is committed).
+    - **GT-87 product page:** the GT-87 module lists "M12 Binary" as a
+      native protocol. So the GT-8736 is probably a GT-87 running M12
+      mode, and the PFEC date rules probably apply to `@@Gb`
+      (hypothesis).
+    - **Backup:** on the M12 connector, backup comes in on **pin 6**
+      (M12+ guide). **Next physical check:** does the S350 drive pin 6?
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

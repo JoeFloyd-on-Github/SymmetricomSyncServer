@@ -10,6 +10,27 @@
   GT-8736 isn't named. It doesn't describe the M12 (`@@Gb`) mode. Whether
   the M12 mode uses the same internal date setting is a *hypothesis*.
 
+## The GT-87 module (product page, 2026-11-29)
+- **"M12 Binary" is a listed protocol of the GT-87 chip module itself**,
+  alongside eSIP/NMEA.
+  - *Hypothesis:* the GT-8736 is a GT-87 on an M12-footprint carrier,
+    running this native M12 mode. Furuno's rollover notice lists the
+    GT-87, GT-8736 and GT-8777 together, and the GT-8736 "(M12)"
+    separately for `@@Gb`.
+  - If so, `@@Gb` and the PFEC `ZDA` date setting probably share one
+    internal date setter, and the rules below would apply to `@@Gb` too.
+    This is not confirmed.
+- **Backup supply:** 1.4–3.6 V, 9 µA typical.
+- **On the M12 footprint:** backup power comes in on **connector pin 6,
+  "Battery", optional external backup**, 2.2–3.2 V per the M12+ User's
+  Guide (pp. 13, 18). It keeps the clock, position, satellite data and
+  settings.
+  - Whether the S350 motherboard drives pin 6 is **unknown**.
+  - Measure it (S350 powered, receiver removed) or trace it on the
+    board.
+  - This decides whether the installed GT-8736 keeps its date across
+    power cycles (Furuno: to 2099 with backup).
+
 ## Date/time setting: `ZDA` input (§5.3, p. 6)
 - **Format:** `$..ZDA` sets UTC date and time, plus a local zone. Year
   range 2013–2099. An invalid field voids the whole entry.
