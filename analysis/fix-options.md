@@ -82,8 +82,10 @@ The S350's HC12 never sends it. So every working fix is one of two things:
   10-pin header. It passes both directions through and injects **`@@Gb`
   right after the host's `@@Gd`**, the end of the init burst. Injecting it
   right after `@@Cf` didn't work there. It uses a **fixed hint date**
-  (2024-05-04), which is enough until about 2034 (±512 weeks). Byte pacing
-  is 50 ms then 2 ms per byte, at 9600 baud. **Reported**
+  (2024-05-04). Byte pacing is 50 ms then 2 ms per byte, at 9600 baud.
+  *Our estimate, not the author's:* if the receiver picks the epoch nearest
+  the hint, the fixed date lasts until about mid-2034. In-depth notes:
+  `community/other/verbeure-s200-wnro-interposer.md`. **Reported**
   ([blog](https://tomverbeure.github.io/2024/08/18/Fixing-the-Symmetricom-S200-GPS-Week-Number-Rollover-Problem.html),
   [code](https://github.com/tomverbeure/gps_interposer)).
 - Result: the date was fixed and the S200 reached GPS lock in about 15 min.

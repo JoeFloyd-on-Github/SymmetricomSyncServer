@@ -57,6 +57,7 @@ Read 2026-11-28. Paraphrased summaries; see the URLs for the original posts.
 
 ## 4. Tom Verbeure: "A Hardware Interposer to Fix the Symmetricom SyncServer S200 GPS Week Number Rollover Problem" (2024-08-18)
 - https://tomverbeure.github.io/2024/08/18/Fixing-the-Symmetricom-S200-GPS-Week-Number-Rollover-Problem.html
+- **In-depth write-up:** `verbeure-s200-wnro-interposer.md`
 - **Symptom** (S200, GT-8031 variant): antenna good, satellites counted, but
   the status stays **Unlocked**. 10 MHz free-runs, and 1PPS is present and
   in phase, yet the firmware won't declare GPS lock.

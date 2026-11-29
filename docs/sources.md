@@ -14,7 +14,7 @@ the linked files. Last updated 2026-11-28.
 | 7 | time-nuts "Firmware WNRO fix for S300/S350 and XLi" (2024-05/06) | Community | Read | `community/other/time-nuts-and-blogs.md` |
 | 8 | time-nuts "NTP server replacement GPS receiver" (2023-03) | Community | Read | same |
 | 9 | time-nuts "Synergy / iLotus M12M Firmware" (2023-03-20) | Community | Read | same |
-| 10 | Tom Verbeure blog, S200 interposer (2024-08-18) | Community | Read | same |
+| 10 | Tom Verbeure blog, S200 interposer (2024-08-18) | Community | Read in full 2026-11-28 | `community/other/verbeure-s200-wnro-interposer.md` |
 | 11 | EEVBlog "SyncServer GPS (GT-8031) alternatives?" (2023-03) | Community | Read | `community/eevblog/syncserver-gps-gt8031-alternatives.md` |
 | 12 | NTP Pool forum, S200/S300 rollover 2022-09-18 | Community | Not read | https://community.ntppool.org/t/ntp-servers-s200-and-s300-series-internal-week-number-rollover-event-on-september-18-2022/2491 |
 | 13 | comp.protocols.time.ntp, S2xx/S3xx rollover 2022-09-18 | Community | Not read | https://groups.google.com/g/comp.protocols.time.ntp/c/fB3XLniQRSk |

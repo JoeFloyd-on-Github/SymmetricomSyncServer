@@ -124,6 +124,22 @@ still unexplained (H-L1/H-L4).
   method, date, hashes, copyright, and purpose (documenting the device and
   its software API). The repo is public; the owner chose to publish.
 
+### 2026-11-28: Session 1 (continued), Verbeure interposer write-up
+- In-depth notes on Verbeure's S200 post and `gps_interposer` code:
+  `community/other/verbeure-s200-wnro-interposer.md`. The post and
+  `gps_interposer.cc` were read in full.
+- Findings:
+  - The S200 burst is `Cf Gf Aw Bp Ge Gd`. The S350 HC12 table is a
+    superset of it.
+  - Injecting `Gb` after `Cf` failed on the S200 but worked for Forencich's
+    S350. Bench test both positions.
+  - The hint is fixed at 2024-05-04, sent 50 ms after `Gd`, then 2 ms per
+    byte.
+  - The repo has no licence, so we link to it and don't copy it.
+  - Corrected `fix-options.md`: "until about 2034" is our estimate, not
+    the author's.
+- Idea: a rolling-hint interposer that saves the last valid `@@Ha` date.
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
