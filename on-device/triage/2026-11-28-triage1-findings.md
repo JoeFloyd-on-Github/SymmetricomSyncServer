@@ -22,6 +22,13 @@ All items below are **confirmed** from the capture unless marked otherwise.
 ## Time chain
 - **ntpd 4.2.4p8**, stratum 1, refid `GPS`, offset 0.000 ms, jitter
   0.001 ms. The GPS reference is currently locked and healthy (reach `377`).
+  - **Correction 2026-11-29:** "locked" was an inference from reach 377
+    and refid `GPS`, and it is wrong.
+    - The reference is the FPGA timing engine (`127.127.45.0`), whose
+      refid is configured as `GPS`.
+    - The HC12 reports **no GPS lock** (`1,5` = `U`), and its clock
+      manager has **no selected reference**.
+    - See `analysis/hc12-gps-lock.md`, "Why ntpd still says stratum 1".
 - The reference clock is `127.127.45.0`. ntp.conf calls it the
   "pseudoaddress for the timing engine", so ntpd reads time from
   Symmetricom's timing engine and not straight from the GPS receiver.

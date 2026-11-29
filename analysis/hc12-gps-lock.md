@@ -236,6 +236,48 @@ listing):
   1PPS event isn't arriving every 0.7–1.3 s.** The satellite list and
   the date have nothing to do with it.
 
+## Why ntpd still says stratum 1 (2026-11-29)
+- **The owner's observation:** the S350 reports stratum 1, which matches
+  the 2026-11-28 triage: ntpd stratum 1, refid `GPS`, reach 377, offset
+  0.000 ms, jitter 0.001 ms.
+- **What ntpd's reference is:** the FPGA timing engine, refclock
+  `127.127.45.0`, whose refid is configured as `GPS`. It isn't the GPS
+  receiver or the HC12's lock state. ntpd stays at stratum 1 as long as
+  the refclock answers with "valid" time.
+  - *Hypothesis:* the trailing `1` in the refclock timecode is the
+    time-valid flag (`$236C` 0x18). The HC12 sets that again on every
+    good `@@Ha`, even without lock.
+- **Possible closed loop (*hypothesis*):**
+  - ntpd disciplines Linux time to the FPGA clock.
+  - `TimeToHC12d` sends the Linux-minus-FPGA bias to the HC12 (`4,14`)
+    every ~4 s.
+  - FreqSteer uses that bias as its source (`Src 4`) to steer the FPGA
+    oscillator.
+  - If ntpd has no other usable server, nothing outside the box sets the
+    frequency or the 1PPS phase.
+  - The *time of day* still comes from GPS (`@@Ha`, accepted while time
+    is valid). But without FPGA 1PPS events the sub-second phase isn't
+    measured against GPS.
+  - The owner's added upstream server (montpelier.ilan.caltech.edu) didn't
+    show in `ntpq -p` on 2026-11-28.
+- **Outside check from the work machine** (2026-11-29 ~20:25 UTC,
+  standard SNTP client queries):
+  - S350: stratum 1, refid GPS, offset −1.75 ms relative to the work
+    machine (RTT 0.9 ms).
+  - The work machine itself is chrony-synced to Ubuntu stratum-2 servers,
+    with an error bound of about ±30 ms.
+  - time.cloudflare.com: +1.03 ms (RTT 7.8 ms).
+  - S350 minus Cloudflare: **−2.8 ms**, inside the uncertainty of this
+    method (a few ms).
+  - So the S350's time of day is right to within a few ms. This
+    snapshot can't show whether its phase is GPS-disciplined or
+    free-running; that would need a long series or a 1PPS comparison.
+- **Read-only checks to confirm the loop:**
+  - on the S350: `ntpq -p`, `ntpq -c rv`,
+    `ntpq -c "cv 127.127.45.0"` (the refclock flags and timecode);
+  - from the work machine: log the S350's offset against several public
+    servers every 10 min for a day.
+
 ## Next steps
 1. Find a read-only host query that reports the FPGA's 1PPS
    status/statistics (modules 16 "1PPS Ref" and 34 "FreqSteer"). Do it
