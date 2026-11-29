@@ -347,6 +347,14 @@ still unexplained (H-L1/H-L4).
           satellites listed with the GT-8736. Possibly the HC12's lock
           needs bit-11 ("time solution") channels, which this receiver
           never reports. To trace next: what sets the `1,5` lock flag.
+        - **Traced** (`analysis/hc12-gps-lock.md`):
+          - lock = GPS module enabled (`1,4,ON` from `hc12init`) + GPS
+            state 8 + an **FPGA register 0x30 event every 0.7–1.3 s**;
+          - satellites play no part;
+          - on the unit: Enabled, state 8, lock `U`, so the FPGA's 1PPS
+            event is missing or mistimed.
+          - Next: compare the 1PPS specs (M12 vs GT-87), find an FPGA
+            1PPS status query, scope M12 pin 4.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

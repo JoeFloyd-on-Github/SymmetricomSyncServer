@@ -68,9 +68,14 @@ Labels: **confirmed** (seen on the device or in code) or **hypothesis**.
 - **Hypothesis 2:** lock qualification runs through the FPGA's time
   interval counter (1PPS phase), which the emulator doesn't model
   (chapter 7, open items). Then the emulator can't show lock at all.
-- **Next:** trace in the HC12 firmware what sets the `1,5` lock flag, and
-  whether it uses the bit-11 satellite count. This can be done
-  statically and in the emulator.
+- **Traced** (`analysis/hc12-gps-lock.md`). Lock doesn't use the
+  satellite count. It needs:
+  - the GPS module enabled;
+  - GPS state 8;
+  - an FPGA 1PPS event bit (register 0x30) every 0.7–1.3 s.
+
+  On the unit the first two hold (`1,3` Enabled, `1,11` 8), so the
+  FPGA event is what's missing or mistimed.
 
 ## Remaining ways to answer it
 1. **Passive tap on the receiver's TX line.** A logic analyzer or UART

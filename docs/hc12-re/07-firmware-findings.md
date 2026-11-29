@@ -122,6 +122,19 @@ Labels as elsewhere: **confirmed** (code plus emulator), **hypothesis**.
   4,294 executed instructions (and 118 functions) are invisible to the
   static walk (chapter 9).
 
+## 7.6 GPS lock (confirmed, 2026-11-29)
+- **The flag:** the lock flag (`1,5` = `L`/`U`) is `$236C` bit 1.
+- **What sets it:** 33:9BCE/33:98EF set it when:
+  - the GPS module is enabled (`$236C` bit 0, from host command
+    `1,4,ON`);
+  - GPS state is 8;
+  - FPGA register 0x30 bit 0 flags an event 0.7–1.3 s after the
+    previous one.
+- **Not involved:** the satellite count.
+- Details and the S350 result: `analysis/hc12-gps-lock.md`.
+- The emulator only reaches lock with `1,4,ON` plus a simulated FPGA
+  event, so neither is modelled by default.
+
 ## Open items
 1. Replay `hc12init`'s configuration (leap offset 33,33, UTC override
    33,67, manual leap 38,180, module enables, reference priorities;
