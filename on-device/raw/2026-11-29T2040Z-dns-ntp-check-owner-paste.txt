@@ -1,0 +1,16 @@
+# Owner-pasted output (chat), 2026-11-29 ~15:40 EST, S350 bash shell, read-only.
+# Command: cat /etc/resolv.conf; which ntpdate sntp nslookup; nslookup pool.ntp.org; ntpdate -q 162.159.200.1
+# Scrubbed: the router's reverse-DNS name (ISP router model hostname) replaced with <router-hostname>.
+<lookup pool.ntp.org; ntpdate -q 162.159.200.1
+nameserver 192.168.1.1
+/usr/bin/nslookup
+Server:    192.168.1.1
+Address 1: 192.168.1.1 <router-hostname>
+
+Name:      pool.ntp.org
+Address 1: 216.66.48.42 time.ecansol.net
+Address 2: 108.61.215.221 108.61.215.221.vultrusercontent.com
+Address 3: 45.33.103.94 jane.mattnordhoffdns.com
+Address 4: 69.89.207.99 ntp1.wiktel.com
+bash: ntpdate: command not found
+bash-2.05b$

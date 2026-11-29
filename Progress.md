@@ -386,6 +386,11 @@ still unexplained (H-L1/H-L4).
             - So it is a closed loop: ntpd ← FPGA clock ← HC12 steering
               from the NTP bias. Nothing external disciplines it, and GPS
               gives the time of day only.
+            - **The Caltech server can never work:**
+              `montpelier.ilan.caltech.edu` has no DNS address record
+              (checked against 1.1.1.1 and 8.8.8.8).
+            - The S350's DNS works (router 192.168.1.1). There's no
+              `ntpdate`, so outbound UDP 123 is untested.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

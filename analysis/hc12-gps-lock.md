@@ -321,6 +321,24 @@ listing):
     - So the server is dropped at startup. *Hypothesis:* its name doesn't
       resolve on the S350 (DNS), or it is otherwise unusable (outbound
       traffic is partly filtered, as seen on 2026-11-28).
+  - **Cause found (confirmed, 2026-11-29):**
+    - `montpelier.ilan.caltech.edu` has **no address record in public
+      DNS**: 1.1.1.1 and 8.8.8.8 both answer NOERROR with 0 answers, as
+      they do for `ilan.caltech.edu`; only `caltech.edu` has one. The
+      `ntp.conf` entry can never be used.
+    - On the S350 (raw
+      `on-device/raw/2026-11-29T2040Z-dns-ntp-check-owner-paste.txt`):
+      - DNS **works**: the resolver is the LAN router 192.168.1.1, and
+        `nslookup pool.ntp.org` returns four addresses;
+      - `ntpdate` and `sntp` aren't installed, so outbound UDP 123 from
+        the S350 couldn't be tested read-only.
+    - **Implication:** adding a resolvable upstream server (for example
+      `pool.ntp.org` entries, or the router if it serves NTP) would give
+      ntpd an outside reference to compare with.
+      - It would only work if UDP 123 outbound isn't filtered, which is
+        untested.
+      - It wouldn't fix the GPS lock: the FPGA refclock stays `prefer`.
+      - This is a configuration change for the owner to decide on.
 - **Read-only checks to confirm the loop:**
   - on the S350: `ntpq -p`, `ntpq -c rv`,
     `ntpq -c "cv 127.127.45.0"` (the refclock flags and timecode);
