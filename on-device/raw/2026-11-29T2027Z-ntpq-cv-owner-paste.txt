@@ -1,0 +1,7 @@
+# Owner-pasted output (chat), 2026-11-29 ~15:27 EST, S350 bash shell, read-only.
+bash-2.05b$ ntpq -c "cv 18264"
+assID=18264 status=0606 clk_badtime, last_clk_badtime,
+type=45, timecode="332 20:27:17.634201880 1", poll=730734, noreply=0,
+badformat=0, baddata=1010, fudgetime1=0.000, stratum=0, refid=GPS,
+flags=0
+bash-2.05b$

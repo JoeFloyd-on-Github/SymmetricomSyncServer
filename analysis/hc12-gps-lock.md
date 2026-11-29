@@ -296,6 +296,20 @@ listing):
   - The refclock query `ntpq -c "cv 127.127.45.0"` failed ("Illegal
     integer value"). This ntpq needs the association ID:
     `ntpq -c "cv 18264"`.
+  - **`ntpq -c "cv 18264"`** (~15:27 EST; raw
+    `on-device/raw/2026-11-29T2027Z-ntpq-cv-owner-paste.txt`):
+    - type 45, status 0606 (`clk_badtime`, `last_clk_badtime`);
+    - **baddata 1010, unchanged since 2026-11-28 23:04 UTC**, so there
+      have been no new bad-time samples and the "last event" is stale;
+    - poll 730,734 (+4,663 in about 21 h, one per 16 s);
+    - noreply 0, badformat 0;
+    - timecode `332 20:27:17.634201880 1`: day of year 332 (0-based,
+      2026-11-29), UTC.
+    - **The trailing `1` is set while HC12 lock is `U`, so it isn't a
+      lock flag.** *Hypothesis:* it is the time-valid state (`$236C`
+      0x18).
+    - The refclock driver therefore sees "valid" time continuously, and
+      ntpd stays at stratum 1.
 - **Read-only checks to confirm the loop:**
   - on the S350: `ntpq -p`, `ntpq -c rv`,
     `ntpq -c "cv 127.127.45.0"` (the refclock flags and timecode);
