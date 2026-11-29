@@ -85,8 +85,13 @@ every 8 s, forever.
   13, correction box).
 - Verbeure's interposer sends its fixed date only at power-up, when the
   host sends `@@Gd`.
-- Nothing documents what a locked receiver does with a repeated wrong
-  time. If it took the hint as its clock even briefly, the HC12 would
+- Nothing documents what a *Furuno* receiver does with a repeated wrong
+  time while locked.
+  - Motorola's own VP Oncore reference says its time and date set
+    commands are **ignored while at least one satellite is tracked**
+    (`docs/datasheets/oncore-vp-command-reference.md`).
+  - So for a receiver that follows Motorola's behaviour, the risk is
+    small. Furuno's emulation is not documented. If it took the hint as its clock even briefly, the HC12 would
   accept a wrong date between hints. Suite case D1 shows this with a
   worst-case receiver model.
 

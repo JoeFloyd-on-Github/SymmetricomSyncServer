@@ -285,6 +285,14 @@ still unexplained (H-L1/H-L4).
     - Furuno says the date only re-centres the ±512-week window.
   - No evidence either way on repeating it while the receiver is
     locked. Bench test, or make the patch's hint conditional.
+  - **Update:** Motorola's VP Oncore reference (owner's link,
+    `docs/datasheets/oncore-vp-command-reference.md`) says:
+    - its time and date set commands are ignored while a satellite is
+      tracked, and serve only to shorten the first fix;
+    - `@@Cf` clears the almanac and ephemeris but not the clock.
+
+    That is Motorola's design, not Furuno's emulation. The conditional
+    patch is the default either way.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
