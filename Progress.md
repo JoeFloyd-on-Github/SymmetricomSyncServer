@@ -315,6 +315,15 @@ still unexplained (H-L1/H-L4).
       (hypothesis).
     - **Backup:** on the M12 connector, backup comes in on **pin 6**
       (M12+ guide). **Next physical check:** does the S350 drive pin 6?
+    - **GT-87 eSIP spec** (`docs/datasheets/furuno-gt87-esip-protocol.md`):
+      - **With GLONASS**, the GT-87 resolves the rollover era by itself
+        at its first GLONASS fix and is correct to 2099 without any date
+        setting, even after losing main and backup power.
+      - **Without GLONASS**, it fails after 2032-08-15 only if main
+        *and* backup power were lost.
+      - The date is kept in battery-backed RAM, never in flash.
+      - **Open:** does the GT-8736's M12 mode use GLONASS? If it does,
+        the installed receiver has no 2032 problem.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

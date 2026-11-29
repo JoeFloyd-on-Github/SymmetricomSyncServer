@@ -27,8 +27,13 @@ reference system.
   SE18-100-034-02). The owner
   still has it for bench tests.
 - Installed now: Furuno **GT-8736** (drop-in). Window 2012-12-30 →
-  **2032-08-15** per Furuno SE18-100-034-02; it fails again after that
-  date on the next power cycle unless a `@@Gb` date hint is added.
+  **2032-08-15** per Furuno SE18-100-034-02. After that date it can fail
+  on the next power cycle that also loses backup power, unless a `@@Gb`
+  date hint is sent.
+  - Per the GT-87 eSIP spec, a GT-87 using **GLONASS** resolves the era
+    by itself and is unaffected.
+  - Whether the GT-8736's M12 mode uses GLONASS is unknown
+    (`docs/datasheets/furuno-gt87-esip-protocol.md`).
 
 ## System architecture (confirmed 2026-11-28)
 M12 GPS receiver → HC12 microcontroller (`/var/hc12/ChronosHc12.sx`) →
