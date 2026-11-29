@@ -28,6 +28,16 @@ reset) and are reported as a known limitation, not counted as failures.
 Regression (patched image, healthy receiver):
   C1  ideal receiver, 2026-11-29: same host-visible results as the original
       image with the same receiver (C0).
+The B/C images are built with --mode conditional (the default): @@Gb only
+while the last @@Ha year is before the hint year. So every B/C case also
+checks that no @@Gb is sent once the receiver reports a good date.
+Worst-case receiver (hypothesis: each @@Gb overwrites the receiver clock
+with the hint time for 20 s), healthy receiver, 2027-03-01:
+  D1  --mode always (bp): the hint every 8 s keeps the receiver on the
+      hint time; Linux reads 11/29/2026 instead of 03/01/2027. This is the
+      risk of repeating a fixed date.
+  D2  --mode conditional (bp): one hint at power-up only; after it expires
+      the receiver reports 03/01/2027 and keeps it to the end.
 """
 import argparse
 import datetime as dt
@@ -44,7 +54,8 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 ORIG = os.path.join(ROOT, "firmware", "s350", "var", "hc12", "ChronosHc12.sx")
-PATCHED = {h: os.path.join(ROOT, "firmware", "patched", f"ChronosHc12-gb-{h}.sx") for h in ("bp", "gd", "both")}
+HOOKS3 = ("bp", "gd", "both")
+PATCHED = {h: os.path.join(ROOT, "firmware", "patched", f"ChronosHc12-gb-{h}.sx") for h in HOOKS3 + ("bp-always",)}
 HINT = dt.datetime(2026, 11, 29)
 
 QUERIES = ["1,50", "1,106", "1,107", "1,11", "1,5", "33,32"]
@@ -58,7 +69,8 @@ def run_case(case):
     from m12sim import M12Sim
 
     s, cpu = R.build(sx=case["sx"])
-    rx = M12Sim(s, case["start"], case["receiver"], cf_clears_hint=case.get("cf_clears_hint", False))
+    rx = M12Sim(s, case["start"], case["receiver"], cf_clears_hint=case.get("cf_clears_hint", False),
+                gb_sets_time=case.get("gb_sets_time", 0))
     fpga = FPGA(s)
     s.attach_fpga(fpga)
     out = {"name": case["name"], "wire": [], "replies": {}, "vars": [], "error": None}
@@ -209,6 +221,8 @@ def evaluate(res):
                 check("UTC data valid (dtls 18 dtlsf 18)", last(o, "1,106") == "dtls 18 dtlsf 18", last(o, "1,106")),
                 check("HC12 still parsing @@Ha after the @@Gb echoes (seconds advancing)",
                       len(o["vars"]) >= 2 and o["vars"][-1][6] != o["vars"][-2][6], o["vars"][-2:]),
+                check("conditional: no @@Gb once the date is good (all hints before t=1 s)",
+                      all(x[0] < 1.0 for x in o["hints"]), o["hints"]),
             ]
         for k, when in (("B4", 70.0), ("B5", 20.0)):
             o = res[f"{k}/{h}"]
@@ -223,6 +237,8 @@ def evaluate(res):
                                    o["replies"].get("1,18", [[0, ""]])[-1][1] == "OK", o["replies"].get("1,18")))
             R[f"{k}/{h}"] = common(o) + extra + [
                 check(f"@@Gb sent again after the reset (t > {when:g} s)", bool(later), o["hints"][-3:]),
+                check("conditional: no @@Gb between boot and the reset (date was good)",
+                      not [x for x in o["hints"] if 1.0 < x[0] < (40.0 if k == "B4" else when)], o["hints"]),
                 check("Linux GPS date correct at the end", (last(o, "1,50") or "").startswith("11/29/2026"),
                       o["replies"].get("1,50", [])[-2:]),
                 check("final HC12 date valid (year 126)", v.get("yr") == 126, v),
@@ -232,10 +248,29 @@ def evaluate(res):
             check(f"query {q} same as original image",
                   last(o0, q) is not None and last(o0, q)[:10] == (last(o1, q) or "")[:10], [last(o0, q), last(o1, q)])
             for q in ("1,50", "1,106", "1,107", "1,11", "1,5", "33,32")
+        ] + [check("conditional: @@Gb only at power-up (t < 1 s)",
+                   bool(o1["hints"]) and all(x[0] < 1.0 for x in o1["hints"]), o1["hints"])
         ] + [check("same final HC12 date/flags/state",
                    {k: final_vars(o0)[k] for k in ("mon", "day", "yr", "tflags", "gpsstate")} ==
                    {k: final_vars(o1)[k] for k in ("mon", "day", "yr", "tflags", "gpsstate")},
                    [final_vars(o0), final_vars(o1)])]
+    o = res["D1"]
+    reps = o["replies"].get("1,50", [])
+    R["D1"] = common(o) + [
+        check("always mode: @@Gb keeps being sent", len([x for x in o["hints"] if x[0] > 10]) >= 3, o["hints"][-3:]),
+        check("risk shown: Linux reads the hint date 11/29/2026, not 03/01/2027, after t=30 s",
+              bool([r for r in reps if r[0] > 30]) and all(r[1].startswith("11/29/2026") for r in reps if r[0] > 30), reps),
+    ]
+    o = res["D2"]
+    reps = o["replies"].get("1,50", [])
+    R["D2"] = common(o) + [
+        check("conditional mode: @@Gb only at power-up (t < 1 s)",
+              bool(o["hints"]) and all(x[0] < 1.0 for x in o["hints"]), o["hints"]),
+        check("Linux reads the true date 03/01/2027 from t=30 s to the end",
+              bool([r for r in reps if r[0] > 30]) and all(r[1].startswith("03/01/2027") for r in reps if r[0] > 30), reps),
+        check("final HC12 date valid and accepted (year 127, flags 0x18)",
+              final_vars(o).get("yr") == 127 and final_vars(o).get("tflags") == 0x18, final_vars(o)),
+    ]
     return R
 
 
@@ -254,7 +289,9 @@ def main():
         sys.exit(report(saved["results"], evaluate(saved["results"]), a, saved.get("wall", 0)))
     if not all(os.path.exists(p) for p in PATCHED.values()):
         sys.exit("build the patched images first: for h in bp gd both; do python3 tools/gb_patch.py "
-                 "firmware/s350/var/hc12/ChronosHc12.sx firmware/patched/ChronosHc12-gb-$h.sx --hook $h; done")
+                 "firmware/s350/var/hc12/ChronosHc12.sx firmware/patched/ChronosHc12-gb-$h.sx --hook $h; done; "
+                 "python3 tools/gb_patch.py firmware/s350/var/hc12/ChronosHc12.sx "
+                 "firmware/patched/ChronosHc12-gb-bp-always.sx --hook bp --mode always")
     T = 30 if a.quick else 60
     d26, d33 = dt.datetime(2026, 11, 29, 12), dt.datetime(2033, 1, 1, 12)
     cases = [
@@ -262,7 +299,13 @@ def main():
         dict(name="A2", sx=ORIG, receiver="gt8736", start=d33, seconds=T),
         dict(name="C0", sx=ORIG, receiver="valid", start=d26, seconds=T),
     ]
-    for h, sx in PATCHED.items():
+    d27 = dt.datetime(2027, 3, 1, 12)
+    cases += [
+        dict(name="D1", sx=PATCHED["bp-always"], receiver="valid", start=d27, seconds=T, gb_sets_time=20),
+        dict(name="D2", sx=PATCHED["bp"], receiver="valid", start=d27, seconds=T, gb_sets_time=20),
+    ]
+    for h in HOOKS3:
+        sx = PATCHED[h]
         cases += [
             dict(name=f"B1/{h}", sx=sx, receiver="gt8036", start=d26, seconds=T),
             dict(name=f"B2/{h}", sx=sx, receiver="gt8036", start=d26, seconds=T, cf_clears_hint=True),
@@ -286,11 +329,12 @@ def main():
 def report(res, R, a, wall):
     lines = [f"# @@Gb patch tests ({dt.date.today().isoformat()})", "",
              f"Command: `python3 emulator/tests/gb_patch_tests.py{' --quick' if a.quick else ''}`; "
-             f"wall time {wall:.0f} s; images `firmware/patched/ChronosHc12-gb-{{bp,gd,both}}.sx` "
+             f"wall time {wall:.0f} s; images `firmware/patched/ChronosHc12-gb-{{bp,gd,both}}.sx` (--mode conditional) "
+             f"and `ChronosHc12-gb-bp-always.sx` (--mode always, D1 only) "
              f"(hint {HINT.date()}), original `firmware/s350/var/hc12/ChronosHc12.sx`.", ""]
     desc = {}
     for c in __doc__.splitlines():
-        m = re.match(r"\s*([ABC]\d)\s{2,}(.*)", c)
+        m = re.match(r"\s*([ABCD]\d)\s{2,}(.*)", c)
         if m:
             desc[m.group(1)] = m.group(2)
     allok = True

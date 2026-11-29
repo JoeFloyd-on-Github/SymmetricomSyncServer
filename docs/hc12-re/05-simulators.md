@@ -74,6 +74,16 @@ lives in receiver RAM, so a receiver reset loses it (test B4).
 `cf_clears_hint=True` makes `@@Cf` forget it too. Real behaviour is
 unknown, so both are tested.
 
+`gb_sets_time=N` (added 2026-11-29) is a **worst-case model, not known
+behaviour**:
+- each `@@Gb` also overwrites the receiver's clock with the hint date and
+  time;
+- the receiver then reports that (advancing) time in `@@Ha` for N
+  seconds before it goes back to the true time.
+
+It is used by patch test cases D1 and D2 (chapter 8) to show why the
+hint should not be repeated while the receiver has a good date.
+
 **What is modelled versus known:**
 - The window start dates are from Furuno.
 - The zeroed GT-8036 date is the owner's observation.

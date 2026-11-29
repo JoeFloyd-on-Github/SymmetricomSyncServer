@@ -204,6 +204,30 @@ reusable.
 - **Re-run** on the saved project: `analyzeHeadless … -process
   ChronosHc12.linear.bin -readOnly -postScript CompareDisasm.java …`.
 
+### D15. Ghidra decompiled the conditional `@@Gb` gate backwards
+- **Symptom:** Ghidra's C for the new routine said "append `@@Gb` if
+  tm_year > 125", the opposite of the intended "if tm_year < 126".
+- **Diagnosis:**
+  1. A unit test, `emulator/tests/gb_routine_unit_test.py`, stepped the
+     routine in the emulator for seven tm_year values. It appended for
+     0, −1900, 112 and 125, and skipped for 126, 127 and 200, as
+     designed.
+  2. The CPU12 manual defines `BGE` as N ⊕ V = 0.
+  3. Ghidra's `HCS_HC12.sinc` defines `BGE` and `LBGE` with
+     `(N ^ V) == 1`, which is the `BLT` condition.
+- **Cause:** a bug in Ghidra 12.2's HCS12 language, not in the patch.
+- **Consequences:**
+  - Every `BGE` in Ghidra's decompiled C is inverted: 27 sites in 20
+    functions of the original firmware (chapter 3 lists them).
+  - It also explains the earlier `@@Gj` disagreement (§11.6), which had
+    been put down to the `BRN` skip idiom.
+- **Fix:** none in Ghidra (it would mean editing the local install;
+  chapter 3 says how). The documents now say to read `BGE` sites from
+  the listing.
+- **Why the decode cross-check (chapter 9) didn't catch it:** it compares
+  mnemonics and lengths, and Ghidra's mnemonic is right. Only the p-code
+  semantics are wrong.
+
 ## Reusable diagnostic techniques
 - **Trace ring buffer** (`cpu.trace` with a `collections.deque`) plus a
   stop condition (PC < 0x4000, illegal PPAGE, SP out of range, an EmuError

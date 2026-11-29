@@ -151,16 +151,30 @@ for h in bp gd both; do python3 tools/gb_patch.py firmware/s350/var/hc12/Chronos
 ```
 
 ```bash
+python3 tools/gb_patch.py firmware/s350/var/hc12/ChronosHc12.sx firmware/patched/ChronosHc12-gb-bp-always.sx --hook bp --mode always
+```
+
+```bash
 md5sum firmware/patched/*.sx
 ```
 
-Expected:
+Expected (the first three are `--mode conditional`, the default):
 
 | Image | MD5 |
 |---|---|
-| bp | `5b857e5bd227c9a3d4b18c78ddc7fc9c` |
-| gd | `14ca4c9fb7c439f3df41e38924a12d05` |
-| both | `48737aab6ba086e8145b0cfb4b00f7ce` |
+| bp | `5927a10504d64fe376ba993f9760daa9` |
+| gd | `0764f98a40c09f43c001cc958cf58ac0` |
+| both | `daf2ab7f373f1b5b91303239f9b023b7` |
+| bp-always | `5b857e5bd227c9a3d4b18c78ddc7fc9c` |
+
+Instruction-level check of the conditional routine (seconds):
+
+```bash
+python3 emulator/tests/gb_routine_unit_test.py
+```
+
+Expected: 7 PASS lines (append for tm_year 0, −1900, 112, 125; skip for
+126, 127, 200) and "OVERALL: PASS".
 
 ## 10. Patch test suite (about 25 min)
 
@@ -169,7 +183,9 @@ python3 emulator/tests/gb_patch_tests.py --out analysis/emulation-runs/gb-patch-
 ```
 
 Expected: "ALL PASS", with B4/gd and B5/gd reported as the expected
-limitation of the `gd` hook.
+limitation of the `gd` hook. D1 must show the risk of the `always` mode
+(Linux reads the hint date), and D2 must show that the conditional mode
+avoids it.
 
 ## 11. Flash the patched image through the emulated bootloader (about 20 min)
 
@@ -187,14 +203,20 @@ python3 tools/hc12_linear.py firmware/patched/ChronosHc12-gb-bp.sx ghidra/export
 ```
 
 ```bash
-printf 'fa600 006600\n' >> ghidra/export/hc12-gb-bp-functions.txt; printf 'fa600 gb_patch_append_and_queue patch routine\ncfe40 gps_send_bp_hooked hook site 33:BE40\n' > ghidra/export/hc12-gb-bp-labels.txt
+printf 'fa600 006600\n' >> ghidra/export/hc12-gb-bp-functions.txt; printf 'fa600 gb_patch_append_and_queue patch routine (conditional)\ncfe40 gps_send_bp_hooked hook site 33:BE40\n' > ghidra/export/hc12-gb-bp-labels.txt
 ```
 
 ```bash
-$GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12_gb -import ghidra/export/ChronosHc12-gb-bp.linear.bin -loader BinaryLoader -loader-baseAddr 0 -processor HCS-12:BE:24:default -noanalysis -overwrite -scriptPath ghidra/scripts -postScript SetupHC12.java ghidra/export/hc12-gb-bp-functions.txt ghidra/export/hc12-gb-bp-labels.txt -postScript ExportDecompiled.java ghidra/export/gb-bp > ghidra/export/hc12-gb-bp-headless.log 2>&1
+$GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12_gb -import ghidra/export/ChronosHc12-gb-bp.linear.bin -loader BinaryLoader -loader-baseAddr 0 -processor HCS-12:BE:24:default -noanalysis -overwrite -scriptPath ghidra/scripts -postScript SetupHC12.java ghidra/export/hc12-gb-bp-functions.txt ghidra/export/hc12-gb-bp-labels.txt -postScript ExportDecompiled.java ghidra/export/gb-bp -postScript CompareDisasm.java ghidra/export/hc12-gb-bp-patch-addrs.txt ghidra/export/gb-bp/patch-ghidra-disasm.txt > ghidra/export/hc12-gb-bp-headless.log 2>&1
 ```
 
-Output: `ghidra/export/gb-bp/ChronosHc12-gb-bp.linear.bin.c`. Its
+`ghidra/export/hc12-gb-bp-patch-addrs.txt` (committed) lists the 13
+instruction addresses of the routine plus the hook site.
+
+Output: `ghidra/export/gb-bp/ChronosHc12-gb-bp.linear.bin.c`, and
+`gb-bp/patch-ghidra-disasm.txt` with Ghidra's decode of each patch
+instruction. Ghidra decompiles the gate condition inverted; that is its
+`BGE` bug (chapter 3). Its
 `gb_patch_append_and_queue` function is the patch routine as Ghidra
 decompiles it (chapter 9, 9.3).
 

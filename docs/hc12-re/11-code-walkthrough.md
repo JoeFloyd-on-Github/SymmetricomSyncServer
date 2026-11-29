@@ -31,7 +31,7 @@ example, 33:B617 is linear 0xCF617.
 | 11.3 | `@@Bp` sender (hook site) | 33:BE21… | 0xCFE21… | Where the patch hooks in |
 | 11.4 | `gps_ha_handler` | 33:B617 | 0xCF617 | Decodes `@@Ha`; continuity gate; date check |
 | 11.5 | `gps_time_accept` | 33:9BF3 | 0xCDBF3 | Sets "GPS time valid" |
-| 11.6 | `gps_gj_handler` | 33:BFB6 | 0xCFFB6 | Leap direction from `@@Gj` (**Ghidra wrong**) |
+| 11.6 | `gps_gj_handler` | 33:BFB6 | 0xCFFB6 | Leap direction from `@@Gj` (**Ghidra wrong: its `BGE` bug**) |
 | 11.7 | `gps_state_update` | 33:B818 | 0xCF818 | Fix code → GPS state (switch table) |
 | 11.8 | Host doorbell, poll, packet reader | 3E:4134, 31:94E2, 31:94E8, 31:93AA | 0xF8134, 0xC54E2, 0xC54E8, 0xC53AA | Linux → HC12 requests |
 | 11.9 | `leap_compute_wnlsf` | 34:8616 | 0xD0616 | Leap event from `@@Co` |
@@ -319,13 +319,26 @@ instruction at (RAM,0x0cffd9)"):
   gj_pending_dir = bVar4;
 ```
 
-**The cause:**
-- The compiler shares one `CLRB` byte (0xC7) between two paths:
-  - one path enters at 33:BFDA and runs it;
-  - the other runs `BRN` (opcode 0x21) at 33:BFD9, which takes 0xC7 as
-    its offset and so skips it.
-- Ghidra disassembles both overlapping instructions, but the decompiler
-  attaches the results to the wrong paths.
+**The cause: a bug in Ghidra's HCS12 processor definition** (found
+2026-11-29, while checking the conditional `@@Gb` patch, chapter 8):
+- In Ghidra 12.2's
+  `Ghidra/Processors/HCS12/data/languages/HCS_HC12.sinc`, `BGE` (0x2C)
+  and `LBGE` (0x18 0x2C) are defined as
+  `if (($(N) ^ $(V)) == 1) goto …`.
+- That is the `BLT` condition. The CPU12 manual defines `BGE` as
+  "branch if N ⊕ V = 0".
+- So every `BGE` in Ghidra's decompiled C is **inverted**.
+- Here, the `bge $bfda` at 33:BFD5 is shown as taken when p1 < p0
+  instead of when p1 == p0. That swaps the 0 and 2 results exactly as
+  in the table below.
+- **The `BRN` skip isn't the cause.** The first version of this section
+  blamed it. Ghidra's "overlaps instruction" warning comes from the
+  `BRN` (opcode 0x21, which takes the `CLRB` byte 0xC7 as its offset),
+  but both paths are decoded correctly.
+
+The full list of affected code is in chapter 3, "Known Ghidra bug:
+BGE". It covers 27 `BGE` sites in 20 functions, including
+`leap_compute_wnlsf` and `leap_pending_dir_gps`.
 
 **Emulator, which settles it** (`emulator/tests/gj_direction_test.py`,
 output in `analysis/emulation-runs/gj-direction-test.txt`): the
@@ -343,11 +356,14 @@ after the HC12 polled `@@Gj` at t = 9.5 s.
   Ghidra.
 - This matters for the leap-alarm question: "equal counts" means "no
   leap pending" (0), not 2.
-- The same skip idioms (`CPS #imm` and `BRN`) occur throughout the
-  firmware (chapter 2). Any Ghidra C that carries an "overlaps
-  instruction" warning should be checked against the listing.
-  `grep -c "overlaps instruction" ghidra/export/ChronosHc12.linear.bin.c`
-  counts the affected functions (13 in this export).
+- **Never trust a signed "greater or equal" in Ghidra's HCS12 C** until
+  the Ghidra bug is fixed. Every `BGE`/`LBGE` site must be read from the
+  listing (chapter 3 lists them).
+- The "overlaps instruction" warning (13 functions in this export,
+  `grep -c "overlaps instruction" ghidra/export/ChronosHc12.linear.bin.c`)
+  marks the `CPS`/`BRN` skip idioms. Those are worth a second look, but
+  on their own they didn't cause a wrong result in any function checked
+  so far.
 
 ## 11.7 `gps_state_update` (33:B818): fix code → GPS state
 - **Listing:**
@@ -437,6 +453,7 @@ after the HC12 polled `@@Gj` at t = 9.5 s.
 | Exact instruction and byte layout | Listing (with the chapter 6 fixes) | Matches every executed instruction (chapter 9) |
 | Overall structure, data flow, arguments | Ghidra C | Fastest to read; names from the labels file |
 | Switch tables (`rt_switch`), pointer dispatch | Emulator, then hand-decoding | Ghidra can't follow them |
-| Code with `CPS`/`BRN` skip idioms | Listing, then the emulator | Ghidra C can be wrong (§11.6) |
+| Any signed `>=` branch (`BGE`/`LBGE`) | Listing, then the emulator | Ghidra 12.2 inverts it (§11.6, chapter 3) |
+| Code with `CPS`/`BRN` skip idioms | Listing | Overlapping decodes; check by hand |
 | 32-bit arithmetic | Listing | Ghidra loses the high word in `rt_inc32` |
 | What actually happens with a given receiver or host | Emulator | The only dynamic view |

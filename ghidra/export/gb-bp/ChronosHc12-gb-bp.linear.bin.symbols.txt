@@ -302,7 +302,7 @@ FUNC 0d0a32 f_348a32
 FUNC 0d0a43 f_348a43
 FUNC 0d0a5f f_348a5f
 FUNC 0d0a7e f_348a7e
-FUNC 0d0aa8 gps_tx_queue
+FUNC 0d0aa8 f_348aa8
 FUNC 0d0ac4 f_348ac4
 FUNC 0d0ad8 f_348ad8
 FUNC 0d0b0d f_348b0d

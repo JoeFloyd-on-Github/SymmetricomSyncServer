@@ -4,8 +4,8 @@
 python3 emulator/tests/gj_direction_test.py [SECONDS]
 
 The static listing and Ghidra's decompilation of this handler disagree
-(docs/hc12-re/11-code-walkthrough.md, section 11.6): the handler ends in a
-compiler "BRN skip" idiom that Ghidra decodes as overlapping instructions.
+(docs/hc12-re/11-code-walkthrough.md, section 11.6). The cause is a bug in
+Ghidra 12.2's HCS12 definition: BGE is implemented with BLT's condition.
 This test runs the unmodified firmware three times, with the simulated
 receiver's @@Gj reporting present/future leap counts (p0, p1) of
 (18, 19), (18, 17) and (18, 18). After each run it reads $1E83.

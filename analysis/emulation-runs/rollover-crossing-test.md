@@ -1,6 +1,6 @@
 # Live week-rollover replay (original vs patched)
 
-Command: `python3 emulator/tests/rollover_crossing_test.py --seconds 60`; wall time 297 s. Each run starts 30 s before the receiver's window ends.
+Command: `python3 emulator/tests/rollover_crossing_test.py --seconds 60`; wall time 292 s. Each run starts 30 s before the receiver's window ends.
 
 | Case | What | Result |
 |---|---|---|
@@ -103,10 +103,10 @@ Commands sent to the receiver: 0.098s @@Cf , 0.115s @@Gf 000a, 0.131s @@Aw 01, 0
 
 - PASS: no emulator error (`None`)
 - PASS: before the boundary: time accepted (flags 0x18) (`[24, 24, 24, 24]`)
-- PASS: before the boundary: Linux date 08/14/2032 (`[[19.91, '08/14/2032 23:59:49'], [29.91, '08/14/2032 23:59:59']]`)
-- PASS: after the boundary: Linux date 08/15/2032 (correct) (`[[39.911, '08/15/2032 00:00:09'], [49.91, '08/15/2032 00:00:19'], [59.91, '08/15/2032 00:00:29']]`)
+- PASS: before the boundary: Linux date 08/14/2032 (`[[19.91, '08/14/2032 23:59:49'], [29.911, '08/14/2032 23:59:59']]`)
+- PASS: after the boundary: Linux date 08/15/2032 (correct) (`[[39.909, '08/15/2032 00:00:09'], [49.91, '08/15/2032 00:00:19'], [59.911, '08/15/2032 00:00:29']]`)
 - PASS: after the boundary: no bad dates (`0`)
-- PASS: @@Gb sent (`[[0.183, '2026-11-29T00:00:00'], [4.553, '2026-11-29T00:00:00'], [12.553, '2026-11-29T00:00:00']]`)
+- PASS: @@Gb sent (`[[0.183, '2026-11-29T00:00:00']]`)
 
 Timeline (t = seconds from start; the boundary is at t = 30):
 
@@ -125,7 +125,7 @@ Timeline (t = seconds from start; the boundary is at t = 30):
 | 54.9 | 7 | 15 | 132 | 0 | 0 | 24 | 24 | 0 | 8 |
 | 59.9 | 7 | 15 | 132 | 0 | 0 | 29 | 24 | 0 | 8 |
 
-Linux GPS date (host query 1,50): t=9.91 `08/14/2032 23:59:39`, t=19.91 `08/14/2032 23:59:49`, t=29.91 `08/14/2032 23:59:59`, t=39.911 `08/15/2032 00:00:09`, t=49.91 `08/15/2032 00:00:19`, t=59.91 `08/15/2032 00:00:29`
+Linux GPS date (host query 1,50): t=9.911 `08/14/2032 23:59:39`, t=19.91 `08/14/2032 23:59:49`, t=29.911 `08/14/2032 23:59:59`, t=39.909 `08/15/2032 00:00:09`, t=49.91 `08/15/2032 00:00:19`, t=59.911 `08/15/2032 00:00:29`
 
-Commands sent to the receiver: 0.098s @@Cf , 0.115s @@Gf 000a, 0.131s @@Aw 01, 0.149s @@Bp 00, 0.183s @@Gb 0b1d07ea000000000000, 0.199s @@Ge 01, 0.215s @@Gd 03, 4.519s @@Bp 00, 4.553s @@Gb 0b1d07ea000000000000, 7.517s @@Bj 00, 8.517s @@Ge 01, 8.535s @@Gd 03, 9.515s @@Gj , 12.519s @@Bp 00, 12.553s @@Gb 0b1d07ea000000000000, 15.514s @@Bj 00, 17.514s @@Gj , 20.518s @@Bp 00, 20.552s @@Gb 0b1d07ea000000000000, 23.516s @@Bj 00, 25.514s @@Gj , 28.518s @@Bp 00, 28.552s @@Gb 0b1d07ea000000000000, 31.516s @@Bj 00
+Commands sent to the receiver: 0.098s @@Cf , 0.115s @@Gf 000a, 0.131s @@Aw 01, 0.149s @@Bp 00, 0.183s @@Gb 0b1d07ea000000000000, 0.199s @@Ge 01, 0.215s @@Gd 03, 4.519s @@Bp 00, 7.517s @@Bj 00, 8.519s @@Ge 01, 8.537s @@Gd 03, 9.513s @@Gj , 12.517s @@Bp 00, 15.518s @@Bj 00, 17.516s @@Gj , 20.518s @@Bp 00, 23.516s @@Bj 00, 25.514s @@Gj , 28.518s @@Bp 00, 31.518s @@Bj 00, 33.516s @@Gj , 36.52s @@Bp 00, 39.517s @@Bj 00, 41.513s @@Gj 
 

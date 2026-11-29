@@ -21,8 +21,13 @@ The S350's HC12 never sends it. So every working fix is one of two things:
 
 ### S1. Patch the HC12 firmware to send `@@Gb` at startup (Forencich, 2024)
 > **Update 2026-11-29: built and emulator-verified for this S350.**
-> `tools/gb_patch.py` adds `@@Gb` after the HC12's `@@Bp` frames (at
-> power-up, after a commanded receiver reset, and every 8 s).
+> `tools/gb_patch.py` adds `@@Gb` after the HC12's `@@Bp` frames.
+> - **Default (conditional mode, since 2026-11-29):** the hint is added
+>   only while the last receiver date is before the hint year. That means
+>   at power-up and after the receiver reports a bad date, never while it
+>   reports a good one.
+> - **First version (`--mode always`):** the hint follows every `@@Bp`, at
+>   power-up, after a commanded reset, and every 8 s.
 > - In the emulator it fixes the GT-8036 zeroed date and the GT-8736
 >   post-2032 wrap.
 > - It recovers after receiver resets.

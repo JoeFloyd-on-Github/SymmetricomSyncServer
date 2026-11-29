@@ -241,8 +241,10 @@ still unexplained (H-L1/H-L4).
   after 5 `@@Ha` messages with consecutive seconds (`$1EA1`/`$1EA2`).
   Confirmed in the emulator (`emulator/tests/ha_continuity_test.py`):
   `@@Ha` every 2 s is never accepted, even with a valid date.
-- **New finding, Ghidra's C is wrong for the `@@Gj` handler:** a
-  compiler `BRN` skip makes Ghidra swap "deletion pending" and "no leap".
+- **New finding, Ghidra's C is wrong for the `@@Gj` handler:** Ghidra
+  swaps "deletion pending" and "no leap". (The cause was first put down
+  to a compiler `BRN` skip; it is actually Ghidra's `BGE` bug, found
+  later the same day; see below.)
   The emulator confirms the listing (`emulator/tests/gj_direction_test.py`):
   18→19 gives 1, 18→17 gives 2, 18→18 gives 0. 13 decompiled functions carry
   Ghidra's "overlaps instruction" warning.
@@ -263,10 +265,65 @@ still unexplained (H-L1/H-L4).
     rejected;
   - original + GT-8736 → 2012-12-30, accepted as valid;
   - patched → correct date through both boundaries.
-- **New finding:** a unit running through the rollover keeps "GPS time
-  valid" set, while a unit booted afterwards never sets it. When the
-  owner saw the fault may depend on the last reboot after 2022-09-18.
+- **New finding:** if only the receiver restarts after its rollover
+  date while the HC12 keeps running, "GPS time valid" stays set. A full
+  reboot never sets it.
+- **Correction to chapter 13:** Furuno SE18-100-034-02 says a receiver
+  that stays powered keeps the correct date after its internal rollover.
+  So the replay's "goes bad at the boundary" models a receiver restart
+  after the rollover date, not a powered receiver crossing it. The fault
+  on the owner's unit would first appear at the first power cycle after
+  2022-09-18.
 - **Documentation:** `docs/hc12-re/` now has 13 chapters.
+- **Open question (owner):** does `@@Gb` with a fixed, wrong date sent
+  every 8 s stop the receiver from reporting the correct date and time?
+  - Evidence so far:
+    - Verbeure's interposer sends a fixed 2024-05-04 00:00:00 hint on
+      every host `@@Gd`, i.e. at boot only;
+    - Forencich's HC12 patch sends it after `@@Cf` (how often isn't
+      known);
+    - Furuno says the date only re-centres the ±512-week window.
+  - No evidence either way on repeating it while the receiver is
+    locked. Bench test, or make the patch's hint conditional.
+
+### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
+- **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
+  `~/GitHub/SymmetricomSyncServer`).
+- **Owner's question:** does a fixed, wrong `@@Gb` date sent every 8 s
+  stop the receiver from reporting the correct date?
+  - **Evidence:**
+    - Furuno: `@@Gb` re-centres the ±512-week window;
+    - Verbeure: a fixed 2024-05-04 hint, sent only at power-up, worked;
+    - nothing covers a repeated hint to a locked receiver.
+  - **Answer in software:** a conditional patch (now the default).
+- **Conditional patch:** `tools/gb_patch.py --mode conditional` adds
+  `LDX $1E93 / CPX #126 / BGE` before the append. The hint is added only
+  while the last `@@Ha` year is before the hint year.
+  - That covers power-up (RAM is zeroed by the C runtime), a zeroed date
+    and a wrapped date.
+  - Still 49 bytes; bp MD5 `5927a10504d64fe376ba993f9760daa9`.
+- **Verification:**
+  - **Instruction-level unit test**
+    (`emulator/tests/gb_routine_unit_test.py`): 7/7.
+  - **Full suite**, 23 cases: ALL PASS.
+  - **New cases D1/D2** use a worst-case receiver model that takes
+    `@@Gb` as its clock for 20 s:
+    - the `always` image keeps Linux on the hint date (11/29/2026);
+    - the conditional image sends one hint at power-up and then reports
+      the true date (03/01/2027).
+  - **Cost of the conditional mode:** after a receiver reset the hint
+    comes at the next `@@Bp` after the first bad date, so up to about
+    8 s of bad dates (B4: 7, B5: 7).
+- **Ghidra 12.2 bug:** `HCS_HC12.sinc` defines `BGE`/`LBGE` with
+  `(N^V)==1`, which is `BLT`'s condition.
+  - Every `BGE` in decompiled C is inverted: 27 sites in 20 functions,
+    including `leap_compute_wnlsf`, `leap_pending_dir_gps` and
+    `gps_gj_handler`.
+  - It is the real cause of the `@@Gj` decompile error.
+  - Documented in chapter 3 and debugging-log entry D15. The local Ghidra
+    install is not modified, and an upstream report wasn't checked.
+- Replay and bootloader download test re-run with the conditional image
+  (results below in chapters 13 and 8).
 
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
@@ -309,13 +366,16 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. **Bench:** on the spare GT-8036, repeat `@@Bp` (`m12_bench.py utc`)
-   then `@@Gb` (`m12_bench.py sethint … --yes`) every 8 s, as the patched
-   HC12 does. Confirm the date becomes
-   and stays valid with satellites. This is the last check before
-   considering a flash.
+1. **Bench:** on the spare GT-8036:
+   - send one `@@Gb` after init, as the conditional patch does, and
+     confirm the date becomes and stays valid with satellites;
+   - then, with the receiver locked, send `@@Gb` repeatedly and watch
+     `@@Ha` for any jump to the hint time. That answers the open question
+     directly.
+
+   This is the last check before considering a flash.
 2. **If the owner approves flashing:** plan BDM recovery (USBDM), then
-   `hc12burn` with `firmware/patched/ChronosHc12-gb-bp.sx`
+   `hc12burn` with `firmware/patched/ChronosHc12-gb-bp.sx` (conditional)
    (`docs/hc12-re/08-gb-patch.md` §8.7).
 3. **Emulator:** replay `hc12init`'s configuration and model the FPGA
    TIC/phase registers, then reproduce the leap-alarm path end to end.

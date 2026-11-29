@@ -130,6 +130,57 @@ $GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12 \
     is set (all flash pages here). `CALL [ptr]` through tables isn't
     resolved.
 
+### Known Ghidra bug: `BGE` is inverted (found 2026-11-29)
+- **The bug:** in Ghidra 12.2's
+  `Ghidra/Processors/HCS12/data/languages/HCS_HC12.sinc`:
+  - `:BGE rel8` (opcode 0x2C) has `if (($(N) ^ $(V)) == 1) goto rel8;`
+  - `:LBGE rel16` (0x18 0x2C) has the same condition.
+  - That is the `BLT` condition. The CPU12 reference manual defines BGE
+    as "branch if N ⊕ V = 0".
+- **The other signed branches are correct:** `BGT`, `BLE`, `BLT`.
+- **Effect:** disassembly is right (the mnemonic is `BGE`), but in
+  decompiled C every `BGE` condition is the opposite of what the CPU
+  does.
+- **How it was found:** Ghidra decompiled the conditional `@@Gb` patch
+  (`ldx $1e93 / cpx #126 / bge`) as "copy if year > 125", the opposite
+  of the code. The emulator and the CPU12 manual both say "copy if year
+  < 126". The emulator's `BGE` is also what the firmware itself relies
+  on in every run.
+- **Not checked:** whether this has been reported to the Ghidra
+  project.
+- **Affected code in `ChronosHc12.sx`:** 27 `BGE` sites in 20 functions
+  (`awk '/<-- called/{fn=$1} / bge /{print $1, fn}' ghidra/export/hc12-listing.txt`);
+  there are no `LBGE`. Read these from the listing, not from Ghidra's C:
+
+| Function | Entry | `BGE` sites |
+|---|---|---|
+| `f_005815` | 0x5815 | 0x5820 |
+| `f_005a11` | 0x5A11 | 0x5ACC |
+| `f_005d5c` | 0x5D5C | 0x5E4C |
+| `f_3185ef` | 31:85EF | 31:8652 |
+| `f_319c2e` | 31:9C2E | 31:9D38, 31:9E34 |
+| `f_31a007` | 31:A007 | 31:A061 |
+| `f_31a46d` | 31:A46D | 31:A7D4 |
+| `f_31b8ec` | 31:B8EC | 31:B98E |
+| `f_329649` | 32:9649 | 32:96C6, 32:96DA |
+| `f_338b31` | 33:8B31 | 33:8B43, 33:8C21 |
+| `f_338d28` | 33:8D28 | 33:8DF2, 33:8E16 |
+| `f_339114` | 33:9114 | 33:9140 |
+| `gps_msg_lookup` | 33:B3ED | 33:B457 |
+| `f_33b4ed` | 33:B4ED | 33:B503 |
+| `gps_gj_handler` | 33:BFB6 | 33:BFD5 |
+| `leap_pending_dir_gps` | 34:81CB | 34:820B |
+| `leap_compute_wnlsf` | 34:8616 | 34:8704, 34:87E8 |
+| `f_348bbd` | 34:8BBD | 34:8BCE, 34:8C58, 34:8CAC |
+| `f_348f1e` | 34:8F1E | 34:93E0 |
+| `f_349553` | 34:9553 | 34:955D |
+
+- **Possible fix (not applied):** change `== 1` to `== 0` in both
+  constructors, then re-export. Ghidra rebuilds the `.sla` from the
+  `.sinc` when the language is next loaded, or after running
+  `support/sleigh`. This edits the local Ghidra install, so it was left
+  for the owner to decide.
+
 ### Example: the date check, as Ghidra shows it
 From `gps_ha_handler` (33:B617, linear 0xCF617):
 

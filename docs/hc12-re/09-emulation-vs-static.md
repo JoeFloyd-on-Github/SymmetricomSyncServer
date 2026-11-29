@@ -93,7 +93,8 @@ host command of every module.
 | Host SBus format | HC12 parser 31:93AA checks `7FFE`, reads length, type, status, string length via SPI at 0x400 | Linux `GenSbusPacket`/`ReadsbusPacket` in `libChronosHC12.so.c` | packets built from the Linux format get correct replies from the HC12 for every module | yes (two independent codebases agree) |
 | Bootloader protocol | bootloader strings `(E)rase or (P)rogram:` at 0xC111, `Erased` at 0xC12B, `Programmed` at 0xC136 | `hc12downld` `FUN_080495c1` expects `(E)rase or (P)rogram:`, `Erased`, `P\r\n`, `*` per record, `Programmed`, `Timing Module Startup\n\r` | the emulated bootloader produces each of those strings exactly; 2,365 records `*` each; flash equals image | yes |
 | `@@Ha` continuity gate (33:B71E) | `inc $1EA2` / `cpd $1E89` / `inc` or clear `$1EA1` / `cmpb #4` | `if (DAT_0f5ea2 == ha_tm_sec) DAT_0f5ea1++ … if (DAT_0f5ea1 >= 5 && !bad && gps_state == 8) gps_time_accept()` | `@@Ha` every 1 s: accepted at 8.5 s; every 2 s: never accepted (`ha_continuity_test.py`) | yes |
-| `@@Gj` leap direction (33:BFB6) | p1 > p0 → 1; p1 < p0 → 2 (then `BRN` skips the `CLRB`); equal → 0 | p1 < p0 → 0, equal → 2, with an "overlaps instruction" warning | 18→19: 1; 18→17: **2**; 18→18: **0** (`gj_direction_test.py`) | **no: Ghidra C wrong**, listing right (§11.6) |
+| `@@Gj` leap direction (33:BFB6) | p1 > p0 → 1; p1 < p0 → 2 (then `BRN` skips the `CLRB`); equal → 0 | p1 < p0 → 0, equal → 2 (Ghidra's `BGE` is inverted) | 18→19: 1; 18→17: **2**; 18→18: **0** (`gj_direction_test.py`) | **no: Ghidra C wrong**, listing right (§11.6) |
+| Conditional `@@Gb` gate (0x6600) | `ldx $1e93 / cpx #126 / bge skip`: append when tm_year < 126 | `if (0x7d < year) { copy }`: **inverted**, by Ghidra's `BGE` bug | unit test: append for 0, −1900, 112, 125; skip for 126, 127, 200 (`gb_routine_unit_test.py`); suite D2 | **no: Ghidra C wrong**, listing and emulator right |
 | `@@Gb` patch routine | hand-assembled listing (chapter 8) | Ghidra: `PSHD; LDY 0x5,SP; LEAY D,IY; LDX #0x6620; LDAB #0x11; MOVB 0x1,IX+,0x1,IY+; DBNE B,…; PULD; ADDD #0x11; JMP 0x8aa8`; decompiled as a 17-byte copy to buffer+length, then a jump with length+17 | wire shows hooked frame + `40 40 47 62 0B 1D 07 EA 00 00 00 00 00 00 DE 0D 0A`; host-visible results fixed | yes (see note) |
 
 **Note on the patch's final `JMP $8AA8`:**
@@ -108,10 +109,13 @@ host command of every module.
 **Where the views disagree, and what was learned:**
 - Ghidra misses switch tables behind `rt_switch` and pointer-table
   dispatch. The emulator fills both gaps.
-- Ghidra's C can be **wrong**, not just incomplete, where the compiler
-  shares bytes between paths with `CPS`/`BRN` skips (`@@Gj` handler,
-  §11.6). 13 decompiled functions carry the "overlaps instruction"
-  warning and should be read from the listing.
+- Ghidra's C can be **wrong**, not just incomplete. Ghidra 12.2 defines
+  `BGE`/`LBGE` with the `BLT` condition, so every signed `>=` branch is
+  inverted in its C (27 sites in 20 functions; chapter 3). The decode
+  cross-check in 9.1 compares mnemonics and lengths, not semantics, so it
+  can't catch this kind of error. It was found when the emulator, the
+  CPU12 manual and Ghidra disagreed about the conditional `@@Gb` patch
+  (chapter 8), and it explains the `@@Gj` disagreement (§11.6).
 - Chapter 11 walks through each key function in all three views.
 - The emulator is only as good as its peripheral models. The FPGA timing
   registers and Linux's boot configuration aren't modelled, so lock

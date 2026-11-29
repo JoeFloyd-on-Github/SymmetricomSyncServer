@@ -38,16 +38,23 @@ hit the same wall after 2032-08-15.
   - UTC/leap data is all zero.
 - **Second defect shown** (test A2): a GT-8736-like receiver after 2032
   reports a 2013 date, and the HC12 accepts it as valid.
-- **Patch verified** in the emulator. Hooked at the `@@Bp` sender, it:
+- **Patch verified** in the emulator. Hooked at the `@@Bp` sender, and
+  (by default) sending the hint only while the receiver's date is bad, it:
   - fixes both cases;
+  - never sends the fixed hint date to a receiver that reports a good
+    date. With a receiver that took `@@Gb` as its clock, repeating the
+    hint would hold the wrong date (test D1); the conditional patch
+    doesn't (D2);
   - recovers after receiver resets;
   - changes nothing host-visible with a healthy receiver;
   - flashes correctly through the HC12's own bootloader using
     `hc12downld`'s protocol.
 
   Details: chapter 8 and `analysis/emulation-runs/gb-patch-tests.md`.
-- **Live rollover replayed** (chapter 13): with the receiver crossing
-  its window end while the HC12 runs, the original firmware goes to
+- **Rollover replayed with the HC12 running** (chapter 13): the receiver's
+  date goes bad while the HC12 keeps running. Per Furuno, a receiver that
+  stays powered keeps its date, so this models a receiver restart after
+  its rollover date. The original firmware goes to
   `00/00/0000` (GT-8036, with the time-valid flags left latched) or
   jumps to 2012 (GT-8736, accepted as valid). The patched firmware rolls
   over to the correct date.
@@ -55,6 +62,9 @@ hit the same wall after 2032-08-15.
   - GPS time needs 5 consecutive `@@Ha` seconds before it is accepted;
   - Ghidra's C for the `@@Gj` leap-direction handler is wrong, and the
     listing is right.
+- **Ghidra 12.2 bug found:** its HCS12 `BGE`/`LBGE` use the `BLT`
+  condition, so every signed `>=` branch is inverted in decompiled C (27
+  sites in 20 functions). See chapter 3.
 - **Not yet done on real hardware:** bench check of repeated `@@Gb` on
   the spare GT-8036, and flashing the S350. Both are the owner's call.
 

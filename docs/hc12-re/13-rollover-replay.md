@@ -36,6 +36,28 @@ is a simplification (*hypothesis*): the real receivers change at the GPS
 week boundary, 18 s earlier than UTC midnight, and might take a moment
 to re-resolve.
 
+> **Correction (2026-11-29, after this chapter was first written):**
+> Furuno SE18-100-034-02 (ch. 6, summarised in
+> `docs/datasheets/furuno-week-rollover-SE18-100-034.md`) says a receiver
+> that **runs continuously**, or has backup date data, **keeps reporting
+> the correct date** after its internal rollover. The wrong date appears
+> only after a power cycle or restart that loses the date.
+>
+> So the simulator's "date goes bad at the boundary while running" is
+> **not** what a real receiver that stays powered does. Read R1 and R3 as
+> the situation where:
+> - the **receiver restarts on its own after its rollover date** (power
+>   glitch, internal reset, or possibly a Linux-commanded reset or
+>   `@@Cf`; not verified which of these lose the date);
+> - **while the HC12 keeps running**.
+>
+> The HC12 behaviour shown is still valid for that situation:
+> - the date is rejected or wrongly accepted;
+> - the time-valid flags stay latched.
+>
+> The patched cases show the hint covers it. Statements below about "a
+> unit running through the rollover" mean this receiver-restart case.
+
 ## 13.2 Results
 
 | Case | Image | Receiver | Before the boundary | After the boundary | Result |
@@ -68,18 +90,19 @@ Linux (`1,50`):
   `$236C` keeps 0x18 after the receiver starts sending zeroed dates.
   Each bad date is counted and *not* accepted, but nothing clears the
   flags. This matches the latch seen in test B4 (chapter 7).
-- **So a unit that was running when the rollover happened behaves
-  differently from one that boots afterwards:**
-  - **Running unit:** it keeps "GPS time valid" with no new GPS date
-    being accepted.
+- **So, if only the receiver restarts after its rollover date while the
+  HC12 keeps running, the result differs from a full reboot:**
+  - **Receiver-only restart:** the HC12 keeps "GPS time valid" set, but
+    no new GPS date is ever accepted.
     - *Hypothesis:* the timing engine then free-runs on its last
       accepted time and the 1PPS.
-  - **Unit rebooted afterwards (test A1):** it never gets the flags at
+  - **Full reboot of the S350 (test A1):** the flags are never set at
     all.
-
-  The owner's report of when the fault appeared (open question in
-  `Progress.md`) may depend on when the S350 was last rebooted after
-  2022-09-18.
+- **What Furuno's statement means for the owner:** a receiver left
+  running through 2022-09-18 kept its date (see the correction above). In
+  that case the fault would first appear at the **first power cycle after
+  2022-09-18**, not on that date. That ties the open question about when
+  the fault appeared (`Progress.md`) to the S350's power history.
 - `gps_state` stays 8 throughout. The fix is still good; only the date
   is bad.
 
@@ -95,8 +118,20 @@ Linux (`1,50`):
   flags it.
 
 ### R2, R4: patched firmware
-- `@@Gb 0b1d07ea…` (2026-11-29) goes out right after each `@@Bp`: at
-  0.18 s, 4.55 s, 12.55 s, and every 8 s after that.
+Re-run on 2026-11-29 with the **conditional** image (`ChronosHc12-gb-bp.sx`,
+chapter 8 §8.2a). ALL PASS, wall time 292 s.
+- **R4** (2032): `@@Gb 0b1d07ea…` (2026-11-29) goes out once, at 0.18 s.
+  Every later `@@Bp` has no hint, because the receiver's year (2032) is
+  after the hint year.
+- **R2** (2022): the hint goes out after every `@@Bp` (0.18 s, 4.55 s,
+  12.55 s, …).
+  - The simulated date, 2022, is *before* the hint year 2026, so the
+    conditional patch treats it as wrong, exactly as designed.
+  - This can't happen on the real unit: an image built with a 2026 hint
+    only runs in 2026 or later.
+  - It does show the design assumption: **the hint date must not be
+    later than the real date.** Use the build date or earlier
+    (`--hint-date`).
 - The receiver's window therefore already covers both boundaries, and the
   date rolls over normally:
   - 2022-09-17 → 2022-09-18;

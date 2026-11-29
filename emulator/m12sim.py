@@ -56,7 +56,7 @@ CMD_LEN.update({b"Bp": 1, b"Cf": 0, b"Cj": 0, b"Gj": 0, b"Bj": 1, b"Ha": 1, b"Hn
 
 class M12Sim:
     def __init__(self, sysm, utc_start, date_mode="valid", sats=8, log=None,
-                 co_mode=None, gj_mode=None, cf_clears_hint=False):
+                 co_mode=None, gj_mode=None, cf_clears_hint=False, gb_sets_time=0):
         self.s = sysm
         self.t0 = utc_start                # UTC at simulated t=0
         self.mode = date_mode
@@ -75,6 +75,12 @@ class M12Sim:
         self.hint = None                   # datetime from the last @@Gb
         self.hints = []                    # every @@Gb received: (cycles, datetime)
         self.cf_clears_hint = cf_clears_hint
+        # Worst-case model (hypothesis, not known receiver behaviour): each
+        # @@Gb also overwrites the receiver's clock with the hint date/time,
+        # and the receiver reports that (advancing) time for this many
+        # seconds before it re-derives the true time from the satellites.
+        self.gb_sets_time = gb_sets_time
+        self.gb_at = None                  # utc_now() when the last @@Gb arrived
 
     # ---- time ------------------------------------------------------------
     def utc_now(self):
@@ -170,6 +176,7 @@ class M12Sim:
             except ValueError:
                 self.log(f"M12 bad @@Gb date {p.hex()}")
             self.hints.append((self.s.cpu.cycles, self.hint))
+            self.gb_at = self.utc_now()
             self.send(b"Gb" + p)
         self.log(f"M12 <- @@{mid.decode()} {p.hex()}")
 
@@ -184,6 +191,11 @@ class M12Sim:
     def ha_params(self):
         t = self.utc_now().replace(microsecond=0)
         kind, r = self.effective(t)
+        if self.gb_sets_time and self.gb_at is not None and self.hint is not None:
+            el = self.utc_now() - self.gb_at
+            if el.total_seconds() < self.gb_sets_time:
+                t = (self.hint + el).replace(microsecond=0)   # clock taken from the hint
+                kind, r = "valid", t
         if kind == "zero":
             date = struct.pack(">BBH", 0, 0, 0)
         else:

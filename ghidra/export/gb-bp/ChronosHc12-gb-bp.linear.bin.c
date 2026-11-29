@@ -17755,7 +17755,7 @@ void __asmA_longcall f_33bd3a(undefined2 param_1)
     uVar8 = 0x1f32;
     sVar5 = f_33b468(&local_3);
     if (sVar5 == 0) {
-      gps_tx_queue(local_3);
+      f_348aa8(local_3);
       uVar6 = DAT_0f63d8;
       DAT_0f63da = uVar6;
     }
@@ -17789,7 +17789,7 @@ bool __asmA_longcall f_33bdde(void)
   local_1 = 1;
   sVar1 = f_33b468(&local_3);
   if (sVar1 == 0) {
-    gps_tx_queue(local_3);
+    f_348aa8(local_3);
   }
   return sVar1 != 0;
 }
@@ -17825,7 +17825,7 @@ bool __asmA_longcall f_33be4e(void)
   local_1 = 3;
   sVar1 = f_33b468(&local_3);
   if (sVar1 == 0) {
-    gps_tx_queue(local_3);
+    f_348aa8(local_3);
   }
   return sVar1 != 0;
 }
@@ -17843,7 +17843,7 @@ bool __asmA_longcall f_33be87(void)
   local_2 = 10;
   sVar1 = f_33b468(&local_4);
   if (sVar1 == 0) {
-    gps_tx_queue(local_4);
+    f_348aa8(local_4);
   }
   return sVar1 != 0;
 }
@@ -17861,7 +17861,7 @@ bool __asmA_longcall f_33bf6a(void)
   local_2 = 0x53b2;
   sVar1 = f_33b468(&local_4);
   if (sVar1 == 0) {
-    gps_tx_queue(local_4);
+    f_348aa8(local_4);
   }
   return sVar1 != 0;
 }
@@ -17963,7 +17963,7 @@ undefined2 __asmA_longcall f_34802b(void)
   if (sVar1 == 8) {
     sVar1 = f_33b468(&local_5);
     if (sVar1 == 0) {
-      gps_tx_queue(local_5);
+      f_348aa8(local_5);
     }
     else {
       local_7 = 1;
@@ -17991,7 +17991,7 @@ undefined2 __asmA_longcall f_34807b(void)
   if (sVar1 == 8) {
     sVar1 = f_33b468(&local_5);
     if (sVar1 == 0) {
-      gps_tx_queue(local_5);
+      f_348aa8(local_5);
     }
     else {
       local_7 = 1;
@@ -18042,7 +18042,7 @@ bool __asmA_longcall f_348119(short param_1)
   sVar1 = f_33b468(&local_8);
   if (sVar1 == 0) {
     f_33b5f2(0x6f01);
-    gps_tx_queue(local_8);
+    f_348aa8(local_8);
   }
   return sVar1 != 0;
 }
@@ -18070,7 +18070,7 @@ bool __asmA_longcall f_348170(void)
   sVar1 = f_33b468(&local_4);
   if (sVar1 == 0) {
     f_33b5f2(0xdd01);
-    gps_tx_queue(local_4);
+    f_348aa8(local_4);
   }
   return sVar1 != 0;
 }
@@ -19027,9 +19027,9 @@ void __asmA_longcall f_348a7e(void)
 }
 
 
-// ---- gps_tx_queue @ 0d0aa8
+// ---- f_348aa8 @ 0d0aa8
 
-bool __asmA_longcall gps_tx_queue(undefined2 param_1,undefined2 param_2)
+bool __asmA_longcall f_348aa8(undefined2 param_1,undefined2 param_2)
 
 {
   short sVar1;
@@ -23249,28 +23249,46 @@ void f_0062ff(short param_1)
 
 // ---- gb_patch_append_and_queue @ 0fa600
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void __asmA_longcall gb_patch_append_and_queue(short param_1,short param_2)
 
 {
-  byte bVar1;
-  char cVar2;
-  undefined1 *puVar3;
+  short sVar1;
+  byte bVar2;
+  char cVar3;
   undefined1 *puVar4;
+  undefined1 *puVar5;
   
-  bVar1 = 0x3e;
-  cVar2 = '\x11';
-  puVar3 = (undefined1 *)&DAT_006620;
-  puVar4 = (undefined1 *)(param_2 + param_1);
-  do {
-    *puVar4 = *puVar3;
-    cVar2 = cVar2 + -1;
-    puVar3 = puVar3 + 1;
-    puVar4 = puVar4 + 1;
-  } while (cVar2 != '\0');
-                    /* WARNING: Could not recover jumptable at 0x0fa615. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)((uint3)bVar1 << 0xe | 0xaa8))(param_1 + 0x11);
-  return;
+  bVar2 = 0x3e;
+  sVar1 = DAT_0f5e93;
+  if (0x7d < sVar1) {
+    cVar3 = '\x11';
+    puVar4 = (undefined1 *)&DAT_006620;
+    puVar5 = (undefined1 *)(param_2 + param_1);
+    do {
+      *puVar5 = *puVar4;
+      cVar3 = cVar3 + -1;
+      puVar4 = puVar4 + 1;
+      puVar5 = puVar5 + 1;
+    } while (cVar3 != '\0');
+  }
+                    /* WARNING (jumptable): Sanity check requires truncation of jumptable */
+                    /* WARNING: Could not find normalized switch variable to match jumptable */
+  switch(bVar2) {
+  case 0:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case 1:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case 2:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  default:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
 }
 
 
