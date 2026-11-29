@@ -186,6 +186,56 @@ Three samples, 10 s apart:
     stratum-1 via the HC12 refclock while GPS isn't locked (*to check,
     read-only*: `ntpq -p` on the device).
 
+## The clock manager (`35,99`), decoded 2026-11-29
+**The status string:** built at 31:92CB with the format at 0x47E6,
+`max %d  %d:%d:%d:%d:%d mkstest[] %d %d %d %d cntr %d sel src %d out src %d %d cntr %d`
+(confirmed, listing from the raw bytes). Its fields:
+
+| Field | Variable | Meaning | S350 |
+|---|---|---|---|
+| `max` | 31:939B() | Number of priority entries (*hypothesis*) | 6 |
+| list | `$1301–$1305` | Reference priority list, by module number | 1:8:9:16:24 (GPS, IRIG, WWVB, 1PPS, 10 MHz) |
+| `mkstest[]` | `$184F,51,53,55` | Selection result codes: [0] = 1 primary chosen, 2 NTP fallback, 4 second pass; [1..3] = 10 MHz/E1T1/1PPS tests | 0 0 0 0 |
+| `cntr` | `$1857` | Selection-run counter | +~184 per second (running) |
+| **`sel src`** | **`$1859`** | **Source chosen by the selector** | **0 (none)** |
+| **`out src`** | **`$185B`, `$21C1`** | **Source in use** (31:90D2 ← 31:8CAD) | **0 0** |
+| `cntr` | `$185D` | Output-update counter | +~184 per second |
+
+**The selector, 31:8AB9** (Ghidra C, branch logic checked against the
+listing):
+1. It walks the priority list and picks the first source that
+   **31:8BC1 → 31:8CCC** qualifies. Sources 24, 25 and 16 get extra
+   tests.
+2. If none qualifies, it falls back to **source 4 (NTP)** when 31:8CCC(4)
+   is true.
+3. 31:8CCC first checks that the source is enabled (31:8923; for GPS,
+   33:9BBD = `$236C` bit 0). Then it runs the source's own qualification
+   through an `rt_switch` table.
+   - **For GPS that is 33:9C69, `ldd $236B`, followed by `andb #2`.** In
+     other words, **GPS qualifies only while the HC12's GPS lock bit
+     (`$236C` bit 1) is set.**
+   - *Confirmed by the emulator:* `out src` went from 0 to 1 when
+     simulated FPGA events produced lock. Two links rest on the static
+     reading of the jump table: the table entry for source 1, and the
+     `andb #2` that follows it.
+
+**The whole chain:**
+
+    receiver 1PPS → FPGA event (reg 0x30) every 0.7–1.3 s → HC12 GPS lock ($236C bit 1)
+      → clock manager qualifies GPS → sel/out src = 1 → FreqSteer Src 1 (GPS)
+
+**On the S350, the chain breaks at the first step:**
+- **Source selection:** `sel src 0`, `out src 0 0` and `mkstest 0 0 0 0`
+  mean the selector finds **no** qualified source, not even the NTP
+  fallback, on every run (its counters are advancing).
+- **Steering:** FreqSteer reports `Src 4` (NTP), Tau 1000. So steering
+  uses NTP through a path outside this selector (not traced). This is
+  what keeps the oscillator near frequency without GPS.
+- **Summary (confirmed):** **GPS can't become the reference because the
+  HC12 never gets GPS lock, and it never gets lock because the FPGA's
+  1PPS event isn't arriving every 0.7–1.3 s.** The satellite list and
+  the date have nothing to do with it.
+
 ## Next steps
 1. Find a read-only host query that reports the FPGA's 1PPS
    status/statistics (modules 16 "1PPS Ref" and 34 "FreqSteer"). Do it

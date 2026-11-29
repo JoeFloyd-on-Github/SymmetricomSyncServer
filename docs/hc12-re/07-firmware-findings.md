@@ -131,6 +131,10 @@ Labels as elsewhere: **confirmed** (code plus emulator), **hypothesis**.
   - FPGA register 0x30 bit 0 flags an event 0.7–1.3 s after the
     previous one.
 - **Not involved:** the satellite count.
+- **The clock manager** (`35,99`, selector 31:8AB9) qualifies GPS as a
+  reference only while the lock bit is set.
+- **On the S350:** no source is selected, and FreqSteer steers from NTP
+  (`Src 4`).
 - Details and the S350 result: `analysis/hc12-gps-lock.md`.
 - The emulator only reaches lock with `1,4,ON` plus a simulated FPGA
   event, so neither is modelled by default.

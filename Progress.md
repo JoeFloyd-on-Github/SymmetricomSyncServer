@@ -371,6 +371,14 @@ still unexplained (H-L1/H-L4).
             - So the oscillator is NTP-steered and GPS isn't used as
               the reference.
             - Open: no FPGA events, or mistimed ones.
+          - **Clock manager decoded** (`35,99`):
+            - GPS qualifies as a reference only while the HC12 lock bit
+              is set (33:9C69 + `andb #2`);
+            - the S350 selector finds no qualified source (`sel src 0`,
+              `out src 0`), and FreqSteer runs from NTP.
+            - Chain: 1PPS → FPGA event → lock → reference. It breaks at
+              the FPGA event.
+            - Remaining question: why. Scope M12 pin 4 / FPGA input.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
