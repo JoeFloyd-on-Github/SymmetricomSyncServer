@@ -1,0 +1,4 @@
+p0=18 p1=19: $1E83=1  listing predicts 1, Ghidra C predicts 1 -> matches listing; @@Gj sent at [9.51]
+p0=18 p1=17: $1E83=2  listing predicts 2, Ghidra C predicts 0 -> matches listing; @@Gj sent at [9.51]
+p0=18 p1=18: $1E83=0  listing predicts 0, Ghidra C predicts 2 -> matches listing; @@Gj sent at [9.51]
+OVERALL: listing confirmed

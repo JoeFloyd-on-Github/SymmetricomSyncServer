@@ -197,3 +197,30 @@ $GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12_gb -import ghidra/expo
 Output: `ghidra/export/gb-bp/ChronosHc12-gb-bp.linear.bin.c`. Its
 `gb_patch_append_and_queue` function is the patch routine as Ghidra
 decompiles it (chapter 9, 9.3).
+
+## 13. Settle the two listing-vs-Ghidra questions (about 2 min each)
+
+```bash
+python3 emulator/tests/gj_direction_test.py 15
+```
+
+Expected: all three cases match the listing (`$1E83` = 1, 2, 0) and
+"OVERALL: listing confirmed" (chapter 11, §11.6).
+
+```bash
+python3 emulator/tests/ha_continuity_test.py 40
+```
+
+Expected: steady run accepted at about 8.5 s, gapped run never accepted,
+"OVERALL: gate confirmed" (§11.4).
+
+## 14. Live week-rollover replay (about 5 min, four runs in parallel)
+
+```bash
+python3 emulator/tests/rollover_crossing_test.py --seconds 60 --out analysis/emulation-runs/rollover-crossing-test.md
+```
+
+Expected: "ALL PASS". The original image shows the date going bad at the
+window boundary (GT-8036: `00/00/0000`; GT-8736: a date 1024 weeks early,
+still flagged valid). The patched image keeps the correct date through
+the boundary (chapter 13).

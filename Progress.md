@@ -232,6 +232,42 @@ still unexplained (H-L1/H-L4).
   - flashing the S350 (owner's decision);
   - `hc12init` replay for the leap-alarm path.
 
+### 2026-11-29: Session 1 (continued), documentation completed
+- **Chapter 11, code walkthrough:** every key function (1 ms tick, TX
+  queue/pump, `@@Bp` hook site, `@@Ha` handler, `gps_time_accept`,
+  `@@Gj` handler, state update, host doorbell/poll/reader, leap
+  computation) in listing, Ghidra C and emulator form, side by side.
+- **New finding, `@@Ha` continuity gate:** GPS time is accepted only
+  after 5 `@@Ha` messages with consecutive seconds (`$1EA1`/`$1EA2`).
+  Confirmed in the emulator (`emulator/tests/ha_continuity_test.py`):
+  `@@Ha` every 2 s is never accepted, even with a valid date.
+- **New finding, Ghidra's C is wrong for the `@@Gj` handler:** a
+  compiler `BRN` skip makes Ghidra swap "deletion pending" and "no leap".
+  The emulator confirms the listing (`emulator/tests/gj_direction_test.py`):
+  18→19 gives 1, 18→17 gives 2, 18→18 gives 0. 13 decompiled functions carry
+  Ghidra's "overlaps instruction" warning.
+- **Chapter 12, Linux side:**
+  - the `libChronosHC12` transport (semaphore 0x6402, ioctls
+    0xC018CB0D/0C);
+  - `TimeToHC12d` sends ntpd's stratum and **leap indicator** to the
+    HC12 every ~4.1 s (`4,14`);
+  - `hc12init` sets the leap offset (33,33), UTC override (33,67) and
+    manual leap (38,180) at boot. All of these are candidate inputs to
+    the unexplained leap alarm.
+- **Chapter 13, live rollover replay:** `emulator/tests/rollover_crossing_test.py`
+  runs the receiver through the end of its window while the HC12 is
+  running (original vs patched; GT-8036 at 2022-09-18, GT-8736 at
+  2032-08-15). **ALL PASS** (`analysis/emulation-runs/rollover-crossing-test.md`):
+  - original + GT-8036 → `00/00/0000` right after the boundary; the
+    time-valid flags stay latched at 0x18 while every new date is
+    rejected;
+  - original + GT-8736 → 2012-12-30, accepted as valid;
+  - patched → correct date through both boundaries.
+- **New finding:** a unit running through the rollover keeps "GPS time
+  valid" set, while a unit booted afterwards never sets it. When the
+  owner saw the fault may depend on the last reboot after 2022-09-18.
+- **Documentation:** `docs/hc12-re/` now has 13 chapters.
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
@@ -283,5 +319,7 @@ still unexplained (H-L1/H-L4).
    (`docs/hc12-re/08-gb-patch.md` §8.7).
 3. **Emulator:** replay `hc12init`'s configuration and model the FPGA
    TIC/phase registers, then reproduce the leap-alarm path end to end.
+   Also trace what the HC12's NTP module does with the leap field
+   `TimeToHC12d` sends (`4,14`).
 4. Owner: the exact error text and the approximate failure date with the
    GT-8036.

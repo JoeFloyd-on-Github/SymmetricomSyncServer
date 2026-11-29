@@ -50,7 +50,7 @@ export GHIDRA=~/Downloads/ghidra_12.2
 | `tools/emu_coverage.py` | Emulation vs static coverage comparison |
 | `tools/gb_patch.py` | Builds and verifies the `@@Gb` patched image |
 | `emulator/` | HCS12 emulator, peripherals, receiver/FPGA/host simulators, experiments |
-| `emulator/tests/` | Patch test suite and bootloader download test |
+| `emulator/tests/` | Patch test suite, bootloader download test, live rollover replay, and the `@@Gj`/`@@Ha` code-check tests |
 | `ghidra/scripts/` | Headless Ghidra scripts |
 | `ghidra/hc12-labels.txt` | Register, RAM-variable and function names applied in Ghidra |
 | `ghidra/export/` | Ghidra output (decompiled C, symbol lists, listings, cross-check files) |

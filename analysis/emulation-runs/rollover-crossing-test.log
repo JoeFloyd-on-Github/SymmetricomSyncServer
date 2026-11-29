@@ -1,0 +1,5 @@
+| R1 | original image, GT-8036, crosses 2022-09-18 00:00 | PASS |
+| R2 | patched (bp) image, GT-8036, crosses 2022-09-18 00:00 | PASS |
+| R3 | original image, GT-8736, crosses 2032-08-15 00:00 | PASS |
+| R4 | patched (bp) image, GT-8736, crosses 2032-08-15 00:00 | PASS |
+OVERALL: ALL PASS

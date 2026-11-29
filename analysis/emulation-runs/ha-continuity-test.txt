@@ -1,0 +1,3 @@
+steady (@@Ha every 1 s, 40.0 s): {'tflags': 24, 'run_count': 37, 'gps_state': 8, 'bad_dates': 0, 'not_continuous': 5, 'accept_count': 33, 'first_accept_s': 8.5}
+gapped (@@Ha every 2 s, 40.0 s): {'tflags': 0, 'run_count': 0, 'gps_state': 8, 'bad_dates': 0, 'not_continuous': 18, 'accept_count': 0, 'first_accept_s': None}
+OVERALL: gate confirmed (steady accepted, gapped never accepted, no bad dates)

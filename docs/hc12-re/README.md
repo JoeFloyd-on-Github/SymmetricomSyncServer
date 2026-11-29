@@ -2,7 +2,7 @@
 
 This set documents how the S350's HC12 timing-module firmware was taken
 apart, emulated, understood and patched, in enough detail to repeat every
-step. It covers work done 2026-11-28 to 2026-11-29.
+step. It covers work done 2026-11-28 to 2026-11-29, in 13 chapters.
 
 **Problem being solved:** the SyncServer S350's original GPS receiver (a
 Furuno GT-8036, i.e. a GT-8031 with an MSP430 Motorola-protocol bridge)
@@ -26,6 +26,9 @@ hit the same wall after 2032-08-15.
 | 8 | [The `@@Gb` patch](08-gb-patch.md) | Hook choice, code, build, static and dynamic verification, bootloader flashing, real-hardware caveats |
 | 9 | [Emulation vs static vs decompiled](09-emulation-vs-static.md) | Decode cross-checks (Capstone, Ghidra), coverage, behaviour comparisons |
 | 10 | [Reproduce](10-reproduce.md) | Every command, in order, with expected results |
+| 11 | [Code walkthrough](11-code-walkthrough.md) | Key functions in listing, Ghidra C and emulator side by side; the continuity gate; where Ghidra's C is wrong |
+| 12 | [Linux side](12-linux-side.md) | `libChronosHC12` transport, `TimeToHC12d`, `hc12init` boot configuration, what Linux can see |
+| 13 | [Live rollover replay](13-rollover-replay.md) | The receiver crossing its window end while running, original vs patched |
 
 ## Results in one place
 - **Defect reproduced** in the emulator with the unmodified firmware
@@ -43,6 +46,15 @@ hit the same wall after 2032-08-15.
     `hc12downld`'s protocol.
 
   Details: chapter 8 and `analysis/emulation-runs/gb-patch-tests.md`.
+- **Live rollover replayed** (chapter 13): with the receiver crossing
+  its window end while the HC12 runs, the original firmware goes to
+  `00/00/0000` (GT-8036, with the time-valid flags left latched) or
+  jumps to 2012 (GT-8736, accepted as valid). The patched firmware rolls
+  over to the correct date.
+- **Two code facts settled by emulation** (chapter 11):
+  - GPS time needs 5 consecutive `@@Ha` seconds before it is accepted;
+  - Ghidra's C for the `@@Gj` leap-direction handler is wrong, and the
+    listing is right.
 - **Not yet done on real hardware:** bench check of repeated `@@Gb` on
   the spare GT-8036, and flashing the S350. Both are the owner's call.
 

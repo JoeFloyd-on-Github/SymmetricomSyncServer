@@ -72,6 +72,14 @@ Labels as elsewhere: **confirmed** (code plus emulator), **hypothesis**.
   - hour > 23;
   - minute > 59;
   - second > 60.
+- **Continuity gate** (added 2026-11-29; §11.4): before the range
+  check, the handler counts `@@Ha` messages whose seconds are exactly the
+  previous seconds + 1 (counter `$1EA1`, previous seconds `$1EA2`). GPS
+  time is accepted only once that run exceeds 4, i.e. after 5
+  consecutive seconds. Confirmed in the emulator: with `@@Ha` every 2 s,
+  time is never accepted although the date is valid
+  (`emulator/tests/ha_continuity_test.py`). A wrapped receiver still
+  sends continuous seconds, so the gate doesn't catch a rollover.
 - **Rejected date:** it counts `$1E7A`, saves the bad `tm` at `$23BB`,
   and **doesn't call `gps_time_accept`** (33:9BF3, which sets
   `time_valid_flags` `$236C` |= 0x18).
@@ -88,6 +96,10 @@ Labels as elsewhere: **confirmed** (code plus emulator), **hypothesis**.
   - `@@Co` (ΔtLS, WN_LSF, DN, ΔtLSF) is copied to `$208F`;
   - `@@Gj` (present and future leap counts and event date) is copied to
     `$20B8`.
+  - The `@@Gj` handler sets `gj_pending_dir` `$1E83`: future count >
+    present → 1, future < present → 2, equal → 0. This was confirmed in
+    the emulator; Ghidra's C for this handler gets the last two cases
+    wrong (§11.6).
 - **`leap_compute_wnlsf`** (34:8616) is the 8-bit WN_LSF calculation,
   folding to ±127 weeks. It uses the HC12's own idea of "now".
 - **What Linux reads:** `leap_offset` `$210E` and `leap_pending_dir`
@@ -111,10 +123,15 @@ Labels as elsewhere: **confirmed** (code plus emulator), **hypothesis**.
   static walk (chapter 9).
 
 ## Open items
-1. Replay `hc12init`'s configuration (module enables, reference
-   priorities) so the Calendar and Clock Manager use GPS. Then reproduce
+1. Replay `hc12init`'s configuration (leap offset 33,33, UTC override
+   33,67, manual leap 38,180, module enables, reference priorities;
+   chapter 12) so the Calendar and Clock Manager use GPS. Then reproduce
    the leap-alarm path end to end.
 2. Model the FPGA time-interval and phase registers so lock
    qualification runs.
 3. Analyse the timer ch4/ch5 handlers.
 4. Read the HCS12 chip marking to confirm the part.
+5. Trace what the NTP module (4) does with the leap field that
+   `TimeToHC12d` sends every ~4 s (`4,14`). It is a loop from ntpd back
+   into the HC12 and a candidate path for the spurious leap alarm
+   (chapter 12).

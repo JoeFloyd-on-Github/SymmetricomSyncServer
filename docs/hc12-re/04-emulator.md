@@ -39,6 +39,9 @@ changes before any hardware is touched.
 | `emulator/experiment.py`, `emulator/compare.py` | Long runs with host polling and a command sweep, saved as JSON; side-by-side diff |
 | `emulator/tests/gb_patch_tests.py` | Patch test suite (chapter 8) |
 | `emulator/tests/download_test.py` | Flash an image through the emulated bootloader, then boot it (chapter 8) |
+| `emulator/tests/rollover_crossing_test.py` | Live replay of the receiver crossing its window end, original vs patched (chapter 13) |
+| `emulator/tests/gj_direction_test.py` | Settles the `@@Gj` handler result where Ghidra's C and the listing disagree (§11.6) |
+| `emulator/tests/ha_continuity_test.py` | Shows the `@@Ha` consecutive-seconds gate (§11.4) |
 
 ## CPU core (`hcs12.py`)
 - **Decode:** Capstone decodes 8 bytes at PC. The result is pre-digested
