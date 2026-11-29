@@ -1,0 +1,28 @@
+# Owner-pasted output (chat), 2026-11-29 15:39:20 EST, S350 bash shell.
+# The owner replaced the Caltech server with "server 0.pool.ntp.org iburst minpoll 4 maxpoll 4"
+# in /etc/ntp.conf and restarted ntpd (owner's change). Commands as in 2026-11-29T2026Z-ntpq-owner-paste.txt.
+< /etc/ntp.conf | grep -v '^ *$'
+Sun Nov 29 15:39:20 EST 2026
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+*127.127.45.0    .GPS.            0 l   15   16  177    0.000    1.883   1.169
++216.82.35.115   216.82.35.21     4 u    -   16  377   25.519   -2.353   1.610
+assID=0 status=0064 leap_none, sync_unspec, 6 events, event_peer/strat_chg,
+version="ntpd 4.2.4p8@1.1607-o Thu Mar 10 18:46:30 UTC 2016 (1)",
+processor="i686",
+system="Linux/2.6.10_mvl401-pc_target.Gryphon.2.10.2009.1201126",
+leap=00, stratum=1, precision=-20, rootdelay=0.000,
+rootdispersion=66.005, peer=63768, refid=GPS,
+reftime=eeb70be9.1132c00d  Sun, Nov 29 2026 15:39:05.067, poll=4,
+clock=eeb70bf8.8962b949  Sun, Nov 29 2026 15:39:20.536, state=4,
+offset=1.883, frequency=-81.261, jitter=1.169, noise=2.102,
+stability=0.621, tai=0
+***Illegal integer value 127.127.45.0
+restrict default kod nomodify notrap nopeer noquery
+restrict -6 default kod nomodify notrap nopeer noquery
+restrict 127.0.0.1
+restrict ::1
+server 127.127.45.0 prefer # pseudoaddress for the timing engine
+driftfile /etc/ntp.drift
+server 0.pool.ntp.org iburst minpoll 4 maxpoll 4
+bash-2.05b$

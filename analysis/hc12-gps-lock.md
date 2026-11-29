@@ -158,10 +158,11 @@ Three samples, 10 s apart:
 | `35,99` Clock manager status | `max 6 1:8:9:16:24 mkstest[] 0 0 0 0 cntr … sel src 0 out src 0 0 cntr …` |
 | `1,5` lock | `U` |
 
-**Reading:**
-- **`Src 4`.** *Hypothesis, strong:* sources are numbered by module
-  (1 GPS, 4 NTP, 8 IRIG, 9 WWVB, 16 1PPS, 24 10 MHz), so the
-  oscillator (DAC 0.6986) is being **steered from NTP**. That is the
+**Reading** (wording corrected 2026-11-29 after the owner's question; see
+"Correction" below):
+- **`Src 4`.** *Hypothesis, unconfirmed:* sources are numbered by module
+  (1 GPS, 4 NTP, 8 IRIG, 9 WWVB, 16 1PPS, 24 10 MHz), so the steering
+  input is the HC12's **NTP module (4)**. That is the
   Linux-vs-FPGA time bias `TimeToHC12d` sends as `4,14` every ~4 s
   (chapter 12), not the GPS 1PPS.
   - The emulator with GPS events showed `Src 1` with a short Tau (25).
@@ -235,6 +236,45 @@ listing):
   HC12 never gets GPS lock, and it never gets lock because the FPGA's
   1PPS event isn't arriving every 0.7–1.3 s.** The satellite list and
   the date have nothing to do with it.
+
+## Correction: "NTP-steered" vs stratum 1 (2026-11-29)
+**The owner asked:** how can the S350 be stratum 1 "due to NTP steering"
+when no outside NTP server works? Two separate things had been run
+together.
+1. **Stratum 1 has nothing to do with steering.** ntpd's peer is the
+   local refclock `127.127.45.0` (stratum 0), so ntpd reports stratum 1.
+   No outside server is needed or was in use.
+2. **"NTP module" is not ntpd talking to servers.** The HC12's
+   module-4 input is the Linux-minus-FPGA time difference that
+   `TimeToHC12d` sends every ~4 s (`4,14`). It needs ntpd synced to
+   anything, here the FPGA itself.
+   - Linux is slaved to the FPGA, so that difference is near zero by
+     construction.
+   - The better description is that the **oscillator is effectively
+     free-running**: nothing external corrects its frequency. The DAC
+     stayed at 0.6986 in all three samples.
+3. **Open inconsistency:** `34,13` reported −0.835 ms while ntpd's offset
+   was 0.002 ms. Either the HC12 filters or offsets this value, or
+   `Src 4` doesn't mean what is assumed here.
+
+## Outside NTP peer added by the owner (2026-11-29 15:39 EST)
+- **The change:** the owner replaced the dead Caltech line with
+  `server 0.pool.ntp.org iburst minpoll 4 maxpoll 4` and restarted ntpd.
+  Raw: `on-device/raw/2026-11-29T2039Z-ntpq-pool-added-owner-paste.txt`.
+- **Outbound NTP works (confirmed):** the peer `216.82.35.115` (stratum
+  4, delay 25.5 ms) reached 377.
+- **Shortly after the restart:**
+  - refclock offset +1.883 ms, jitter 1.169;
+  - pool server offset −2.353 ms;
+  - the system offset follows the refclock (`prefer`, `*`).
+  - So the two sources differ by about 4.2 ms, inside the pool server's
+    ±12.8 ms bound (half its delay). That's no evidence of a large error
+    in the FPGA clock. It's consistent with the earlier snapshot (S350 vs
+    Cloudflare, −2.8 ms).
+- **Advice given:**
+  - let it settle, then track the pool peer's offset over hours;
+  - use 3–4 better (lower-delay, lower-stratum) servers;
+  - consider `noselect` if they should only monitor.
 
 ## Why ntpd still says stratum 1 (2026-11-29)
 - **The owner's observation:** the S350 reports stratum 1, which matches

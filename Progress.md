@@ -391,6 +391,13 @@ still unexplained (H-L1/H-L4).
               (checked against 1.1.1.1 and 8.8.8.8).
             - The S350's DNS works (router 192.168.1.1). There's no
               `ntpdate`, so outbound UDP 123 is untested.
+            - **The owner added `0.pool.ntp.org`:** outbound NTP works
+              (reach 377).
+              - The FPGA refclock vs pool differ by ~4.2 ms, within the
+                pool server's ±12.8 ms bound.
+              - Wording corrected: stratum 1 comes from the local
+                refclock, and the oscillator is effectively free-running
+                ("NTP module" = Linux-FPGA bias, not outside NTP).
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
