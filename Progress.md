@@ -355,6 +355,13 @@ still unexplained (H-L1/H-L4).
             event is missing or mistimed.
           - Next: compare the 1PPS specs (M12 vs GT-87), find an FPGA
             1PPS status query, scope M12 pin 4.
+          - **1PPS compared** (`docs/datasheets/1pps-comparison.md`):
+            - widths: M12 200 ms, GT-8031 500 ms, GT-87 200 ms;
+            - the M12's PPS is continuous by default, while the GT-87
+              outputs it only while accurate (eSIP default mode 4);
+            - the HC12 sends no `@@Gc`.
+            - Leading hypothesis: PPS gating or FPGA qualification.
+            - Scope pin 4 to settle it.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

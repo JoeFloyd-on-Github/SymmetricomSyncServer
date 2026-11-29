@@ -39,7 +39,8 @@ the linked files. Last updated 2026-11-29.
 | 33 | Furuno GT-87 Hardware Specifications SE16-410-013-01 (2017-08-23) | Manufacturer | Read 2026-11-29 (owner saved it) | `docs/datasheets/furuno-gt87-pfec-protocol.md`: M12 binary is native; RTC crystal; `VBK` backup pin 22, 1.4–3.6 V, 9 µA |
 | 34 | Furuno GT-87 eSIP Protocol Specifications SE17-600-002-04 (2018) | Manufacturer | Read 2026-11-29 (owner saved it) | `docs/datasheets/furuno-gt87-esip-protocol.md`: with GLONASS the era is resolved automatically to 2099; without, 2032 fails only after full power and backup loss |
 | 35 | Furuno VN-87/VN-88 eval-kit startup manual SE19-710-002-00; GNSS Conductor T2 user guide SE19-900-027-00 and Windows installer | Manufacturer | Stored locally, skimmed only | `docs/references/README.md` |
-| 31 | Motorola M12+ GPS Receiver User's Guide rev 6.X (09FEB05) | Manufacturer | Read 2026-11-29 (`@@Gb`, `@@Cf`) | `docs/datasheets/m12plus-users-guide-gb-cf.md` |
+| 31 | Motorola M12+ GPS Receiver User's Guide rev 6.X (09FEB05); 1PPS sections pp. 41–42, 47, 144 | Manufacturer | Read | `docs/datasheets/m12plus-users-guide-gb-cf.md`, `docs/datasheets/1pps-comparison.md` |
+| 31b | Motorola M12+ GPS Receiver User's Guide rev 6.X (09FEB05) | Manufacturer | Read 2026-11-29 (`@@Gb`, `@@Cf`) | `docs/datasheets/m12plus-users-guide-gb-cf.md` |
 
 Local copies of the PDFs: `docs/references/` (not in git; manifest in
 `docs/references/README.md`).

@@ -97,6 +97,19 @@ The receiver's 1PPS also drives the HC12's timer channel 1. That input
 works on the unit, since the HC12 reaches GPS state 8 each second, so the
 signal reaches at least the HC12.
 
+## 1PPS comparison (2026-11-29)
+`docs/datasheets/1pps-comparison.md`:
+- **Widths:** M12+ 200 ms (rising edge = reference); GT-80/GT-8031
+  500 ms; GT-87 200 ms default.
+- **Gating:** the M12 outputs its 1PPS **continuously** by default. The
+  GT-87 by default outputs it only while its accuracy estimate is good
+  (eSIP mode 4) or "in an ordinary way" (PFEC). The HC12 sends no
+  `@@Gc`.
+- **Leading hypothesis:** the GT-8736 gates or drops its PPS, or its
+  pulse fails the FPGA's qualification. Not width alone.
+- **Clue:** after each event the HC12 reads FPGA registers 0x20–0x23 and
+  0x10. These are probably a time-interval measurement.
+
 ## Next steps
 1. Find a read-only host query that reports the FPGA's 1PPS
    status/statistics (modules 16 "1PPS Ref" and 34 "FreqSteer"). Do it
