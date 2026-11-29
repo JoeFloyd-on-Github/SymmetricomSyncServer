@@ -362,6 +362,15 @@ still unexplained (H-L1/H-L4).
             - the HC12 sends no `@@Gc`.
             - Leading hypothesis: PPS gating or FPGA qualification.
             - Scope pin 4 to settle it.
+          - **FPGA registers decoded:** 0x30 = 1PPS event; 0x20–0x23 =
+            28-bit, 5 ns FPGA timestamp of the edge, used for steering
+            bias.
+          - **On the S350:** FreqSteer `Src 4` (NTP, *hypothesis*), Tau
+            1000, bias −0.835 ms, HW State 2; the clock manager has no
+            selected source; lock `U`.
+            - So the oscillator is NTP-steered and GPS isn't used as
+              the reference.
+            - Open: no FPGA events, or mistimed ones.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

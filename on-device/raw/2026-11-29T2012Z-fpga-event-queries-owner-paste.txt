@@ -1,0 +1,32 @@
+# Owner-pasted output (chat), 2026-11-29 15:12:55-15:13:15 EST, S350 bash shell, read-only.
+# Command:
+# for i in 1 2 3; do date; printf '2\n34\n17\n99\n34\n99\n35\n11\n1\n0\n' | /home/X86HC12Comm -d 2>&1 | grep -v '^ *[0-9]*\. ' | grep -v '^ *Select Option: *$' | grep -v '^ *$' | head -n 30; sleep 10; done
+# Per sample: option 2 module 34 -> 34,13 (getHC12ModuleBias); 17 -> 34,43 (getHC12ModuleClkMangCurrentSrc);
+#             99 module 34 -> 34,99; 99 module 35 -> 35,99 (getHC12ModuleTest); 11 module 1 -> 1,5; 0 exit.
+bash-2.05b$
+<-v '^ *$' | head -n 30; sleep 10; done
+Sun Nov 29 15:12:55 EST 2026
+-8.354862e-04
+1
+Result: <Src 4 Bias -8.354862e-04 Tau 1.000000e+03 Dac 6.985918e-01 HW State 2 Qual 1
+>
+Result: <max 6  1:8:9:16:24 mkstest[] 0 0 0 0 cntr 26661 sel src 0 out src 0 0 cntr 27275>
+U
+exiting......
+Sun Nov 29 15:13:05 EST 2026
+-8.354869e-04
+1
+Result: <Src 4 Bias -8.354869e-04 Tau 1.000000e+03 Dac 6.985918e-01 HW State 2 Qual 1
+>
+Result: <max 6  1:8:9:16:24 mkstest[] 0 0 0 0 cntr 28499 sel src 0 out src 0 0 cntr 29113>
+U
+exiting......
+Sun Nov 29 15:13:15 EST 2026
+-8.354876e-04
+1
+Result: <Src 4 Bias -8.354876e-04 Tau 1.000000e+03 Dac 6.985918e-01 HW State 2 Qual 1
+>
+Result: <max 6  1:8:9:16:24 mkstest[] 0 0 0 0 cntr 30339 sel src 0 out src 0 0 cntr 30953>
+U
+exiting......
+bash-2.05b$

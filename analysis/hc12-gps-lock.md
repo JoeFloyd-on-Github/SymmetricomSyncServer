@@ -146,6 +146,46 @@ the static listing were disassembled from the raw bytes.
 - option 17 → `34,43`;
 - option 99 with module 34 or 35 → `34,99` / `35,99`.
 
+## On the S350: steering and clock manager (2026-11-29 15:12–15:13 EST)
+Raw: `on-device/raw/2026-11-29T2012Z-fpga-event-queries-owner-paste.txt`.
+Three samples, 10 s apart:
+
+| Query | S350 reply |
+|---|---|
+| `34,13` FreqSteer bias | −8.354862e-04 → −8.354869e-04 → −8.354876e-04 s |
+| `34,43` (`getHC12ModuleClkMangCurrentSrc`) | `1` |
+| `34,99` FreqSteer status | `Src 4 Bias -8.35e-04 Tau 1.000000e+03 Dac 6.985918e-01 HW State 2 Qual 1` |
+| `35,99` Clock manager status | `max 6 1:8:9:16:24 mkstest[] 0 0 0 0 cntr … sel src 0 out src 0 0 cntr …` |
+| `1,5` lock | `U` |
+
+**Reading:**
+- **`Src 4`.** *Hypothesis, strong:* sources are numbered by module
+  (1 GPS, 4 NTP, 8 IRIG, 9 WWVB, 16 1PPS, 24 10 MHz), so the
+  oscillator (DAC 0.6986) is being **steered from NTP**. That is the
+  Linux-vs-FPGA time bias `TimeToHC12d` sends as `4,14` every ~4 s
+  (chapter 12), not the GPS 1PPS.
+  - The emulator with GPS events showed `Src 1` with a short Tau (25).
+  - Here the Tau is 1000 s, and the bias drifts slowly and smoothly
+    (−0.7 ns per 10 s). Both fit NTP steering.
+- **Clock manager:** the reference list is
+  `1:8:9:16:24` (GPS first), but **no source is selected**
+  (`sel src 0, out src 0 0`). With GPS events, the emulator showed
+  `out src 1 1`.
+- **`34,43` = 1** here, while the emulator showed 0 without events and 1
+  with them. Its meaning isn't decoded yet, so it isn't used as
+  evidence.
+- **Conclusion so far:**
+  - The S350 isn't using GPS as its frequency/time reference. It
+    free-runs its oscillator steered by NTP, and the clock manager has
+    no qualified reference.
+  - This matches the Web UI (no GPS lock) and the HC12 lock flag `U`.
+  - Still open: whether the FPGA flags no GPS 1PPS events at all, or
+    flags them at the wrong spacing. Next: decode `35,99`'s counters and
+    `34,43`, or watch `34,99` right after a restart.
+  - Also relevant: Linux-side NTP status may show the S350 currently
+    stratum-1 via the HC12 refclock while GPS isn't locked (*to check,
+    read-only*: `ntpq -p` on the device).
+
 ## Next steps
 1. Find a read-only host query that reports the FPGA's 1PPS
    status/statistics (modules 16 "1PPS Ref" and 34 "FreqSteer"). Do it
