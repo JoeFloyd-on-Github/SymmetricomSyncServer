@@ -63,6 +63,9 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 | `analysis/` | Root-cause analysis, hypotheses, timelines |
 | `bench/` | Bench tests of the removed receivers (procedure, captures, results) |
 | `firmware/` | Files recovered from the S350 (HC12 image, host tools, libs), with provenance README and MD5 manifest |
+| `emulator/` | HC12 emulator (CPU12 core, MC9S12 peripherals, M12 receiver simulator, scenarios) |
+| `ghidra/scripts/` | Ghidra headless scripts (`projects/` and `export/` are local, gitignored) |
+| `tools/` | Host-side analysis tools (`srec.py`, `hc12dis.py`) |
 | `docs/sources.md` | Index of every external source and whether it was read |
 | `scripts/` | Tooling, e.g. `triage.sh` (run on the device) |
 

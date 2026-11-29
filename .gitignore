@@ -4,3 +4,5 @@
 .claude/settings.local.json
 __pycache__/
 *.pyc
+ghidra/projects/
+ghidra/export/

@@ -140,6 +140,27 @@ still unexplained (H-L1/H-L4).
     the author's.
 - Idea: a rolling-hint interposer that saves the last valid `@@Ha` date.
 
+### 2026-11-28: Session 1 (continued), HC12 emulator and Ghidra
+- Built a Python HCS12 emulator (`emulator/`, Capstone decode + our
+  semantics + MC9S12 peripherals) and a simulated M12 receiver. Notes:
+  `analysis/hc12-emulation.md`.
+- Ran Ghidra 12.2 headless on all the Linux HC12 binaries (decompiled C
+  in the local, gitignored `ghidra/export/`).
+- Confirmed by emulation:
+  - the HC12 sends `Cf Gf Aw Bp Ge Gd` then `Bp Bj Gj` (no `Gb`);
+  - SCI0 at 9600 baud is the GPS port, and SCI1 at 38400 prints
+    "Timing Module Startup";
+  - a 1 kHz input capture on ch0 clocks the firmware and paces GPS TX;
+  - the `@@Ha` handler stores a zeroed date as month −1 / year −1900 and a
+    1024-week-early date as-is, with **no validation**.
+- Hypotheses:
+  - an MC9S12DG256-class part with a 4.9152 MHz bus;
+  - SPI0 is the FPGA interface;
+  - Linux talks to the HC12 with ASCII "SBus" packets through `/dev/fpga`
+    ioctls.
+- Found and worked around a Capstone CPU12 bug (indirect `CALL`
+  decoded one byte too long).
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
@@ -181,13 +202,14 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. Second hex dump: `/usr/lib/libChronosHC12.so`, `hc12init`, `hc12inits`,
-   `hc12ver`, `/sbin/upghc12`, `updhc12cnf.pl`.
-2. Ghidra on `ChronosHc12.sx` (HCS12, paged): UART TX, the init sequence
-   walking the command table, the `Cf` send site (patch hook), and the
-   leap-second scheduler reading `Co`.
-3. Reverse `hc12downld` (on-device flash protocol) and identify the HCS12
-   part; plan BDM recovery before any reflash.
+1. Emulator: model the FPGA on SPI0 and find the host (SBus) link; add a
+   host simulator using the `libChronosHC12.so` command strings.
+2. Emulator: follow the bad date (who reads `$1E8F-$1E93`, `@@Co`/`@@Gj`
+   handling, lock qualification, leap scheduling) over minutes of
+   simulated time; speed up the core if needed.
+3. Patch experiment in the emulator: add a `@@Gb` emitter (after `@@Cf` and
+   after `@@Gd`), verify the frame, then bench-test on the GT-8036. Also
+   reverse `hc12downld` and plan BDM recovery before any reflash.
 4. Bench-test the spare GT-8036: zeroed date, then `sethint` after `@@Cf`
    and after `@@Gd`.
 5. Owner: the exact error text and the approximate failure date with the
