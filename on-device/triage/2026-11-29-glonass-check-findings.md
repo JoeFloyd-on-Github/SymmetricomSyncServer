@@ -55,6 +55,23 @@ Labels: **confirmed** (seen on the device or in code) or **hypothesis**.
 - **So the GLONASS question can't be answered from the S350's software
   with this receiver.**
 
+## Owner's observation in the Web UI (2026-11-29, confirmed by the owner)
+- The S350 shows **time valid**, but **no GPS lock** and **no satellites
+  listed**, with the installed GT-8736.
+- **The emulator doesn't explain it yet.** Its lock flag (`1,5`) reads
+  `U` with both status 0x00A2 and 0x0880, so whatever the lock needs is
+  missing in the emulator too.
+- **Hypothesis 1:** the HC12's GPS lock needs satellites flagged "used
+  for time solution" (bit 11), which this receiver never sets. If so, the
+  S350 never reaches GPS lock with the GT-8736, whatever the sky. That
+  would be a receiver/firmware incompatibility, not a rollover problem.
+- **Hypothesis 2:** lock qualification runs through the FPGA's time
+  interval counter (1PPS phase), which the emulator doesn't model
+  (chapter 7, open items). Then the emulator can't show lock at all.
+- **Next:** trace in the HC12 firmware what sets the `1,5` lock flag, and
+  whether it uses the bit-11 satellite count. This can be done
+  statically and in the emulator.
+
 ## Remaining ways to answer it
 1. **Passive tap on the receiver's TX line.** A logic analyzer or UART
    adapter, receive only, on the M12 connector pin 1 (TxD1, 3 V logic)

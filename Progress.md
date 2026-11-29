@@ -343,6 +343,10 @@ still unexplained (H-L1/H-L4).
           `8,99`.
         - **Next ways to answer:** a passive tap on the receiver TX (M12
           pin 1), Furuno, or a bench test.
+        - **Owner, Web UI:** time valid, but **no GPS lock** and no
+          satellites listed with the GT-8736. Possibly the HC12's lock
+          needs bit-11 ("time solution") channels, which this receiver
+          never reports. To trace next: what sets the `1,5` lock flag.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
