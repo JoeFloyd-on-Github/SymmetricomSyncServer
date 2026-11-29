@@ -1,7 +1,7 @@
 # Source index
 
 Every external source consulted, with retrieval status. Summaries live in
-the linked files. Last updated 2026-11-28.
+the linked files. Last updated 2026-11-29.
 
 | # | Source | Type | Status | Summary file |
 |---|---|---|---|---|
@@ -32,6 +32,8 @@ the linked files. Last updated 2026-11-28.
 | 25 | Heol Design "Plug-and-play GPS board for Syncserver roll-over" (HD8737) | Vendor | Read | same |
 | 26 | Hacker News discussion of the interposer (item 41285665) | Community | Read | same |
 | 27 | NTP Pool "NTP-disciplined Rubidium?" (GT-8736 supply, S350) | Community | Read | same |
+| 28 | Furuno GT-8036/GT-8037 product page, https://www.furuno.com/en/products/gnss-timing/gt-8036-gt-8037/index.html | Manufacturer | Read 2026-11-29 (owner's link) | No summary file. **Discontinued**; Motorola M12M-compatible "Binary" protocol, same footprint as the M12M; 12 ch L1 C/A; backup supply 2.1–3.6 V (1 mA). No documents linked, and nothing about `@@Gb`, rollover or what the backup supply retains. The GNSS download list (JavaScript) has no GT-8036 entry. |
+| 29 | Furuno GT-87 family downloads (GT-8736's family): Hardware Spec SE16-410-013-01, Protocol Spec PFEC SE16-600-004-04, Protocol Spec eSIP SE17-600-002-04, plus #18 | Manufacturer | **Not read**: the PDFs are served behind Furuno's manual-download terms-of-use page | https://www.furuno.com/en/products/gnss-timing/gt-87/index.html?tab=manual#download. These cover Furuno's own protocols (PFEC, eSIP), not the M12 mode. The PFEC spec should describe the native date-setting command that #18 calls "TIME". |
 
 Note: one fetched 404 page contained text addressed to AI assistants. It was
 ignored as page content, not followed.
