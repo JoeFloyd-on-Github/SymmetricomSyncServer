@@ -310,6 +310,17 @@ listing):
       0x18).
     - The refclock driver therefore sees "valid" time continuously, and
       ntpd stays at stratum 1.
+  - **15:30:53 EST, after an ntpd restart** between 15:27 and 15:29
+    (raw `on-device/raw/2026-11-29T2030Z-ntpq-after-restart-owner-paste.txt`):
+    - restart evidence: reach 77, new association ID 22342, 4 events,
+      rootdispersion 187.8 ms;
+    - **still only the FPGA refclock**: the Caltech server isn't in the
+      peer list after a fresh start either;
+    - ntpd is back at stratum 1 within about 1.5 min;
+    - frequency −79.701 ppm, read back from the drift file.
+    - So the server is dropped at startup. *Hypothesis:* its name doesn't
+      resolve on the S350 (DNS), or it is otherwise unusable (outbound
+      traffic is partly filtered, as seen on 2026-11-28).
 - **Read-only checks to confirm the loop:**
   - on the S350: `ntpq -p`, `ntpq -c rv`,
     `ntpq -c "cv 127.127.45.0"` (the refclock flags and timecode);
