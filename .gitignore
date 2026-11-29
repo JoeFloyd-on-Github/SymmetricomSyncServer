@@ -5,4 +5,6 @@
 __pycache__/
 *.pyc
 ghidra/projects/
-ghidra/export/
+ghidra/export/*.bin
+ghidra/export/trace.txt
+firmware/patched/

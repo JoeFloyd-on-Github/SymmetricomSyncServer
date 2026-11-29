@@ -184,6 +184,54 @@ still unexplained (H-L1/H-L4).
   configuration (`hc12init`), so the published leap info and lock path
   aren't exercised yet. The spurious leap alarm is not reproduced yet.
 
+### 2026-11-29: Session 1 (continued), `@@Gb` patch and full documentation
+- **Patch built:** `tools/gb_patch.py` adds a 49-byte routine at 0x6600
+  (fixed page 3E, unused) that appends a `@@Gb` frame (hint 2026-11-29)
+  to a hooked GPS command frame. The hook point is selectable:
+  - **`bp` (default):** after `@@Bp`, sent at power-up, after a commanded
+    receiver reset, and every 8 s;
+  - `gd`: after `@@Gd`, power-up only;
+  - `both`.
+
+  Verified statically: only the expected bytes change, S-record checksums
+  are good, and Capstone and Ghidra both decode the patch as written.
+- **Defect reproduced in the emulator** with the unmodified firmware and
+  Furuno receiver models:
+  - GT-8036 in 2026: Linux reads `00/00/0000` and GPS time is never
+    accepted;
+  - GT-8736 in 2033: a 2013 date is accepted as valid.
+- **Patch tested:** 21-case suite, ALL PASS
+  (`analysis/emulation-runs/gb-patch-tests.md`).
+  - Fixes both defects.
+  - Survives `@@Cf` clearing the hint, a receiver-only reset, and a
+    Linux-commanded receiver reset.
+  - No host-visible change with a healthy receiver.
+  - The `gd`-only hook fails the two reset cases, which is why `bp` is
+    the default.
+- **Bootloader path:** the bp image was flashed through the HC12's own
+  bootloader in the emulator, using `hc12downld`'s decompiled protocol.
+  All 2,365 records were acknowledged, the flash is byte-exact, the
+  application booted, and the date was fixed.
+- **New findings:**
+  - after a receiver goes silent or is reset, the HC12 doesn't repeat its
+    `@@Cf`…`@@Gd` init; a commanded reset sends only `@@Cf`, `@@Bp`;
+  - `time_valid_flags` latches;
+  - Linux only reflashes the HC12 through upgrade packages or `hc12burn`.
+- **Ghidra:**
+  - HC12 decompiled in a correct linear memory model with the PPAGE
+    context (596 functions, 1 failure), seeded with 118 function entries
+    found only at run time;
+  - all exports committed in `ghidra/export/`;
+  - three-way decode cross-check: 0 mnemonic mismatches over 13,697
+    static and 10,918 executed instructions.
+- **Documentation:** `docs/hc12-re/` (10 chapters) covers setup, the
+  emulator, the simulators, Ghidra, the debugging log, findings, the
+  patch, the comparison and a step-by-step reproduction.
+- **Not done:**
+  - real-hardware bench test of repeated `@@Gb` on the GT-8036;
+  - flashing the S350 (owner's decision);
+  - `hc12init` replay for the leap-alarm path.
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
@@ -225,15 +273,15 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. Emulator: replay `hc12init`'s boot configuration (enable GPS, set
-   reference priority), then rerun the date modes and watch the Calendar
-   date, leap info (`33,32`), lock flags and alarms.
-2. Leap experiments: ΔtLS ≠ ΔtLSF, WN_LSF aliasing, and a wrong HC12
-   "now"; find what publishes a spurious insertion/deletion.
-3. FPGA TIC/phase model for lock qualification; then the `@@Gb` patch
-   experiment (after `@@Cf` and after `@@Gd`), and bench-test on the
-   GT-8036 before any reflash.
-4. Bench-test the spare GT-8036: zeroed date, then `sethint` after `@@Cf`
-   and after `@@Gd`.
-5. Owner: the exact error text and the approximate failure date with the
+1. **Bench:** on the spare GT-8036, repeat `@@Bp` (`m12_bench.py utc`)
+   then `@@Gb` (`m12_bench.py sethint … --yes`) every 8 s, as the patched
+   HC12 does. Confirm the date becomes
+   and stays valid with satellites. This is the last check before
+   considering a flash.
+2. **If the owner approves flashing:** plan BDM recovery (USBDM), then
+   `hc12burn` with `firmware/patched/ChronosHc12-gb-bp.sx`
+   (`docs/hc12-re/08-gb-patch.md` §8.7).
+3. **Emulator:** replay `hc12init`'s configuration and model the FPGA
+   TIC/phase registers, then reproduce the leap-alarm path end to end.
+4. Owner: the exact error text and the approximate failure date with the
    GT-8036.

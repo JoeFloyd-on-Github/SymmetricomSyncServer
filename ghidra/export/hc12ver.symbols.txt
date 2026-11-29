@@ -1,0 +1,88 @@
+FUNC 080483f0 _init
+FUNC 08048408 FUN_08048408
+FUNC 08048418 <EXTERNAL>::usleep
+FUNC 08048428 libChronosHC12.so::getHC12SW_Version
+FUNC 08048438 <EXTERNAL>::close
+FUNC 08048448 <EXTERNAL>::perror
+FUNC 08048458 <EXTERNAL>::__libc_start_main
+FUNC 08048468 <EXTERNAL>::printf
+FUNC 08048478 <EXTERNAL>::open
+FUNC 08048490 entry
+FUNC 080484b4 FUN_080484b4
+FUNC 080484e0 FUN_080484e0
+FUNC 08048510 FUN_08048510
+FUNC 0804853c FUN_0804853c
+FUNC 08048640 FUN_08048640
+FUNC 08048690 FUN_08048690
+FUNC 080486d0 FUN_080486d0
+FUNC 080486f4 _fini
+FUNC 0804a000 <EXTERNAL>::usleep
+FUNC 0804a004 libChronosHC12.so::getHC12SW_Version
+FUNC 0804a008 <EXTERNAL>::close
+FUNC 0804a00c <EXTERNAL>::perror
+FUNC 0804a010 <EXTERNAL>::__libc_start_main
+FUNC 0804a014 <EXTERNAL>::printf
+FUNC 0804a018 <EXTERNAL>::open
+FUNC 0804a020 <EXTERNAL>::__gmon_start__
+STR  08048114 /lib/ld-linux.so.2
+STR  0804829d libChronosHC12.so
+STR  080482af getHC12SW_Version
+STR  080482c1 _init
+STR  080482c7 _fini
+STR  080482cd _Jv_RegisterClasses
+STR  080482e1 __gmon_start__
+STR  080482f0 libChronosBasic.so
+STR  08048303 libc.so.6
+STR  0804830d _IO_stdin_used
+STR  0804831c perror
+STR  08048323 printf
+STR  0804832a usleep
+STR  08048331 close
+STR  08048337 open
+STR  0804833c __libc_start_main
+STR  0804834e _edata
+STR  08048355 __bss_start
+STR  08048361 _end
+STR  08048366 GLIBC_2.0
+STR  08048718 /dev/fpga
+STR  08048722 open fpga
+STR  0804872c getHC12SW_Version returns error code: %d.\n
+STR  08048757 hc12 version: %s\n
+STR  .comment::00000000 
+STR  .comment::00000001 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000041 
+STR  .comment::00000042 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000082 
+STR  .comment::00000083 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000000c3 
+STR  .comment::000000c4 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000104 
+STR  .comment::00000105 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000145 
+STR  .comment::00000146 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000186 
+STR  .comment::00000187 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .shstrtab::00000001 .shstrtab
+STR  .shstrtab::0000000b .interp
+STR  .shstrtab::00000013 .note.ABI-tag
+STR  .shstrtab::00000021 .hash
+STR  .shstrtab::00000027 .dynsym
+STR  .shstrtab::0000002f .dynstr
+STR  .shstrtab::00000037 .gnu.version
+STR  .shstrtab::00000044 .gnu.version_r
+STR  .shstrtab::00000053 .rel.dyn
+STR  .shstrtab::0000005c .rel.plt
+STR  .shstrtab::00000065 .init
+STR  .shstrtab::0000006b .text
+STR  .shstrtab::00000071 .fini
+STR  .shstrtab::00000077 .rodata
+STR  .shstrtab::0000007f .eh_frame
+STR  .shstrtab::00000089 .ctors
+STR  .shstrtab::00000090 .dtors
+STR  .shstrtab::00000097 .jcr
+STR  .shstrtab::0000009c .dynamic
+STR  .shstrtab::000000a5 .got
+STR  .shstrtab::000000aa .got.plt
+STR  .shstrtab::000000b3 .data
+STR  .shstrtab::000000b9 .bss
+STR  .shstrtab::000000be .comment

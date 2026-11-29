@@ -1,0 +1,257 @@
+FUNC 08048978 _init
+FUNC 08048990 FUN_08048990
+FUNC 080489a0 <EXTERNAL>::usleep
+FUNC 080489b0 <EXTERNAL>::strchr
+FUNC 080489c0 <EXTERNAL>::write
+FUNC 080489d0 <EXTERNAL>::fileno
+FUNC 080489e0 <EXTERNAL>::strcmp
+FUNC 080489f0 <EXTERNAL>::close
+FUNC 08048a00 <EXTERNAL>::perror
+FUNC 08048a10 <EXTERNAL>::fflush
+FUNC 08048a20 <EXTERNAL>::cfsetospeed
+FUNC 08048a30 <EXTERNAL>::select
+FUNC 08048a40 <EXTERNAL>::tcsetattr
+FUNC 08048a50 <EXTERNAL>::__errno_location
+FUNC 08048a60 <EXTERNAL>::system
+FUNC 08048a70 <EXTERNAL>::malloc
+FUNC 08048a80 <EXTERNAL>::fscanf
+FUNC 08048a90 <EXTERNAL>::scanf
+FUNC 08048aa0 <EXTERNAL>::fread
+FUNC 08048ab0 <EXTERNAL>::__xstat
+FUNC 08048ac0 <EXTERNAL>::strstr
+FUNC 08048ad0 <EXTERNAL>::strlen
+FUNC 08048ae0 <EXTERNAL>::tigetstr
+FUNC 08048af0 <EXTERNAL>::__libc_start_main
+FUNC 08048b00 <EXTERNAL>::putp
+FUNC 08048b10 <EXTERNAL>::printf
+FUNC 08048b20 <EXTERNAL>::fclose
+FUNC 08048b30 <EXTERNAL>::setupterm
+FUNC 08048b40 <EXTERNAL>::snprintf
+FUNC 08048b50 <EXTERNAL>::open
+FUNC 08048b60 <EXTERNAL>::tcflush
+FUNC 08048b70 <EXTERNAL>::bzero
+FUNC 08048b80 <EXTERNAL>::cfsetispeed
+FUNC 08048b90 <EXTERNAL>::free
+FUNC 08048ba0 <EXTERNAL>::ioctl
+FUNC 08048bb0 <EXTERNAL>::memset
+FUNC 08048bc0 <EXTERNAL>::fopen
+FUNC 08048bd0 <EXTERNAL>::sprintf
+FUNC 08048be0 <EXTERNAL>::tcgetattr
+FUNC 08048bf0 <EXTERNAL>::read
+FUNC 08048c00 <EXTERNAL>::strcpy
+FUNC 08048c10 entry
+FUNC 08048c34 FUN_08048c34
+FUNC 08048c60 FUN_08048c60
+FUNC 08048c90 FUN_08048c90
+FUNC 08048cbc FUN_08048cbc
+FUNC 08048dbe FUN_08048dbe
+FUNC 08048e3e FUN_08048e3e
+FUNC 0804910a FUN_0804910a
+FUNC 08049381 FUN_08049381
+FUNC 08049586 FUN_08049586
+FUNC 080495c1 FUN_080495c1
+FUNC 08049bfc FUN_08049bfc
+FUNC 0804a5f0 FUN_0804a5f0
+FUNC 0804a640 FUN_0804a640
+FUNC 0804a680 FUN_0804a680
+FUNC 0804a6b0 FUN_0804a6b0
+FUNC 0804a6d4 _fini
+FUNC 0804c000 <EXTERNAL>::usleep
+FUNC 0804c004 <EXTERNAL>::strchr
+FUNC 0804c008 <EXTERNAL>::write
+FUNC 0804c00c <EXTERNAL>::fileno
+FUNC 0804c010 <EXTERNAL>::strcmp
+FUNC 0804c014 <EXTERNAL>::close
+FUNC 0804c018 <EXTERNAL>::perror
+FUNC 0804c01c <EXTERNAL>::fflush
+FUNC 0804c020 <EXTERNAL>::cfsetospeed
+FUNC 0804c024 <EXTERNAL>::select
+FUNC 0804c028 <EXTERNAL>::tcsetattr
+FUNC 0804c02c <EXTERNAL>::__errno_location
+FUNC 0804c030 <EXTERNAL>::system
+FUNC 0804c034 <EXTERNAL>::malloc
+FUNC 0804c038 <EXTERNAL>::fscanf
+FUNC 0804c03c <EXTERNAL>::scanf
+FUNC 0804c040 <EXTERNAL>::fread
+FUNC 0804c044 <EXTERNAL>::__xstat
+FUNC 0804c048 <EXTERNAL>::strstr
+FUNC 0804c04c <EXTERNAL>::strlen
+FUNC 0804c050 <EXTERNAL>::tigetstr
+FUNC 0804c054 <EXTERNAL>::__libc_start_main
+FUNC 0804c058 <EXTERNAL>::putp
+FUNC 0804c05c <EXTERNAL>::printf
+FUNC 0804c060 <EXTERNAL>::fclose
+FUNC 0804c064 <EXTERNAL>::setupterm
+FUNC 0804c068 <EXTERNAL>::snprintf
+FUNC 0804c06c <EXTERNAL>::open
+FUNC 0804c070 <EXTERNAL>::tcflush
+FUNC 0804c074 <EXTERNAL>::bzero
+FUNC 0804c078 <EXTERNAL>::cfsetispeed
+FUNC 0804c07c <EXTERNAL>::free
+FUNC 0804c080 <EXTERNAL>::ioctl
+FUNC 0804c084 <EXTERNAL>::memset
+FUNC 0804c088 <EXTERNAL>::fopen
+FUNC 0804c08c <EXTERNAL>::sprintf
+FUNC 0804c094 <EXTERNAL>::tcgetattr
+FUNC 0804c098 <EXTERNAL>::read
+FUNC 0804c09c <EXTERNAL>::__gmon_start__
+FUNC 0804c0a0 <EXTERNAL>::strcpy
+STR  08048114 /lib/ld-linux.so.2
+STR  080485e1 libncurses.so.5
+STR  080485f1 _DYNAMIC
+STR  080485fa _init
+STR  08048600 tigetstr
+STR  08048609 putp
+STR  0804860e _fini
+STR  08048614 setupterm
+STR  0804861e _Jv_RegisterClasses
+STR  08048632 __gmon_start__
+STR  08048641 libc.so.6
+STR  0804864b _IO_stdin_used
+STR  0804865a fflush
+STR  08048661 strcpy
+STR  08048668 sprintf
+STR  08048670 fopen
+STR  08048676 perror
+STR  0804867d select
+STR  08048684 cfsetispeed
+STR  08048690 strlen
+STR  08048697 memset
+STR  0804869e strstr
+STR  080486a5 __errno_location
+STR  080486b6 tcsetattr
+STR  080486c0 stdout
+STR  080486c7 fclose
+STR  080486ce malloc
+STR  080486d5 bzero
+STR  080486db stderr
+STR  080486e2 ioctl
+STR  080486e8 system
+STR  080486ef fscanf
+STR  080486f6 fileno
+STR  080486fd usleep
+STR  08048704 fread
+STR  0804870a tcflush
+STR  08048712 strchr
+STR  08048719 tcgetattr
+STR  08048723 cfsetospeed
+STR  0804872f strcmp
+STR  08048736 __libc_start_main
+STR  08048748 write
+STR  0804874e snprintf
+STR  08048757 free
+STR  0804875c __xstat
+STR  08048764 _edata
+STR  0804876b __bss_start
+STR  08048777 _end
+STR  0804877c GLIBC_2.1
+STR  08048786 GLIBC_2.0
+STR  0804a6f8 Received abort character (Ctrl-C) ...\n
+STR  0804a71f 0x%02x, 
+STR  0804a72b Select error!\n
+STR  0804a73b TERM STRING: 
+STR  0804a74c >>> select call returns error\n
+STR  0804a76b Checking 0x%x\n
+STR  0804a77a FOUND IT!\n
+STR  0804a788 select call timed out. DoneReading is TRUE\n
+STR  0804a7b4 programming failed at record %4d exceeded max allowed length. 
+STR  0804a7f4 \nProbable corrupted program image in NIC flash memory\n
+STR  0804a830 FM timeout at record %4d, FMString = %s, CharsRead = %d\n
+STR  0804a86f \nProgrammed\n(E)rase or (
+STR  0804a88a %4d S records programmed\n
+STR  0804a8a8 programming failed at record %4d, bad FM response: %s, CharsRead = %d
+STR  0804a8ee /dev/fpga
+STR  0804a8f8 open fpga
+STR  0804a902 ioctl returns error (%d)\n
+STR  0804a920 HC12 programming aborted: %s\n
+STR  0804a93f HC12 programming aborted\n
+STR  0804a95c Preparing to load program into HC12 ...\n
+STR  0804a988 Fpga driver failed to set HC12 to download mode
+STR  0804a9bc HC12 did not respond to request to enter loading mode, (%s)
+STR  0804a9f8 \n(E)rase or (P)rogram:
+STR  0804aa10 HC12 responded incorrectly to request to enter loading mode (%s)
+STR  0804aa54 Erasing present HC12 program...\n
+STR  0804aa78 HC12 did not respond to erase request (%s)
+STR  0804aaa4 E\nErased\n(E)rase or (P)rogram:
+STR  0804aac8 HC12 responded incorrectly to erase request (%s)
+STR  0804aafc Erased, loading new program...\n
+STR  0804ab24 HC12 did not respond to program request (%s)
+STR  0804ab58 HC12 responded incorrectly to program request (%s)
+STR  0804ab8c HC12 successfully programmed. Restarting it...\n
+STR  0804abc0 Fpga driver failed to set HC12 to run mode
+STR  0804abed HC12 did not restart (%s)
+STR  0804ac07 Timing Module Startup\n
+STR  0804ac20 HC12 startup string is not correct: %s
+STR  0804ac47 hc12init
+STR  0804ac50 HC12 is running. Program down load process is done\n
+STR  0804ac88 Usage: hc12downld imgfile [-d].\n
+STR  0804acb1 fopen
+STR  0804acb7 malloc
+STR  0804acbe fread
+STR  0804acc4 /var/run/sysplex.pid
+STR  0804acdb fopen /var/run/sysplex.pid
+STR  0804acf9 fscanf
+STR  0804ad00 /proc/%d
+STR  0804ad09 /dev/tts/1
+STR  0804ad14 open /dev/tts/1
+STR  0804ad24 tcgetattr
+STR  0804ad2e open /dev/stdin
+STR  0804ad41 clear
+STR  0804ad48 \n ----------------------------\n
+STR  0804ad68  1: Set HC12 to Download mode\n
+STR  0804ad87  2: Set HC12 to Run mode\n
+STR  0804ada1  3: Download program\n
+STR  0804adb8  4: Iterate download program multiple times\n
+STR  0804ade5  5: Clear the screen\n
+STR  0804adfc  ----------------------------\n
+STR  0804ae1b  0: Quit\n
+STR  0804ae25  Enter: 
+STR  0804ae31 \n\n Exiting ......\n
+STR  0804ae44 /usr/bin/stopsupvise sysplex
+STR  0804ae61 /etc/rc.d/init.d/sysplex stop
+STR  0804ae80 ln -s ../service.d/sysplex /var/service/sysplex
+STR  0804aeb0  Enter iteration: 
+STR  0804aec4 \n Invalid choice. Please enter a choice.\n
+STR  0804aef0 \n>> Executing the %d-th download...\n
+STR  0804af18  Download HC12 program failed at %d-th iteratrion.\n
+STR  0804af4c >> %d-th download finished successfully.\n
+STR  .comment::00000000 
+STR  .comment::00000001 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000041 
+STR  .comment::00000042 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000082 
+STR  .comment::00000083 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000000c3 
+STR  .comment::000000c4 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000104 
+STR  .comment::00000105 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000145 
+STR  .comment::00000146 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000186 
+STR  .comment::00000187 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000001c7 
+STR  .comment::000001c8 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .shstrtab::00000001 .shstrtab
+STR  .shstrtab::0000000b .interp
+STR  .shstrtab::00000013 .note.ABI-tag
+STR  .shstrtab::00000021 .hash
+STR  .shstrtab::00000027 .dynsym
+STR  .shstrtab::0000002f .dynstr
+STR  .shstrtab::00000037 .gnu.version
+STR  .shstrtab::00000044 .gnu.version_r
+STR  .shstrtab::00000053 .rel.dyn
+STR  .shstrtab::0000005c .rel.plt
+STR  .shstrtab::00000065 .init
+STR  .shstrtab::0000006b .text
+STR  .shstrtab::00000071 .fini
+STR  .shstrtab::00000077 .rodata
+STR  .shstrtab::0000007f .eh_frame
+STR  .shstrtab::00000089 .ctors
+STR  .shstrtab::00000090 .dtors
+STR  .shstrtab::00000097 .jcr
+STR  .shstrtab::0000009c .dynamic
+STR  .shstrtab::000000a5 .got
+STR  .shstrtab::000000aa .got.plt
+STR  .shstrtab::000000b3 .data
+STR  .shstrtab::000000b9 .bss
+STR  .shstrtab::000000be .comment

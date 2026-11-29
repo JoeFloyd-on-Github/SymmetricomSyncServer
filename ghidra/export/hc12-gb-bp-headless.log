@@ -1,0 +1,94 @@
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/home/jfloyd/Downloads/ghidra_12.2/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/jfloyd/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/jfloyd/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (2453 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 120 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 120 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (8860 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 224 extension points (115 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/BSim/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/8051/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/PIC/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Base/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/JVM/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Swift/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/PDB/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/DATA/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_HC12_gb (HeadlessAnalyzer)  
+INFO  Creating project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_HC12_gb (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_HC12_gb (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/export/ChronosHc12-gb-bp.linear.bin (HeadlessAnalyzer)  
+INFO  Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0") (ProgramLoader)  
+INFO  Using Loader: Raw Binary (ProgramLoader)  
+INFO  Using Language/Compiler: HCS-12:BE:24:default:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: SetupHC12.java 'ghidra/export/hc12-gb-bp-functions.txt' 'ghidra/export/hc12-gb-bp-labels.txt'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/SetupHC12.java (HeadlessAnalyzer)  
+INFO  SetupHC12.java> PPAGE context set per page (GhidraScript)  
+INFO  SetupHC12.java> functions created/named: 456 (GhidraScript)  
+INFO  Packed database cache: /var/tmp/jfloyd-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.801 secs
+    Apply Data Archives                        1.044 secs
+    Basic Constant Reference Analyzer          3.912 secs
+    Call Convention ID                         0.004 secs
+    Call-Fixup Installer                       0.011 secs
+    Create Function                            0.031 secs
+    Data Reference                             0.000 secs
+    Decompiler Switch Analysis                 3.780 secs
+    Demangler GNU                              0.543 secs
+    Disassemble Entry Points                   0.065 secs
+    Embedded Media                             0.049 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.059 secs
+    HCS12 Calling Convention                   0.181 secs
+    Non-Returning Functions - Discovered       0.039 secs
+    Reference                                  0.290 secs
+    Shared Return Calls                        0.145 secs
+    Source Language Support                    0.006 secs
+    Stack                                      3.347 secs
+    Subroutine References                      0.052 secs
+    Subroutine References - One Time           0.001 secs
+    Variadic Function Signature Override       0.135 secs
+-----------------------------------------------------
+     Total Time   14 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export/gb-bp'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+WARN  Decompiling 0c4c1a, pcode error at 0c4c42: Unable to resolve constructor at 0c4c42 (DecompileCallback)  
+INFO  ExportDecompiled.java> exported ChronosHc12-gb-bp.linear.bin (GhidraScript)  
+INFO  REPORT: Execute script: CompareDisasm.java 'ghidra/export/hc12-gb-bp-patch-addrs.txt' 'ghidra/export/gb-bp/patch-ghidra-disasm.txt'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/CompareDisasm.java (HeadlessAnalyzer)  
+INFO  /ChronosHc12-gb-bp.linear.bin: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /ChronosHc12-gb-bp.linear.bin (S350_HC12_gb:/ChronosHc12-gb-bp.linear.bin) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

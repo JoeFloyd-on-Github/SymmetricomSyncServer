@@ -1,0 +1,140 @@
+FUNC 0804884c _init
+FUNC 08048864 FUN_08048864
+FUNC 08048874 <EXTERNAL>::std::ios_base::Init::Init
+FUNC 08048884 libChronosHC12.so::baseWrapper::SetManualLeapSecParams
+FUNC 08048894 <EXTERNAL>::std::string::c_str
+FUNC 080488a4 <EXTERNAL>::std::operator<<
+FUNC 080488b4 <EXTERNAL>::__cxa_atexit
+FUNC 080488c4 <EXTERNAL>::std::ostream::operator<<
+FUNC 080488d4 <EXTERNAL>::std::string::~string
+FUNC 080488e4 libChronosHC12.so::hc12Wrapper::hc12Wrapper
+FUNC 080488f4 <EXTERNAL>::std::string::operator[]
+FUNC 08048904 <EXTERNAL>::std::string::size
+FUNC 08048914 <EXTERNAL>::__libc_start_main
+FUNC 08048924 <EXTERNAL>::printf
+FUNC 08048934 <EXTERNAL>::exit
+FUNC 08048944 <EXTERNAL>::sscanf
+FUNC 08048954 <EXTERNAL>::_Unwind_Resume
+FUNC 08048964 <EXTERNAL>::std::endl<char,std::char_traits<char>>
+FUNC 08048974 <EXTERNAL>::__gxx_personality_v0
+FUNC 08048984 libChronosHC12.so::baseWrapper::GetManualLeapSecParams
+FUNC 08048994 <EXTERNAL>::std::ios_base::Init::~Init
+FUNC 080489a4 libChronosHC12.so::hc12Wrapper::~hc12Wrapper
+FUNC 080489c0 entry
+FUNC 080489e4 FUN_080489e4
+FUNC 08048a10 FUN_08048a10
+FUNC 08048a40 FUN_08048a40
+FUNC 08048d06 FUN_08048d06
+FUNC 08048d44 FUN_08048d44
+FUNC 08048d5c FUN_08048d5c
+FUNC 08048d76 std::min<unsigned_int>
+FUNC 08048da0 FUN_08048da0
+FUNC 08048df0 FUN_08048df0
+FUNC 08048e30 FUN_08048e30
+FUNC 08048e54 _fini
+FUNC 0804b000 <EXTERNAL>::std::ios_base::Init::Init
+FUNC 0804b004 libChronosHC12.so::baseWrapper::SetManualLeapSecParams
+FUNC 0804b008 <EXTERNAL>::std::string::c_str
+FUNC 0804b00c <EXTERNAL>::std::operator<<
+FUNC 0804b010 <EXTERNAL>::__cxa_atexit
+FUNC 0804b014 <EXTERNAL>::std::ostream::operator<<
+FUNC 0804b018 <EXTERNAL>::std::string::~string
+FUNC 0804b01c libChronosHC12.so::hc12Wrapper::hc12Wrapper
+FUNC 0804b020 <EXTERNAL>::std::string::operator[]
+FUNC 0804b024 <EXTERNAL>::std::string::size
+FUNC 0804b028 <EXTERNAL>::__libc_start_main
+FUNC 0804b02c <EXTERNAL>::printf
+FUNC 0804b030 <EXTERNAL>::exit
+FUNC 0804b034 <EXTERNAL>::sscanf
+FUNC 0804b038 <EXTERNAL>::_Unwind_Resume
+FUNC 0804b03c <EXTERNAL>::std::endl<char,std::char_traits<char>>
+FUNC 0804b044 <EXTERNAL>::__gxx_personality_v0
+FUNC 0804b048 libChronosHC12.so::baseWrapper::GetManualLeapSecParams
+FUNC 0804b04c <EXTERNAL>::std::ios_base::Init::~Init
+FUNC 0804b050 <EXTERNAL>::__gmon_start__
+FUNC 0804b054 libChronosHC12.so::hc12Wrapper::~hc12Wrapper
+STR  08048134 /lib/ld-linux.so.2
+STR  08048421 libChronosBasic.so
+STR  08048434 _init
+STR  0804843a _fini
+STR  08048440 _ZSt3minIjERKT_S2_S2_
+STR  08048456 _Jv_RegisterClasses
+STR  0804846a __gmon_start__
+STR  08048479 libChronosHC12.so
+STR  0804848b _ZN11baseWrapper22SetManualLeapSecParamsEi11LeapSecPendi
+STR  080484c4 _ZN11hc12WrapperC1Ev
+STR  080484d9 _ZN11baseWrapper22GetManualLeapSecParamsEv
+STR  08048504 _ZN11hc12WrapperD1Ev
+STR  08048519 libgcc_s.so.1
+STR  08048527 _Unwind_Resume
+STR  08048536 libc.so.6
+STR  08048540 _IO_stdin_used
+STR  0804854f printf
+STR  08048556 __cxa_atexit
+STR  08048563 sscanf
+STR  0804856a __libc_start_main
+STR  0804857c libstdc++.so.6
+STR  0804858b _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+STR  080485c3 _ZNKSs4sizeEv
+STR  080485d1 _ZNSsD1Ev
+STR  080485db _ZNSolsEPFRSoS_E
+STR  080485ec __gxx_personality_v0
+STR  08048601 _ZNSt8ios_base4InitC1Ev
+STR  08048619 _ZNSt8ios_base4InitD1Ev
+STR  08048631 _ZNKSsixEj
+STR  0804863c _ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_
+STR  08048677 _ZSt4cout
+STR  08048681 _ZNKSs5c_strEv
+STR  08048690 _edata
+STR  08048697 __bss_start
+STR  080486a3 _end
+STR  080486a8 GCC_3.0
+STR  080486b0 GLIBC_2.0
+STR  080486ba GLIBC_2.1.3
+STR  080486c6 CXXABI_1.3
+STR  080486d1 GLIBCXX_3.4
+STR  08048e78 \nReceived %d passed params!\n
+STR  08048e98 Usage: manualLeapTest <mode (0-2)> <direction (0-2)> <year (####|0)>\n
+STR  08048ee4 Settings Manual Leap Second Values (mode dir year): %d %d %d\n\n
+STR  08048f24 Reading Manual Leap Second Values\nMode Dir Year: %s\n\n
+STR  08048f99 zPL
+STR  .comment::00000000 
+STR  .comment::00000001 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000041 
+STR  .comment::00000042 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000082 
+STR  .comment::00000083 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000000c3 
+STR  .comment::000000c4 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000104 
+STR  .comment::00000105 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000145 
+STR  .comment::00000146 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000186 
+STR  .comment::00000187 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .shstrtab::00000001 .shstrtab
+STR  .shstrtab::0000000b .interp
+STR  .shstrtab::00000013 .note.ABI-tag
+STR  .shstrtab::00000021 .hash
+STR  .shstrtab::00000027 .dynsym
+STR  .shstrtab::0000002f .dynstr
+STR  .shstrtab::00000037 .gnu.version
+STR  .shstrtab::00000044 .gnu.version_r
+STR  .shstrtab::00000053 .rel.dyn
+STR  .shstrtab::0000005c .rel.plt
+STR  .shstrtab::00000065 .init
+STR  .shstrtab::0000006b .text
+STR  .shstrtab::00000071 .fini
+STR  .shstrtab::00000077 .rodata
+STR  .shstrtab::0000007f .eh_frame_hdr
+STR  .shstrtab::0000008d .eh_frame
+STR  .shstrtab::00000097 .gcc_except_table
+STR  .shstrtab::000000a9 .ctors
+STR  .shstrtab::000000b0 .dtors
+STR  .shstrtab::000000b7 .jcr
+STR  .shstrtab::000000bc .dynamic
+STR  .shstrtab::000000c5 .got
+STR  .shstrtab::000000ca .got.plt
+STR  .shstrtab::000000d3 .data
+STR  .shstrtab::000000d9 .bss
+STR  .shstrtab::000000de .comment

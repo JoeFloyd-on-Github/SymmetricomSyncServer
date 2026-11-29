@@ -17,6 +17,7 @@ public class CompareDisasm extends GhidraScript {
              PrintWriter out = new PrintWriter(new File(a[1]))) {
             String line;
             while ((line = in.readLine()) != null) {
+                if (line.startsWith("#")) continue;
                 String tok = line.split("[: ]")[0];
                 if (tok.isEmpty()) continue;
                 Address ad = toAddr(Long.parseLong(tok, 16));

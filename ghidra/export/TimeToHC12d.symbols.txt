@@ -1,0 +1,187 @@
+FUNC 08048a14 _init
+FUNC 08048a2c FUN_08048a2c
+FUNC 08048a3c <EXTERNAL>::__cxa_end_catch
+FUNC 08048a4c <EXTERNAL>::usleep
+FUNC 08048a5c <EXTERNAL>::std::ios_base::Init::Init
+FUNC 08048a6c <EXTERNAL>::getpid
+FUNC 08048a7c <EXTERNAL>::write
+FUNC 08048a8c <EXTERNAL>::close
+FUNC 08048a9c <EXTERNAL>::perror
+FUNC 08048aac <EXTERNAL>::signal
+FUNC 08048abc libChronosState.so::InsState::getNTPRefid
+FUNC 08048acc <EXTERNAL>::__cxa_atexit
+FUNC 08048adc <EXTERNAL>::creat
+FUNC 08048aec <EXTERNAL>::syslog
+FUNC 08048afc <EXTERNAL>::daemon
+FUNC 08048b0c libChronosHC12.so::setHC12ModuleX86Bias
+FUNC 08048b1c <EXTERNAL>::strlen
+FUNC 08048b2c <EXTERNAL>::std::string::operator[]
+FUNC 08048b3c <EXTERNAL>::__cxa_begin_catch
+FUNC 08048b4c <EXTERNAL>::std::string::size
+FUNC 08048b5c libChronosState.so::InsState::~InsState
+FUNC 08048b6c <EXTERNAL>::__libc_start_main
+FUNC 08048b7c libChronosState.so::InsState::getNTPStratum
+FUNC 08048b8c <EXTERNAL>::gettimeofday
+FUNC 08048b9c libChronosState.so::InsState::getNTPRefClkType
+FUNC 08048bac <EXTERNAL>::open
+FUNC 08048bbc <EXTERNAL>::exit
+FUNC 08048bcc <EXTERNAL>::ioctl
+FUNC 08048bdc <EXTERNAL>::_Unwind_Resume
+FUNC 08048bec libChronosState.so::InsState::getNTPLeap
+FUNC 08048bfc <EXTERNAL>::sprintf
+FUNC 08048c0c <EXTERNAL>::__gxx_personality_v0
+FUNC 08048c1c libChronosState.so::InsState::InsState
+FUNC 08048c2c <EXTERNAL>::std::ios_base::Init::~Init
+FUNC 08048c40 entry
+FUNC 08048c64 FUN_08048c64
+FUNC 08048c90 FUN_08048c90
+FUNC 08048cc0 FUN_08048cc0
+FUNC 08048e34 FUN_08048e34
+FUNC 08048eba FUN_08048eba
+FUNC 08048f1a FUN_08048f1a
+FUNC 08048fd0 FUN_08048fd0
+FUNC 0804913a FUN_0804913a
+FUNC 0804918a FUN_0804918a
+FUNC 080493ba FUN_080493ba
+FUNC 0804940e FUN_0804940e
+FUNC 08049438 FUN_08049438
+FUNC 08049452 std::min<unsigned_int>
+FUNC 08049480 FUN_08049480
+FUNC 080494d0 FUN_080494d0
+FUNC 08049510 FUN_08049510
+FUNC 08049534 _fini
+FUNC 0804b000 <EXTERNAL>::__cxa_end_catch
+FUNC 0804b004 <EXTERNAL>::usleep
+FUNC 0804b008 <EXTERNAL>::std::ios_base::Init::Init
+FUNC 0804b00c <EXTERNAL>::getpid
+FUNC 0804b010 <EXTERNAL>::write
+FUNC 0804b014 <EXTERNAL>::close
+FUNC 0804b018 <EXTERNAL>::perror
+FUNC 0804b01c <EXTERNAL>::signal
+FUNC 0804b020 libChronosState.so::InsState::getNTPRefid
+FUNC 0804b024 <EXTERNAL>::__cxa_atexit
+FUNC 0804b028 <EXTERNAL>::creat
+FUNC 0804b02c <EXTERNAL>::syslog
+FUNC 0804b030 <EXTERNAL>::daemon
+FUNC 0804b034 libChronosHC12.so::setHC12ModuleX86Bias
+FUNC 0804b038 <EXTERNAL>::strlen
+FUNC 0804b03c <EXTERNAL>::std::string::operator[]
+FUNC 0804b040 <EXTERNAL>::__cxa_begin_catch
+FUNC 0804b044 <EXTERNAL>::std::string::size
+FUNC 0804b048 libChronosState.so::InsState::~InsState
+FUNC 0804b04c <EXTERNAL>::__libc_start_main
+FUNC 0804b050 libChronosState.so::InsState::getNTPStratum
+FUNC 0804b054 <EXTERNAL>::gettimeofday
+FUNC 0804b058 libChronosState.so::InsState::getNTPRefClkType
+FUNC 0804b05c <EXTERNAL>::open
+FUNC 0804b060 <EXTERNAL>::exit
+FUNC 0804b064 <EXTERNAL>::ioctl
+FUNC 0804b068 <EXTERNAL>::_Unwind_Resume
+FUNC 0804b06c libChronosState.so::InsState::getNTPLeap
+FUNC 0804b070 <EXTERNAL>::sprintf
+FUNC 0804b078 <EXTERNAL>::__gxx_personality_v0
+FUNC 0804b07c libChronosState.so::InsState::InsState
+FUNC 0804b080 <EXTERNAL>::std::ios_base::Init::~Init
+FUNC 0804b084 <EXTERNAL>::__gmon_start__
+STR  08048134 /lib/ld-linux.so.2
+STR  0804854d libChronosBasic.so
+STR  08048560 _init
+STR  08048566 _fini
+STR  0804856c _ZSt3minIjERKT_S2_S2_
+STR  08048582 _Jv_RegisterClasses
+STR  08048596 __gmon_start__
+STR  080485a5 libChronosHC12.so
+STR  080485b7 setHC12ModuleX86Bias
+STR  080485cc libChronosSeeprom.so
+STR  080485e1 libChronosState.so
+STR  080485f4 _ZN8InsState11getNTPRefidEv
+STR  08048610 _ZN8InsStateD1Ev
+STR  08048621 _ZN8InsState13getNTPStratumEv
+STR  0804863f _ZN8InsState16getNTPRefClkTypeEv
+STR  08048660 _ZN8InsState10getNTPLeapEv
+STR  0804867b _ZN8InsStateC1Ev
+STR  0804868c libTTMIpc.so
+STR  08048699 libstdc++.so.6
+STR  080486a8 _ZNKSs4sizeEv
+STR  080486b6 __cxa_end_catch
+STR  080486c6 __gxx_personality_v0
+STR  080486db _ZNSt8ios_base4InitC1Ev
+STR  080486f3 _ZNSt8ios_base4InitD1Ev
+STR  0804870b __cxa_begin_catch
+STR  0804871d _ZNKSsixEj
+STR  08048728 libm.so.6
+STR  08048732 libgcc_s.so.1
+STR  08048740 _Unwind_Resume
+STR  0804874f libc.so.6
+STR  08048759 _IO_stdin_used
+STR  08048768 sprintf
+STR  08048770 perror
+STR  08048777 signal
+STR  0804877e daemon
+STR  08048785 getpid
+STR  0804878c syslog
+STR  08048793 strlen
+STR  0804879a __cxa_atexit
+STR  080487a7 ioctl
+STR  080487ad creat
+STR  080487b3 usleep
+STR  080487ba gettimeofday
+STR  080487c7 close
+STR  080487cd open
+STR  080487d2 __libc_start_main
+STR  080487e4 write
+STR  080487ea _edata
+STR  080487f1 __bss_start
+STR  080487fd _end
+STR  08048802 GCC_3.0
+STR  0804880a GLIBC_2.1.3
+STR  08048816 GLIBC_2.0
+STR  08048820 GLIBCXX_3.4
+STR  0804882c CXXABI_1.3
+STR  08049558 TimeToHC12 daemon shutting down
+STR  0804957c TimeToHC12d: Could not read time from timing engine
+STR  080495b0 SIGHANDLER
+STR  080495bb /dev/fpga
+STR  080495c8 TimeToHC12d: cannot retrieve ntp state variable stratum
+STR  08049607 >/var/run/TimeToHC12d.pid
+STR  0804968d zPLR
+STR  .comment::00000000 
+STR  .comment::00000001 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000041 
+STR  .comment::00000042 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000082 
+STR  .comment::00000083 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000000c3 
+STR  .comment::000000c4 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000104 
+STR  .comment::00000105 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000145 
+STR  .comment::00000146 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000186 
+STR  .comment::00000187 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .shstrtab::00000001 .shstrtab
+STR  .shstrtab::0000000b .interp
+STR  .shstrtab::00000013 .note.ABI-tag
+STR  .shstrtab::00000021 .hash
+STR  .shstrtab::00000027 .dynsym
+STR  .shstrtab::0000002f .dynstr
+STR  .shstrtab::00000037 .gnu.version
+STR  .shstrtab::00000044 .gnu.version_r
+STR  .shstrtab::00000053 .rel.dyn
+STR  .shstrtab::0000005c .rel.plt
+STR  .shstrtab::00000065 .init
+STR  .shstrtab::0000006b .text
+STR  .shstrtab::00000071 .fini
+STR  .shstrtab::00000077 .rodata
+STR  .shstrtab::0000007f .eh_frame_hdr
+STR  .shstrtab::0000008d .eh_frame
+STR  .shstrtab::00000097 .gcc_except_table
+STR  .shstrtab::000000a9 .ctors
+STR  .shstrtab::000000b0 .dtors
+STR  .shstrtab::000000b7 .jcr
+STR  .shstrtab::000000bc .dynamic
+STR  .shstrtab::000000c5 .got
+STR  .shstrtab::000000ca .got.plt
+STR  .shstrtab::000000d3 .data
+STR  .shstrtab::000000d9 .bss
+STR  .shstrtab::000000de .comment

@@ -20,6 +20,17 @@ The S350's HC12 never sends it. So every working fix is one of two things:
 ## Software fixes
 
 ### S1. Patch the HC12 firmware to send `@@Gb` at startup (Forencich, 2024)
+> **Update 2026-11-29: built and emulator-verified for this S350.**
+> `tools/gb_patch.py` adds `@@Gb` after the HC12's `@@Bp` frames (at
+> power-up, after a commanded receiver reset, and every 8 s).
+> - In the emulator it fixes the GT-8036 zeroed date and the GT-8736
+>   post-2032 wrap.
+> - It recovers after receiver resets.
+> - It changes nothing host-visible with a healthy receiver.
+> - It flashes correctly through the HC12's own bootloader with
+>   `hc12downld`'s protocol.
+>
+> Not yet tried on hardware. See `docs/hc12-re/08-gb-patch.md`.
 - **What:** Alex Forencich reverse-engineered the S300/S350/XLi HCS12
   firmware in Ghidra and patched it to send a set-date to the GPS at
   startup. Follow-up: send **`@@Gb` right after the host's `@@Cf`**

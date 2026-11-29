@@ -91,6 +91,7 @@ class CPU:
         self.ccr = S_ | X_ | I  # reset state
         self.cycles = 0
         self.cache = {}
+        self.ram_cached = set()     # cached decodes of code running from RAM/EEPROM
         self.trace = None       # callable(cpu, banked_pc, Decoded) or None
         self.halted = False
 
@@ -270,8 +271,9 @@ class CPU:
             if ins is None:
                 raise EmuError(f"undecodable at {bpc:06x}: {code.hex()}")
             d = Decoded(ins)
-            if self.bus.is_flash(self.pc):
-                self.cache[bpc] = d
+            self.cache[bpc] = d
+            if not self.bus.is_flash(self.pc):
+                self.ram_cached.add(bpc)      # invalidated by System.write8
         return bpc, d
 
     # ---- interrupts --------------------------------------------------

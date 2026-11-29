@@ -1,0 +1,10 @@
+PASS: bootloader menu b'\r\n(E)rase or (P)rogram:'
+PASS: erase b'E\r\nErased\r\n(E)rase or (P)rogram:'
+PASS: program mode b'P\r\n'
+PASS: all 2365 S-records acknowledged 
+PASS: programmed flash equals image (outside bootloader page) mismatch 0 extra 0
+PASS: bootloader page unchanged 
+PASS: application starts (Timing Module Startup) b'Timing Module Startup\n\r\x03'
+receiver got @@Gb: [(2736467, datetime.datetime(2026, 11, 29, 0, 0)), (110160472, datetime.datetime(2026, 11, 29, 0, 0)), (302160467, datetime.datetime(2026, 11, 29, 0, 0))]  Linux GPS date: HOST <- type=0x2 status=0 '11/29/2026 12:00:14'
+PASS: scenario: GPS date reported to Linux HOST <- type=0x2 status=0 '11/29/2026 12:00:14'
+OVERALL: PASS

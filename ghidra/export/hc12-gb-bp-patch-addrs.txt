@@ -1,0 +1,11 @@
+fa600
+fa601
+fa603
+fa605
+fa608
+fa60a
+fa60e
+fa611
+fa612
+fa615
+cfe40

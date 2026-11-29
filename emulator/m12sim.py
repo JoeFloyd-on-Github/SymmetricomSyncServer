@@ -10,6 +10,17 @@ date_mode:
   "rollover" - date 1024 weeks early (a receiver whose window has expired)
   "zero"     - date fields zeroed, time OK, @@Co all zero (what the
                GT-8036/MSP430 did after 2022-09-18, per the owner's capture)
+  "gt8036"   - Furuno GT-8036 model: 1024-week window starting 2003-02-02
+               (Furuno SE18-100-034-02). Outside the window the MSP430
+               Motorola emulation reports a zeroed date and zero @@Co/@@Gj
+               (owner's 2022 observation). A @@Gb hint re-centres the
+               window on the hint (+/-512 weeks) until power-off.
+  "gt8736"   - Furuno GT-8736 model: window starts 2012-12-30 (ends
+               2032-08-15). Outside the window the date wraps by 1024
+               weeks (date wrong, otherwise valid-looking). @@Gb re-centres
+               it the same way.
+For the Furuno models, cf_clears_hint=True makes @@Cf forget the hint
+(unknown on real hardware; tested both ways).
 """
 import datetime as dt
 import struct
@@ -17,6 +28,11 @@ import struct
 GPS_EPOCH = dt.datetime(1980, 1, 6)
 LEAP = 18                          # GPS-UTC since 2017-01-01
 WEEK = dt.timedelta(weeks=1)
+WINDOW_START = {"gt8036": dt.datetime(2003, 2, 2), "gt8736": dt.datetime(2012, 12, 30)}
+
+
+def gps_week(t):
+    return (t - GPS_EPOCH).days // 7
 
 
 def checksum(body):
@@ -40,7 +56,7 @@ CMD_LEN.update({b"Bp": 1, b"Cf": 0, b"Cj": 0, b"Gj": 0, b"Bj": 1, b"Ha": 1, b"Hn
 
 class M12Sim:
     def __init__(self, sysm, utc_start, date_mode="valid", sats=8, log=None,
-                 co_mode=None, gj_mode=None):
+                 co_mode=None, gj_mode=None, cf_clears_hint=False):
         self.s = sysm
         self.t0 = utc_start                # UTC at simulated t=0
         self.mode = date_mode
@@ -56,16 +72,41 @@ class M12Sim:
                       b"Ay": bytes(4), b"Az": bytes(4), b"Ga": bytes(13), b"As": bytes(13)}
         self.log = log or (lambda s: None)
         self.rx_log = []
-        self.hint = None
+        self.hint = None                   # datetime from the last @@Gb
+        self.hints = []                    # every @@Gb received: (cycles, datetime)
+        self.cf_clears_hint = cf_clears_hint
 
     # ---- time ------------------------------------------------------------
     def utc_now(self):
         return self.t0 + dt.timedelta(seconds=self.s.cpu.cycles / self.s.bus_hz)
 
-    def reported_date(self, t):
+    def window_start_week(self):
+        if self.hint is not None:
+            return gps_week(self.hint) - 512
+        return gps_week(WINDOW_START[self.mode])
+
+    def effective(self, t):
+        """-> (kind, reported datetime): kind is valid, rollover or zero."""
+        if self.mode in WINDOW_START:
+            true_w = gps_week(t)
+            ws = self.window_start_week()
+            resolved = ws + ((true_w - ws) % 1024)
+            if resolved == true_w:
+                return "valid", t
+            if self.mode == "gt8036":
+                return "zero", t
+            return "rollover", t + (resolved - true_w) * WEEK
         if self.mode == "rollover":
-            return t - 1024 * WEEK
-        return t
+            return "rollover", t - 1024 * WEEK
+        return self.mode, t
+
+    def reported_date(self, t):
+        return self.effective(t)[1]
+
+    def utc_data_mode(self, which):
+        if self.mode in WINDOW_START:
+            return "zero" if self.effective(self.utc_now())[0] == "zero" else "valid"
+        return which
 
     # ---- host -> receiver ------------------------------------------------
     def feed(self, b):
@@ -103,6 +144,8 @@ class M12Sim:
         self.rx_log.append((self.s.cpu.cycles, mid, p))
         query = len(p) > 0 and all(x == 0xFF for x in p)
         if mid == b"Cf":
+            if self.cf_clears_hint:
+                self.hint = None
             self.send(b"Cf")
         elif mid in (b"Aw", b"Ge", b"Gd", b"Gf", b"Ay", b"Az", b"Ga", b"As"):
             if not query:
@@ -121,7 +164,12 @@ class M12Sim:
         elif mid == b"Hn":
             self.hn_rate = p[0]
         elif mid == b"Gb":
-            self.hint = p
+            mo, d, yy, hh, mi, ss = p[0], p[1], (p[2] << 8) | p[3], p[4], p[5], p[6]
+            try:
+                self.hint = dt.datetime(yy, mo, d, hh, mi, ss)
+            except ValueError:
+                self.log(f"M12 bad @@Gb date {p.hex()}")
+            self.hints.append((self.s.cpu.cycles, self.hint))
             self.send(b"Gb" + p)
         self.log(f"M12 <- @@{mid.decode()} {p.hex()}")
 
@@ -135,10 +183,10 @@ class M12Sim:
 
     def ha_params(self):
         t = self.utc_now().replace(microsecond=0)
-        if self.mode == "zero":
+        kind, r = self.effective(t)
+        if kind == "zero":
             date = struct.pack(">BBH", 0, 0, 0)
         else:
-            r = self.reported_date(t)
             date = struct.pack(">BBH", r.month, r.day, r.year)
         p = bytearray(147)
         p[0:4] = date
@@ -160,12 +208,12 @@ class M12Sim:
         else:
             p[125] = 0xE0                                     # 3D fix / survey
         p[126] = 0x00                                         # antenna OK
-        p[137] = (LEAP << 2) | (1 if self.mode != "zero" else 0)
+        p[137] = (LEAP << 2) | (1 if kind != "zero" else 0)
         return bytes(p)
 
     def co_params(self):
         p = bytearray(22)
-        if self.co_mode == "zero":
+        if self.utc_data_mode(self.co_mode) == "zero":
             return bytes(p)
         # dtls, tot, WNt, WN_LSF, DN, dtlsf (8-bit weeks)
         t = self.reported_date(self.utc_now())
@@ -174,7 +222,7 @@ class M12Sim:
         return bytes(p)
 
     def gj_params(self):
-        if self.gj_mode == "zero":
+        if self.utc_data_mode(self.gj_mode) == "zero":
             return bytes(14)
         # present offset, future offset, date of the (last) event, time
         return struct.pack(">bbHBBBBBB", LEAP, LEAP, 2016, 12, 31, 23, 59, 60, 0) + bytes(4)

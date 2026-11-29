@@ -63,8 +63,8 @@ class PortLog:
         print(f"{t:10.4f}s {self.name} >> {bytes(data).hex()}  |{txt}|", file=self.out)
 
 
-def build(bus_hz=4_915_200, verbose_io=False):
-    img = hc12dis.Image(SX)
+def build(bus_hz=4_915_200, verbose_io=False, sx=SX):
+    img = hc12dis.Image(sx)
     s = System(img, bus_hz=bus_hz, verbose_io=verbose_io)
     cpu = CPU(s)
     s.cpu = cpu

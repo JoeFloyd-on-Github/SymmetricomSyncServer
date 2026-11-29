@@ -235,5 +235,5 @@ read uninitialised EEPROM in the emulator. They are noise, not a finding.
    2007 date), to see when a spurious insertion/deletion is published.
 3. **FPGA registers:** model the TIC/phase readings so lock qualification
    can run.
-4. **`@@Gb` patch:** with the GPS path working end to end, add the date
-   hint and show the zero/rollover cases recover.
+4. **`@@Gb` patch: done 2026-11-29.** The zero and rollover cases recover
+   in the emulator. See `docs/hc12-re/08-gb-patch.md`.

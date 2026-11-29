@@ -1,0 +1,135 @@
+# linear_address name comment  (Ghidra HCS12 linear map: CPU 0x0000-0x3FFF -> 0xF4000+)
+f4010 INITRM MC9S12 register $010
+f4011 INITRG MC9S12 register $011
+f4012 INITEE MC9S12 register $012
+f401e INTCR MC9S12 register $01E
+f4030 PPAGE MC9S12 register $030
+f4034 SYNR MC9S12 register $034
+f4035 REFDV MC9S12 register $035
+f4037 CRGFLG MC9S12 register $037
+f4038 CRGINT MC9S12 register $038
+f4039 CLKSEL MC9S12 register $039
+f403a PLLCTL MC9S12 register $03A
+f403b RTICTL MC9S12 register $03B
+f403c COPCTL MC9S12 register $03C
+f403f ARMCOP MC9S12 register $03F
+f4040 TIOS MC9S12 register $040
+f4044 TCNT MC9S12 register $044
+f4046 TSCR1 MC9S12 register $046
+f4048 TCTL1 MC9S12 register $048
+f4049 TCTL2 MC9S12 register $049
+f404a TCTL3 MC9S12 register $04A
+f404b TCTL4 MC9S12 register $04B
+f404c TIE MC9S12 register $04C
+f404d TSCR2 MC9S12 register $04D
+f404e TFLG1 MC9S12 register $04E
+f404f TFLG2 MC9S12 register $04F
+f4050 TC0 MC9S12 register $050
+f4052 TC1_gps_1pps MC9S12 register $052
+f4054 TC2_host_doorbell MC9S12 register $054
+f4056 TC3 MC9S12 register $056
+f4058 TC4 MC9S12 register $058
+f405a TC5 MC9S12 register $05A
+f4082 ATD0CTL2 MC9S12 register $082
+f4083 ATD0CTL3 MC9S12 register $083
+f4084 ATD0CTL4 MC9S12 register $084
+f4085 ATD0CTL5 MC9S12 register $085
+f4086 ATD0STAT0 MC9S12 register $086
+f4090 ATD0DR0 MC9S12 register $090
+f40c8 SCI0BD_gps MC9S12 register $0C8
+f40ca SCI0CR1 MC9S12 register $0CA
+f40cb SCI0CR2 MC9S12 register $0CB
+f40cc SCI0SR1 MC9S12 register $0CC
+f40cf SCI0DRL_gps MC9S12 register $0CF
+f40d0 SCI1BD_debug MC9S12 register $0D0
+f40d2 SCI1CR1 MC9S12 register $0D2
+f40d3 SCI1CR2 MC9S12 register $0D3
+f40d4 SCI1SR1 MC9S12 register $0D4
+f40d7 SCI1DRL_debug MC9S12 register $0D7
+f40d8 SPI0CR1 MC9S12 register $0D8
+f40d9 SPI0CR2 MC9S12 register $0D9
+f40da SPI0BR MC9S12 register $0DA
+f40db SPI0SR MC9S12 register $0DB
+f40dd SPI0DR_fpga MC9S12 register $0DD
+f4100 FCLKDIV MC9S12 register $100
+f4103 FCNFG MC9S12 register $103
+f4104 FPROT MC9S12 register $104
+f4105 FSTAT MC9S12 register $105
+f4106 FCMD MC9S12 register $106
+f4110 ECLKDIV MC9S12 register $110
+f4113 ECNFG MC9S12 register $113
+f4114 EPROT MC9S12 register $114
+f4115 ESTAT MC9S12 register $115
+f4116 ECMD MC9S12 register $116
+f4240 PTT MC9S12 register $240
+f4242 DDRT MC9S12 register $242
+f4244 RDRT MC9S12 register $244
+f4245 PERT MC9S12 register $245
+f4248 PTS MC9S12 register $248
+f424a DDRS MC9S12 register $24A
+f4250 PTM_spi_cs MC9S12 register $250
+f4252 DDRM MC9S12 register $252
+f4258 PTP_host_strobe MC9S12 register $258
+f425a DDRP MC9S12 register $25A
+f4268 PTH MC9S12 register $268
+f426a DDRH MC9S12 register $26A
+f54d3 gps_tx_count RAM $14D3 
+f54d5 gps_tx_ptr RAM $14D5 
+f58a8 host_msg_pending RAM $18A8 set by ch2 doorbell ISR
+f5b05 ms_counter RAM $1B05 0..999
+f5e7a ha_bad_date_count RAM $1E7A incremented for every rejected @@Ha date
+f5e80 pps_flag RAM $1E80 set by ch1 ISR
+f5e83 gj_pending_dir RAM $1E83 1 insert 2 delete
+f5e89 ha_tm_sec RAM $1E89 struct tm from @@Ha (seconds)
+f5e8b ha_tm_min RAM $1E8B 
+f5e8d ha_tm_hour RAM $1E8D 
+f5e8f ha_tm_mday RAM $1E8F 
+f5e91 ha_tm_mon RAM $1E91 month-1
+f5e93 ha_tm_year RAM $1E93 year-1900
+f5ed7 ha_fix_code RAM $1ED7 @@Ha status bits 15:13
+f5f27 ha_utc_valid RAM $1F27 
+f5f28 ha_leap_offset RAM $1F28 @@Ha UTC byte >>2
+f5f32 gps_tx_buf RAM $1F32 40-byte TX frame buffer
+f5f5a gps_state RAM $1F5A 8 = GPS good
+f608f co_raw RAM $208F @@Co copy (25 bytes)
+f60b8 gj_raw RAM $20B8 @@Gj copy (17 bytes)
+f610c leap_pending_dir RAM $210C reported to Linux by 33,32
+f610e leap_offset RAM $210E reported to Linux by 33,32
+f636c time_valid_flags RAM $236C 0x18 set by gps_time_accept
+f6787 pps_ring_index RAM $2787 0..3
+f806c isr_timer_overflow banked 00406c
+f8077 isr_tc0_1ms_tick banked 004077
+f80fb isr_tc1_gps_pps banked 0040fb
+f8134 isr_tc2_host_doorbell banked 004134
+f8203 isr_sci0_gps_rx banked 004203
+f823e isr_sci1_debug_rx banked 00423e
+f82cb trap_unexpected_irq banked 0042cb
+f835d app_start banked 00435d
+fa103 rt_inc32 banked 006103
+fa2a8 rt_switch banked 0062a8
+fc000 bootloader_reset banked 00c000
+c4000 main banked 318000
+c41b3 crt_init banked 3181b3
+c4355 fpga_read banked 318355
+c436c fpga_write banked 31836c
+c4f4b leap_pending_select banked 318f4b
+c53aa host_read_packet banked 3193aa
+c54e2 host_doorbell banked 3194e2
+c54e8 host_poll banked 3194e8
+cdbf3 gps_time_accept banked 339bf3
+cf3ed gps_msg_lookup banked 33b3ed
+cf468 gps_build_msg banked 33b468
+cf617 gps_ha_handler banked 33b617
+cf818 gps_state_update banked 33b818
+cffae gps_bj_handler banked 33bfae
+cffb6 gps_gj_handler banked 33bfb6
+d0000 gps_co_handler banked 348000
+d0170 gps_send_cf banked 348170
+d01cb leap_pending_dir_gps banked 3481cb
+d0290 leap_offset_gps banked 348290
+d035e gps_rx_dispatch banked 34835e
+d0616 leap_compute_wnlsf banked 348616
+d0a7e gps_tx_pump banked 348a7e
+d0aa8 gps_tx_queue banked 348aa8
+d0b0d spi_fpga_xfer banked 348b0d
+d0b90 spi_dev2_write16 banked 348b90

@@ -1,0 +1,1513 @@
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/home/jfloyd/Downloads/ghidra_12.2/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/jfloyd/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/jfloyd/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1953 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 120 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 120 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/jfloyd-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (6548 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/BSim/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/8051/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/PIC/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Base/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/JVM/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/Swift/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/PDB/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/jfloyd/Downloads/ghidra_12.2/Ghidra/Processors/DATA/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_Linux (HeadlessAnalyzer)  
+INFO  Creating project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_Linux (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/projects/S350_Linux (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00035e50 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00035ef0 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00035e90 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00035ed0 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so?MD5=10f8dc54ad7eb30e859c3e45188ca718...
+------------------------------------------------
+
+Linking the External Programs of 'libChronosHC12.so' to imported libraries...
+  [libChronosBasic.so] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libChronosHC12.so] - 67 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+WARN  Decompiling 0001fcaa, pcode error at 0003c42b: Could not follow disassembly flow into non-existing memory at 0003c42b (DecompileCallback)  
+WARN  Decompiling 0001fcaa, pcode error at 0003c42b: Could not follow disassembly flow into non-existing memory at 0003c42b (DecompileCallback)  
+INFO  Packed database cache: /var/tmp/jfloyd-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 0003605c: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 0003608c: char_const*::typeinfo (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 000360f4: __cxxabiv1::__si_class_type_info::vtable (DemangledAddressTable)  
+WARN  Decompiling 0001fcaa, pcode error at 0003c42b: Could not follow disassembly flow into non-existing memory at 0003c42b (DecompileCallback)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.886 secs
+    Apply Data Archives                        0.514 secs
+    Call Convention ID                         6.292 secs
+    Call-Fixup Installer                       0.070 secs
+    Create Address Tables                      0.176 secs
+    Create Address Tables - One Time           0.016 secs
+    Create Function                            1.140 secs
+    DWARF                                      0.005 secs
+    Data Reference                             0.776 secs
+    Decompiler Switch Analysis                 1.059 secs
+    Demangler GNU                              3.007 secs
+    Disassemble                                0.029 secs
+    Disassemble Entry Points                   1.094 secs
+    ELF Scalar Operand References              0.948 secs
+    Embedded Media                             0.016 secs
+    External Entry References                  0.010 secs
+    Function ID                                0.101 secs
+    Function Start Pre Search                  0.025 secs
+    Function Start Search                      0.122 secs
+    Function Start Search After Code           0.063 secs
+    Function Start Search After Data           0.037 secs
+    Function Start Search delayed - One Time   0.011 secs
+    GCC Exception Handlers                     2.929 secs
+    Non-Returning Functions - Discovered       0.303 secs
+    Non-Returning Functions - Known            0.014 secs
+    Reference                                  0.643 secs
+    Shared Return Calls                        0.309 secs
+    Source Language Support                    0.005 secs
+    Stack                                      2.809 secs
+    Subroutine References                      0.082 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       7.789 secs
+    X86 Function Callee Purge                  0.295 secs
+    x86 Constant Reference Analyzer            3.488 secs
+-----------------------------------------------------
+     Total Time   35 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported libChronosHC12.so (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosHC12.so (HeadlessAnalyzer)  
+INFO  /libChronosHC12.so: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /libChronosHC12.so (S350_Linux:/libChronosHC12.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001c980 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001c9a0 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001c9b8 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001c9d0 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001c9e8 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001ca00 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001ca20 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0001ca38 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so?MD5=79ac9bd75b658cf3218b73b54b233c21...
+------------------------------------------------
+
+Linking the External Programs of 'libChronosBasic.so' to imported libraries...
+  [libpthread.so.0] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libChronosBasic.so] - 62 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 0001d060: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.065 secs
+    Apply Data Archives                        0.423 secs
+    Call Convention ID                         4.392 secs
+    Call-Fixup Installer                       0.007 secs
+    Create Address Tables                      0.166 secs
+    Create Address Tables - One Time           0.018 secs
+    Create Function                            0.132 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.477 secs
+    Decompiler Switch Analysis                 0.332 secs
+    Demangler GNU                              0.870 secs
+    Disassemble                                0.010 secs
+    Disassemble Entry Points                   0.406 secs
+    Disassemble Entry Points - One Time        0.004 secs
+    ELF Scalar Operand References              0.074 secs
+    Embedded Media                             0.005 secs
+    External Entry References                  0.002 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.007 secs
+    Function Start Search                      0.011 secs
+    Function Start Search After Code           0.013 secs
+    Function Start Search After Data           0.008 secs
+    Function Start Search delayed - One Time   0.001 secs
+    GCC Exception Handlers                     0.239 secs
+    Non-Returning Functions - Discovered       0.022 secs
+    Non-Returning Functions - Known            0.004 secs
+    Reference                                  0.561 secs
+    Shared Return Calls                        0.042 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.957 secs
+    Subroutine References                      0.021 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.037 secs
+    X86 Function Callee Purge                  0.022 secs
+    x86 Constant Reference Analyzer            0.464 secs
+-----------------------------------------------------
+     Total Time   9 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported libChronosBasic.so (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosBasic.so (HeadlessAnalyzer)  
+INFO  /libChronosBasic.so: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /libChronosBasic.so (S350_Linux:/libChronosBasic.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00028678 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 00028778 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 000288a4 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002888c (External Location = _ZTVN10__cxxabiv121__vmi_class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so?MD5=29c091f40211e651cabb3eba8d6cb7cc...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'libChronosState.so' to imported libraries...
+  [libTTMIpc.so] -> not found in project
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosSeeprom.so] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libChronosState.so] - Summary
+	0 external symbols resolved, 61 remain unresolved
+	[libTTMIpc.so] -> missing
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 0 new symbols resolved
+	[libChronosSeeprom.so] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 000290cc: __cxxabiv1::__vmi_class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 00029108: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 00029134: Socket::typeinfo (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 00029194: __cxxabiv1::__si_class_type_info::vtable (DemangledAddressTable)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.148 secs
+    Apply Data Archives                        0.229 secs
+    Call Convention ID                         5.389 secs
+    Call-Fixup Installer                       0.016 secs
+    Create Address Tables                      0.187 secs
+    Create Address Tables - One Time           0.041 secs
+    Create Function                            0.219 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.191 secs
+    Decompiler Switch Analysis                 0.391 secs
+    Demangler GNU                              1.672 secs
+    Disassemble                                0.011 secs
+    Disassemble Entry Points                   0.418 secs
+    ELF Scalar Operand References              0.323 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.005 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.008 secs
+    Function Start Search                      0.021 secs
+    Function Start Search After Code           0.062 secs
+    Function Start Search After Data           0.034 secs
+    Function Start Search delayed - One Time   0.004 secs
+    GCC Exception Handlers                     0.458 secs
+    Non-Returning Functions - Discovered       0.075 secs
+    Non-Returning Functions - Known            0.006 secs
+    Reference                                  0.287 secs
+    Shared Return Calls                        0.084 secs
+    Source Language Support                    0.001 secs
+    Stack                                      1.201 secs
+    Subroutine References                      0.026 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       5.331 secs
+    X86 Function Callee Purge                  0.052 secs
+    x86 Constant Reference Analyzer            1.006 secs
+-----------------------------------------------------
+     Total Time   17 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported libChronosState.so (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosState.so (HeadlessAnalyzer)  
+INFO  /libChronosState.so: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /libChronosState.so (S350_Linux:/libChronosState.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002b80c (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002b8e8 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002b84c (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002b88c (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 0002b8cc (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so?MD5=d0138ba246ea042bd3a0155d03da5700...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'libChronosUtils.so' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libpthread.so.0] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libChronosUtils.so] - Summary
+	6 external symbols resolved, 66 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 6 new symbols resolved
+	[libpthread.so.0] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 0002c070: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 0002c0fc: __cxxabiv1::__si_class_type_info::vtable (DemangledAddressTable)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.044 secs
+    Apply Data Archives                        0.270 secs
+    Call Convention ID                         5.148 secs
+    Call-Fixup Installer                       0.015 secs
+    Create Address Tables                      0.089 secs
+    Create Address Tables - One Time           0.028 secs
+    Create Function                            0.126 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.931 secs
+    Decompiler Switch Analysis                 0.358 secs
+    Demangler GNU                              0.969 secs
+    Disassemble                                0.000 secs
+    Disassemble Entry Points                   0.389 secs
+    ELF Scalar Operand References              0.502 secs
+    Embedded Media                             0.003 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.007 secs
+    Function Start Search                      0.012 secs
+    Function Start Search After Code           0.010 secs
+    Function Start Search After Data           0.009 secs
+    GCC Exception Handlers                     0.875 secs
+    Non-Returning Functions - Discovered       0.171 secs
+    Non-Returning Functions - Known            0.006 secs
+    Reference                                  1.141 secs
+    Shared Return Calls                        0.059 secs
+    Source Language Support                    0.002 secs
+    Stack                                      1.340 secs
+    Subroutine References                      0.027 secs
+    Subroutine References - One Time           0.001 secs
+    Variadic Function Signature Override       8.005 secs
+    X86 Function Callee Purge                  0.031 secs
+    x86 Constant Reference Analyzer            1.140 secs
+-----------------------------------------------------
+     Total Time   21 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported libChronosUtils.so (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/lib/libChronosUtils.so (HeadlessAnalyzer)  
+INFO  /libChronosUtils.so: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /libChronosUtils.so (S350_Linux:/libChronosUtils.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d?MD5=e5ada3e2673faef884222c6c717792b0...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosState.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'TimeToHC12d' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosSeeprom.so] -> not found in project
+  [libChronosState.so] -> [/libChronosState.so] (previously imported)
+  [libTTMIpc.so] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/TimeToHC12d] - Summary
+	7 external symbols resolved, 25 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 1 new symbols resolved
+	[libChronosSeeprom.so] -> missing
+	[libChronosState.so] -> /libChronosState.so, 6 new symbols resolved
+	[libTTMIpc.so] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.006 secs
+    Apply Data Archives                        0.308 secs
+    Call Convention ID                         0.733 secs
+    Call-Fixup Installer                       0.034 secs
+    Create Address Tables                      0.007 secs
+    Create Function                            0.035 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.023 secs
+    Decompiler Switch Analysis                 0.017 secs
+    Decompiler Switch Analysis - One Time      0.363 secs
+    Demangler GNU                              0.047 secs
+    Disassemble                                0.015 secs
+    Disassemble Entry Points                   0.020 secs
+    Disassemble Entry Points - One Time        0.004 secs
+    ELF Scalar Operand References              0.023 secs
+    Embedded Media                             0.044 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.010 secs
+    Function Start Search                      0.019 secs
+    Function Start Search After Code           0.003 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.004 secs
+    GCC Exception Handlers                     0.053 secs
+    Non-Returning Functions - Discovered       0.012 secs
+    Non-Returning Functions - Known            0.005 secs
+    Reference                                  0.037 secs
+    Shared Return Calls                        0.013 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.058 secs
+    Subroutine References                      0.009 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       1.456 secs
+    X86 Function Callee Purge                  0.005 secs
+    x86 Constant Reference Analyzer            0.123 secs
+-----------------------------------------------------
+     Total Time   3 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported TimeToHC12d (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/TimeToHC12d (HeadlessAnalyzer)  
+INFO  /TimeToHC12d: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /TimeToHC12d (S350_Linux:/TimeToHC12d) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08058d20 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08058d4c (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08058d28 (External Location = _ZTVN10__cxxabiv121__vmi_class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08058d40 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated?MD5=1241060e01e628beaecf685ed3091c20...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosState.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosUtils.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'insstated' to imported libraries...
+  [libChronosState.so] -> [/libChronosState.so] (previously imported)
+  [libTTMIpc.so] -> not found in project
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosSeeprom.so] -> not found in project
+  [libChronosUtils.so] -> [/libChronosUtils.so] (previously imported)
+  [libChronosDBemb.so] -> not found in project
+  [libChronosPM.so] -> not found in project
+  [libfbembed.so.1] -> not found in project
+  [libpthread.so.0] -> not found in project
+  [libpq.so.5] -> not found in project
+  [libssl.so.1.0.0] -> not found in project
+  [libcrypto.so.1.0.0] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/insstated] - Summary
+	26 external symbols resolved, 110 remain unresolved
+	[libChronosState.so] -> /libChronosState.so, 5 new symbols resolved
+	[libTTMIpc.so] -> missing
+	[libChronosBasic.so] -> /libChronosBasic.so, 8 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 6 new symbols resolved
+	[libChronosSeeprom.so] -> missing
+	[libChronosUtils.so] -> /libChronosUtils.so, 7 new symbols resolved
+	[libChronosDBemb.so] -> missing
+	[libChronosPM.so] -> missing
+	[libfbembed.so.1] -> missing
+	[libpthread.so.0] -> missing
+	[libpq.so.5] -> missing
+	[libssl.so.1.0.0] -> missing
+	[libcrypto.so.1.0.0] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 08059138: __cxxabiv1::__vmi_class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 08059198: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 080591d8: Socket::typeinfo (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 08059280: __cxxabiv1::__si_class_type_info::vtable (DemangledAddressTable)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.029 secs
+    Apply Data Archives                        0.218 secs
+    Call Convention ID                         4.093 secs
+    Call-Fixup Installer                       0.024 secs
+    Create Address Tables                      0.055 secs
+    Create Address Tables - One Time           0.011 secs
+    Create Function                            0.149 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.351 secs
+    Decompiler Switch Analysis                 0.065 secs
+    Decompiler Switch Analysis - One Time      1.581 secs
+    Demangler GNU                              0.506 secs
+    Disassemble                                0.108 secs
+    Disassemble Entry Points                   0.113 secs
+    ELF Scalar Operand References              0.252 secs
+    Embedded Media                             0.007 secs
+    External Entry References                  0.002 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.015 secs
+    Function Start Search                      0.023 secs
+    Function Start Search After Code           0.020 secs
+    Function Start Search After Data           0.012 secs
+    Function Start Search delayed - One Time   0.010 secs
+    GCC Exception Handlers                     0.644 secs
+    Non-Returning Functions - Discovered       0.072 secs
+    Non-Returning Functions - Known            0.006 secs
+    Reference                                  0.412 secs
+    Shared Return Calls                        0.062 secs
+    Source Language Support                    0.002 secs
+    Stack                                      1.002 secs
+    Subroutine References                      0.039 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       7.458 secs
+    X86 Function Callee Purge                  0.057 secs
+    x86 Constant Reference Analyzer            0.797 secs
+-----------------------------------------------------
+     Total Time   18 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported insstated (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/insstated (HeadlessAnalyzer)  
+INFO  /insstated: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /insstated (S350_Linux:/insstated) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init?MD5=c3100a3111741a3937f1fc5ea1c7d995...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 08052ca0 (Symbol = _ZTVN10__cxxabiv117__class_type_infoE) - Runtime copy not supported (44-bytes)
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12init' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosDB.so] -> not found in project
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosSeeprom.so] -> not found in project
+  [libfbclient.so.1] -> not found in project
+  [libpq.so.5] -> not found in project
+  [libssl.so.1.0.0] -> not found in project
+  [libcrypto.so.1.0.0] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12init] - Summary
+	27 external symbols resolved, 66 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosDB.so] -> missing
+	[libChronosHC12.so] -> /libChronosHC12.so, 27 new symbols resolved
+	[libChronosSeeprom.so] -> missing
+	[libfbclient.so.1] -> missing
+	[libpq.so.5] -> missing
+	[libssl.so.1.0.0] -> missing
+	[libcrypto.so.1.0.0] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050970 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050c34 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050c54 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050c74 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050cdc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050d04 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050d30 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050d50 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050d78 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050e40 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050e90 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050eb0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050ed4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050ef8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050f18 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050f3c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050f60 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08050f84 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051028 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 0805104c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080510a0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080510c0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080510e4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051104 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051128 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051190 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080511b0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080511d0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080511f4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051218 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051238 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051288 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080512ac (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080512d0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080512fc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051324 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 0805134c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 0805136c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 0805138c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080513ac (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080513cc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080513ec (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 0805144c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051474 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051494 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080514b4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080514e0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051500 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051520 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051540 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051560 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 08051580 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080515a0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08050954 FDE @ 080515e0 (FrameDescriptionEntry)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.032 secs
+    Apply Data Archives                        0.159 secs
+    Call Convention ID                         4.105 secs
+    Call-Fixup Installer                       0.013 secs
+    Create Address Tables                      0.029 secs
+    Create Address Tables - One Time           0.006 secs
+    Create Function                            0.045 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.135 secs
+    Decompiler Switch Analysis                 0.036 secs
+    Decompiler Switch Analysis - One Time      0.344 secs
+    Demangler GNU                              0.472 secs
+    Disassemble                                0.016 secs
+    Disassemble Entry Points                   0.058 secs
+    ELF Scalar Operand References              0.103 secs
+    Embedded Media                             0.005 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.010 secs
+    Function Start Search                      0.065 secs
+    Function Start Search After Code           0.010 secs
+    Function Start Search After Data           0.005 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.461 secs
+    Non-Returning Functions - Discovered       0.025 secs
+    Non-Returning Functions - Known            0.005 secs
+    Reference                                  0.249 secs
+    Shared Return Calls                        0.029 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.336 secs
+    Subroutine References                      0.016 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       2.869 secs
+    X86 Function Callee Purge                  0.031 secs
+    x86 Constant Reference Analyzer            0.999 secs
+-----------------------------------------------------
+     Total Time   10 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12init (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12init (HeadlessAnalyzer)  
+INFO  /hc12init: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12init (S350_Linux:/hc12init) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits?MD5=0de2243262b9591bd37d26c61254b8fe...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 08052c28 (Symbol = _ZTVN10__cxxabiv117__class_type_infoE) - Runtime copy not supported (44-bytes)
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12inits' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosDBemb.so] -> not found in project
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosSeeprom.so] -> not found in project
+  [libfbembed.so.1] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12inits] - Summary
+	27 external symbols resolved, 66 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosDBemb.so] -> missing
+	[libChronosHC12.so] -> /libChronosHC12.so, 27 new symbols resolved
+	[libChronosSeeprom.so] -> missing
+	[libfbembed.so.1] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050910 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050bd4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050bf4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050c14 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050c7c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050ca4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050cd0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050cf0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050d18 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050de0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050e30 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050e50 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050e74 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050e98 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050eb8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050edc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050f00 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050f24 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050fc8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08050fec (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051040 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051060 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051084 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080510a4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080510c8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051130 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051150 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051170 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051194 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080511b8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080511d8 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051228 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805124c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051270 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805129c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080512c4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080512ec (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805130c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805132c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805134c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805136c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 0805138c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080513ec (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051414 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051434 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051454 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051480 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080514a0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080514c0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 080514e0 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051500 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051520 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051540 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080508f4 FDE @ 08051580 (FrameDescriptionEntry)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.021 secs
+    Apply Data Archives                        0.262 secs
+    Call Convention ID                         4.071 secs
+    Call-Fixup Installer                       0.015 secs
+    Create Address Tables                      0.021 secs
+    Create Address Tables - One Time           0.003 secs
+    Create Function                            0.062 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.267 secs
+    Decompiler Switch Analysis                 0.042 secs
+    Decompiler Switch Analysis - One Time      0.344 secs
+    Demangler GNU                              0.598 secs
+    Disassemble                                0.009 secs
+    Disassemble Entry Points                   0.179 secs
+    ELF Scalar Operand References              0.095 secs
+    Embedded Media                             0.007 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.002 secs
+    Function Start Pre Search                  0.012 secs
+    Function Start Search                      0.021 secs
+    Function Start Search After Code           0.006 secs
+    Function Start Search After Data           0.004 secs
+    Function Start Search delayed - One Time   0.003 secs
+    GCC Exception Handlers                     0.448 secs
+    Non-Returning Functions - Discovered       0.045 secs
+    Non-Returning Functions - Known            0.004 secs
+    Reference                                  0.393 secs
+    Shared Return Calls                        0.037 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.164 secs
+    Subroutine References                      0.028 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       2.891 secs
+    X86 Function Callee Purge                  0.024 secs
+    x86 Constant Reference Analyzer            0.606 secs
+-----------------------------------------------------
+     Total Time   10 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12inits (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12inits (HeadlessAnalyzer)  
+INFO  /hc12inits: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12inits (S350_Linux:/hc12inits) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver?MD5=b406483e1e8164914c27559512eae9be...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12ver' to imported libraries...
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12ver] - Summary
+	1 external symbols resolved, 6 remain unresolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 1 new symbols resolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.004 secs
+    Apply Data Archives                        0.388 secs
+    Call Convention ID                         0.375 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Address Tables                      0.002 secs
+    Create Function                            0.009 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.008 secs
+    Decompiler Switch Analysis                 0.391 secs
+    Demangler GNU                              0.020 secs
+    Disassemble                                0.007 secs
+    Disassemble Entry Points                   0.013 secs
+    Disassemble Entry Points - One Time        0.002 secs
+    ELF Scalar Operand References              0.003 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.005 secs
+    Function Start Search                      0.014 secs
+    Function Start Search After Code           0.002 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.001 secs
+    Non-Returning Functions - Discovered       0.002 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.013 secs
+    Shared Return Calls                        0.005 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.013 secs
+    Subroutine References                      0.002 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       1.449 secs
+    X86 Function Callee Purge                  0.002 secs
+    x86 Constant Reference Analyzer            0.029 secs
+-----------------------------------------------------
+     Total Time   2 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12ver (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12ver (HeadlessAnalyzer)  
+INFO  /hc12ver: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12ver (S350_Linux:/hc12ver) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08054de0 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08054de8 (External Location = _ZTVN10__cxxabiv117__class_type_infoE+0x8) (ElfRelocationHandler)  
+WARN  EXTERNAL Data ELF Relocation with offset: at 08054df0 (External Location = _ZTVN10__cxxabiv120__si_class_type_infoE+0x8) (ElfRelocationHandler)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader?MD5=a726d5bbd9082b3af7262ddd1c6274fc...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12mlreader' to imported libraries...
+  [libChronosDB.so] -> not found in project
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libfbclient.so.1] -> not found in project
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libpq.so.5] -> not found in project
+  [libssl.so.1.0.0] -> not found in project
+  [libcrypto.so.1.0.0] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12mlreader] - Summary
+	8 external symbols resolved, 31 remain unresolved
+	[libChronosDB.so] -> missing
+	[libChronosHC12.so] -> /libChronosHC12.so, 8 new symbols resolved
+	[libfbclient.so.1] -> missing
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libpq.so.5] -> missing
+	[libssl.so.1.0.0] -> missing
+	[libcrypto.so.1.0.0] -> missing
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Unable to fully apply external demangled Address Table at 08055044: __cxxabiv1::__class_type_info::vtable (DemangledAddressTable)  
+WARN  Unable to fully apply external demangled Address Table at 0805509c: __cxxabiv1::__si_class_type_info::vtable (DemangledAddressTable)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.017 secs
+    Apply Data Archives                        0.248 secs
+    Call Convention ID                         4.275 secs
+    Call-Fixup Installer                       0.014 secs
+    Create Address Tables                      0.032 secs
+    Create Address Tables - One Time           0.004 secs
+    Create Function                            0.035 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.103 secs
+    Decompiler Switch Analysis                 0.028 secs
+    Decompiler Switch Analysis - One Time      0.721 secs
+    Demangler GNU                              0.767 secs
+    Disassemble                                0.016 secs
+    Disassemble Entry Points                   0.125 secs
+    ELF Scalar Operand References              0.114 secs
+    Embedded Media                             0.007 secs
+    External Entry References                  0.002 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.012 secs
+    Function Start Search                      0.022 secs
+    Function Start Search After Code           0.012 secs
+    Function Start Search After Data           0.010 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.498 secs
+    Non-Returning Functions - Discovered       0.030 secs
+    Non-Returning Functions - Known            0.004 secs
+    Reference                                  0.126 secs
+    Shared Return Calls                        0.033 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.357 secs
+    Subroutine References                      0.019 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.761 secs
+    X86 Function Callee Purge                  0.023 secs
+    x86 Constant Reference Analyzer            0.454 secs
+-----------------------------------------------------
+     Total Time   8 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12mlreader (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12mlreader (HeadlessAnalyzer)  
+INFO  /hc12mlreader: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12mlreader (S350_Linux:/hc12mlreader) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst?MD5=5b4389860171382f9d1a6695a3672ba9...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12dst' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12dst] - Summary
+	4 external symbols resolved, 10 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 4 new symbols resolved
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 08049778 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 080497ec (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 0804980c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 0804982c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 08049850 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 08049874 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 08049894 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 080498b4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080496e4 FDE @ 080498d4 (FrameDescriptionEntry)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.004 secs
+    Apply Data Archives                        0.358 secs
+    Call Convention ID                         2.839 secs
+    Call-Fixup Installer                       0.002 secs
+    Create Address Tables                      0.004 secs
+    Create Function                            0.013 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.022 secs
+    Decompiler Switch Analysis                 0.006 secs
+    Decompiler Switch Analysis - One Time      0.358 secs
+    Demangler GNU                              0.136 secs
+    Disassemble                                0.004 secs
+    Disassemble Entry Points                   0.028 secs
+    ELF Scalar Operand References              0.012 secs
+    Embedded Media                             0.006 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.011 secs
+    Function Start Search                      0.017 secs
+    Function Start Search After Code           0.002 secs
+    Function Start Search After Data           0.002 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.067 secs
+    Non-Returning Functions - Discovered       0.005 secs
+    Non-Returning Functions - Known            0.003 secs
+    Reference                                  0.027 secs
+    Shared Return Calls                        0.006 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.032 secs
+    Subroutine References                      0.006 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.715 secs
+    X86 Function Callee Purge                  0.005 secs
+    x86 Constant Reference Analyzer            0.055 secs
+-----------------------------------------------------
+     Total Time   4 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12dst (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12dst (HeadlessAnalyzer)  
+INFO  /hc12dst: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12dst (S350_Linux:/hc12dst) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone?MD5=9511f412c279ecdecc98fe5c66fe1ce6...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'hc12tzone' to imported libraries...
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libstdc++.so.6] -> not found in project
+  [libm.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12tzone] - Summary
+	4 external symbols resolved, 12 remain unresolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 4 new symbols resolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libstdc++.so.6] -> missing
+	[libm.so.6] -> missing
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 08049888 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 080498fc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 0804991c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 0804993c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 08049960 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 08049984 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 080499a4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 080499c4 (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 080497f4 FDE @ 080499e4 (FrameDescriptionEntry)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.003 secs
+    Apply Data Archives                        0.344 secs
+    Call Convention ID                         2.759 secs
+    Call-Fixup Installer                       0.007 secs
+    Create Address Tables                      0.003 secs
+    Create Function                            0.012 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.020 secs
+    Decompiler Switch Analysis                 0.010 secs
+    Decompiler Switch Analysis - One Time      0.350 secs
+    Demangler GNU                              0.107 secs
+    Disassemble                                0.004 secs
+    Disassemble Entry Points                   0.028 secs
+    ELF Scalar Operand References              0.012 secs
+    Embedded Media                             0.006 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.010 secs
+    Function Start Search                      0.017 secs
+    Function Start Search After Code           0.003 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.066 secs
+    Non-Returning Functions - Discovered       0.004 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.026 secs
+    Shared Return Calls                        0.006 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.037 secs
+    Subroutine References                      0.005 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.699 secs
+    X86 Function Callee Purge                  0.006 secs
+    x86 Constant Reference Analyzer            0.053 secs
+-----------------------------------------------------
+     Total Time   4 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12tzone (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/usr/bin/hc12tzone (HeadlessAnalyzer)  
+INFO  /hc12tzone: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12tzone (S350_Linux:/hc12tzone) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm?MD5=c909b2a866a7698754f774334f31637d...
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'X86HC12Comm' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/X86HC12Comm] - Summary
+	85 external symbols resolved, 14 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 85 new symbols resolved
+	[libc.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.016 secs
+    Apply Data Archives                        0.309 secs
+    Call Convention ID                         0.363 secs
+    Call-Fixup Installer                       0.007 secs
+    Create Address Tables                      0.013 secs
+    Create Address Tables - One Time           0.054 secs
+    Create Function                            0.046 secs
+    DWARF                                      0.001 secs
+    Data Reference                             1.137 secs
+    Decompiler Switch Analysis                11.184 secs
+    Decompiler Switch Analysis - One Time      0.364 secs
+    Demangler GNU                              0.065 secs
+    Disassemble                                0.035 secs
+    Disassemble Entry Points                   0.027 secs
+    ELF Scalar Operand References              0.098 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.004 secs
+    Function Start Pre Search                  0.007 secs
+    Function Start Search                      0.017 secs
+    Function Start Search After Code           0.008 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.003 secs
+    GCC Exception Handlers                     0.000 secs
+    Non-Returning Functions - Discovered       0.017 secs
+    Non-Returning Functions - Known            0.003 secs
+    Reference                                  1.655 secs
+    Shared Return Calls                        0.031 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.405 secs
+    Subroutine References                      0.018 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override      13.284 secs
+    X86 Function Callee Purge                  0.019 secs
+    x86 Constant Reference Analyzer            0.418 secs
+-----------------------------------------------------
+     Total Time   29 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported X86HC12Comm (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/X86HC12Comm (HeadlessAnalyzer)  
+INFO  /X86HC12Comm: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /X86HC12Comm (S350_Linux:/X86HC12Comm) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest?MD5=95fc82685bd56f84e6a1b3180bbd089f...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804a1f8 (Symbol = _ZSt4cout) - Runtime copy not supported (140-bytes)
+------------------------------------------------
+
+Found libChronosBasic.so in S350_Linux:/...
+------------------------------------------------
+
+Found libChronosHC12.so in S350_Linux:/...
+------------------------------------------------
+
+Linking the External Programs of 'manualLeapTest' to imported libraries...
+  [libChronosBasic.so] -> [/libChronosBasic.so] (previously imported)
+  [libChronosHC12.so] -> [/libChronosHC12.so] (previously imported)
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.6] -> not found in project
+  [libstdc++.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/manualLeapTest] - Summary
+	4 external symbols resolved, 16 remain unresolved
+	[libChronosBasic.so] -> /libChronosBasic.so, 0 new symbols resolved
+	[libChronosHC12.so] -> /libChronosHC12.so, 4 new symbols resolved
+	[libgcc_s.so.1] -> missing
+	[libc.so.6] -> missing
+	[libstdc++.so.6] -> missing
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08048f90 FDE @ 08048fac (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08048f90 FDE @ 08048ffc (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08048f90 FDE @ 0804901c (FrameDescriptionEntry)  
+ERROR Can't create LSDA data @ 00000000. The address is not in the program's initialized memory!  CIE @ 08048f90 FDE @ 0804903c (FrameDescriptionEntry)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.004 secs
+    Apply Data Archives                        0.456 secs
+    Call Convention ID                         0.752 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Address Tables                      0.003 secs
+    Create Function                            0.015 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.020 secs
+    Decompiler Switch Analysis                 0.009 secs
+    Decompiler Switch Analysis - One Time      0.358 secs
+    Demangler GNU                              0.068 secs
+    Disassemble                                0.013 secs
+    Disassemble Entry Points                   0.016 secs
+    ELF Scalar Operand References              0.008 secs
+    Embedded Media                             0.005 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.009 secs
+    Function Start Search                      0.014 secs
+    Function Start Search After Code           0.001 secs
+    Function Start Search After Data           0.002 secs
+    Function Start Search delayed - One Time   0.002 secs
+    GCC Exception Handlers                     0.020 secs
+    Non-Returning Functions - Discovered       0.002 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.029 secs
+    Shared Return Calls                        0.009 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.022 secs
+    Subroutine References                      0.005 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       1.527 secs
+    X86 Function Callee Purge                  0.004 secs
+    x86 Constant Reference Analyzer            0.055 secs
+-----------------------------------------------------
+     Total Time   3 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported manualLeapTest (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/home/manualLeapTest (HeadlessAnalyzer)  
+INFO  /manualLeapTest: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /manualLeapTest (S350_Linux:/manualLeapTest) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld?MD5=4c9fa9953885eccdc4c41cad3d4cc7ee...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804b1a0 (Symbol = stdout) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804b1a4 (Symbol = stderr) - Runtime copy not supported (4-bytes)
+------------------------------------------------
+
+Linking the External Programs of 'hc12downld' to imported libraries...
+  [libncurses.so.5] -> not found in project
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/hc12downld] - 39 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.007 secs
+    Apply Data Archives                        0.560 secs
+    Call Convention ID                         0.367 secs
+    Call-Fixup Installer                       0.003 secs
+    Create Address Tables                      0.007 secs
+    Create Address Tables - One Time           0.004 secs
+    Create Function                            0.029 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.205 secs
+    Decompiler Switch Analysis                 1.350 secs
+    Demangler GNU                              0.022 secs
+    Disassemble                                0.044 secs
+    Disassemble Entry Points                   0.013 secs
+    ELF Scalar Operand References              0.043 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.008 secs
+    Function Start Search                      0.010 secs
+    Function Start Search After Code           0.002 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.005 secs
+    GCC Exception Handlers                     0.000 secs
+    Non-Returning Functions - Discovered       0.006 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.293 secs
+    Shared Return Calls                        0.008 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.154 secs
+    Subroutine References                      0.006 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       7.255 secs
+    X86 Function Callee Purge                  0.008 secs
+    x86 Constant Reference Analyzer            0.153 secs
+-----------------------------------------------------
+     Total Time   10 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'ghidra/export'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/jfloyd/GitHub/Symmtricom_SyncServer/ghidra/scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> exported hc12downld (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/jfloyd/GitHub/Symmtricom_SyncServer/firmware/s350/sbin/hc12downld (HeadlessAnalyzer)  
+INFO  /hc12downld: file created (jfloyd) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /hc12downld (S350_Linux:/hc12downld) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

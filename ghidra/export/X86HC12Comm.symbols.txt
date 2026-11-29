@@ -1,0 +1,591 @@
+FUNC 080499c8 _init
+FUNC 080499e0 FUN_080499e0
+FUNC 080499f0 <EXTERNAL>::getchar
+FUNC 08049a00 libChronosHC12.so::getHC12ModuleSimSaasm_Key_With_Duration
+FUNC 08049a10 libChronosHC12.so::getHC12ModuleTest
+FUNC 08049a20 libChronosHC12.so::getHC12ModuleGpsTraim
+FUNC 08049a30 <EXTERNAL>::usleep
+FUNC 08049a40 libChronosHC12.so::setHC12ModuleE1T1_ClearRam
+FUNC 08049a50 libChronosHC12.so::setHC12ModuleDST_TimeType
+FUNC 08049a60 libChronosHC12.so::getHC12ModuleDST_Settings
+FUNC 08049a70 libChronosHC12.so::getHC12ModuleMaxNumInSelectList
+FUNC 08049a80 libChronosHC12.so::getHC12ModuleBatteryStatus
+FUNC 08049a90 libChronosHC12.so::getHC12ModuleSaasm_MissionDuration
+FUNC 08049aa0 libChronosHC12.so::setHC12ModuleIrigOutputTimeType
+FUNC 08049ab0 libChronosHC12.so::getHC12SW_Version
+FUNC 08049ac0 libChronosHC12.so::getHC12ModuleLocalTimeZoneOffsetInMinutes
+FUNC 08049ad0 libChronosHC12.so::getHC12ModuleSrcSelectList
+FUNC 08049ae0 libChronosHC12.so::setHC12ModuleSimSaasm_Key_With_Duration
+FUNC 08049af0 libChronosHC12.so::getHC12ModuleNumberOfSats
+FUNC 08049b00 <EXTERNAL>::strcmp
+FUNC 08049b10 <EXTERNAL>::close
+FUNC 08049b20 libChronosHC12.so::getHC12ModuleSaasm_Recv_SerialNumber
+FUNC 08049b30 libChronosHC12.so::getHC12ModuleAntStatus
+FUNC 08049b40 libChronosHC12.so::setHC12ModuleSystem_AlarmRelay
+FUNC 08049b50 libChronosHC12.so::getHC12Module24HrsDrift
+FUNC 08049b60 libChronosHC12.so::setHC12ModuleDST_Hour
+FUNC 08049b70 libChronosHC12.so::setHC12ModuleOscillatorType
+FUNC 08049b80 libChronosHC12.so::getHC12ModuleEnableSelByList
+FUNC 08049b90 libChronosHC12.so::setHC12ModuleEnable
+FUNC 08049ba0 libChronosHC12.so::getHC12ModuleBias
+FUNC 08049bb0 libChronosHC12.so::setHC12ModuleDST_EndDate
+FUNC 08049bc0 libChronosHC12.so::getHC12ModuleSimSaasm_Enable
+FUNC 08049bd0 libChronosHC12.so::setHC12ModuleCurrentPosition
+FUNC 08049be0 libChronosHC12.so::getHC12ModuleOscillatorMaxOscNumber
+FUNC 08049bf0 libChronosHC12.so::setHC12ModuleCableDelay
+FUNC 08049c00 libChronosHC12.so::setHC12ModuleIrigAMDC_Mode
+FUNC 08049c10 libChronosHC12.so::getHC12ModuleIrigAMDC_Mode
+FUNC 08049c20 libChronosHC12.so::getHC12ModuleOscillatorDAC
+FUNC 08049c30 libChronosHC12.so::setHC12ModuleE1T1_ResetHW
+FUNC 08049c40 <EXTERNAL>::system
+FUNC 08049c50 libChronosHC12.so::setHC12ModuleGpsTraim
+FUNC 08049c60 <EXTERNAL>::scanf
+FUNC 08049c70 libChronosHC12.so::getHC12ModuleSystem_AlarmRelayOverride
+FUNC 08049c80 libChronosHC12.so::setHC12ModuleUnlockDriftWindow
+FUNC 08049c90 libChronosHC12.so::setHC12ModuleClkMangForcedSrc
+FUNC 08049ca0 libChronosHC12.so::getHC12ModuleOscillatorType
+FUNC 08049cb0 libChronosHC12.so::setHC12ModuleX86Bias
+FUNC 08049cc0 libChronosHC12.so::getHC12ModuleRecvOK
+FUNC 08049cd0 libChronosHC12.so::setHC12ModuleIrigInputType
+FUNC 08049ce0 libChronosHC12.so::setHC12ModuleRecvStaticDynMode
+FUNC 08049cf0 libChronosHC12.so::getHC12ModuleTAU
+FUNC 08049d00 libChronosHC12.so::getHC12ModuleCurrentPosition
+FUNC 08049d10 libChronosHC12.so::getHC12ModuleTestReadByte
+FUNC 08049d20 libChronosHC12.so::setHC12ModuleEnableSelByList
+FUNC 08049d30 libChronosHC12.so::getHC12ModuleIrigInputType
+FUNC 08049d40 libChronosHC12.so::setHC12ModuleSystem_AlarmRelayOverride
+FUNC 08049d50 libChronosHC12.so::setHC12ModuleSaasm_EmergencyZeroize
+FUNC 08049d60 libChronosHC12.so::getHC12ModuleClkMangForcedSrc
+FUNC 08049d70 <EXTERNAL>::strlen
+FUNC 08049d80 libChronosHC12.so::setHC12ModuleSimSaasm_Enable
+FUNC 08049d90 libChronosHC12.so::getHC12ModuleE1T1_FreqSelect
+FUNC 08049da0 libChronosHC12.so::getHC12ModuleSaasm_RecvVersion_Hardware
+FUNC 08049db0 libChronosHC12.so::getHC12ModuleIrigOutputSettings
+FUNC 08049dc0 libChronosHC12.so::getHC12ModuleDST_State
+FUNC 08049dd0 libChronosHC12.so::setHC12ModuleLocalTimeZoneOffsetInMinutes
+FUNC 08049de0 libChronosHC12.so::setHC12ModuleTestWriteByte
+FUNC 08049df0 libChronosHC12.so::getHC12ModuleSRecv_FOM_and_DOP_Info
+FUNC 08049e00 libChronosHC12.so::setHC12ModuleOscillatorDAC
+FUNC 08049e10 libChronosHC12.so::setHC12ModuleE1T1_FreqSelect
+FUNC 08049e20 <EXTERNAL>::__libc_start_main
+FUNC 08049e30 libChronosHC12.so::getHC12ModuleOscillatorDescription
+FUNC 08049e40 libChronosHC12.so::getHC12ModuleSaasm_AntiSpoofStatus
+FUNC 08049e50 <EXTERNAL>::toupper
+FUNC 08049e60 libChronosHC12.so::getHC12ModuleSystem_AlarmRelay
+FUNC 08049e70 <EXTERNAL>::printf
+FUNC 08049e80 libChronosHC12.so::setHC12ModuleSrcSelectList
+FUNC 08049e90 libChronosHC12.so::getHC12ModuleLeapSecInfo
+FUNC 08049ea0 libChronosHC12.so::getHC12ModuleRecvSatList
+FUNC 08049eb0 libChronosHC12.so::getHC12ModuleUnlockDriftWindow
+FUNC 08049ec0 libChronosHC12.so::setHC12ModuleGPS_OverrideMode
+FUNC 08049ed0 libChronosHC12.so::getHC12ModuleCableDelay
+FUNC 08049ee0 libChronosHC12.so::commandHC12ModuleRecvReset
+FUNC 08049ef0 <EXTERNAL>::open
+FUNC 08049f00 libChronosHC12.so::getHC12ModuleGPS_OverrideMode
+FUNC 08049f10 libChronosHC12.so::getHC12ModuleEnable
+FUNC 08049f20 libChronosHC12.so::setHC12ModuleDST_StartDate
+FUNC 08049f30 <EXTERNAL>::exit
+FUNC 08049f40 libChronosHC12.so::setHC12ModuleLeapSecInfo
+FUNC 08049f50 libChronosHC12.so::setHC12ModuleDateTime
+FUNC 08049f60 libChronosHC12.so::getHC12ModuleLFR_Stats
+FUNC 08049f70 libChronosHC12.so::getHC12ModuleSaasm_RecvVersion_Software
+FUNC 08049f80 libChronosHC12.so::setHC12ModuleIrigOutputType
+FUNC 08049f90 libChronosHC12.so::getHC12ModuleDescString
+FUNC 08049fa0 libChronosHC12.so::generalGetHC12Data
+FUNC 08049fb0 libChronosHC12.so::getHC12ModuleSaasm_GpsTrackCode
+FUNC 08049fc0 libChronosHC12.so::getHC12ModuleRecvStaticDynMode
+FUNC 08049fd0 libChronosHC12.so::getHC12ModuleChannelLockFlags
+FUNC 08049fe0 libChronosHC12.so::getHC12ModuleClkMangCurrentSrc
+FUNC 08049ff0 <EXTERNAL>::sprintf
+FUNC 0804a000 libChronosHC12.so::getHC12ModuleOscillatorTypeRbStatus
+FUNC 0804a010 <EXTERNAL>::strcpy
+FUNC 0804a020 entry
+FUNC 0804a044 FUN_0804a044
+FUNC 0804a070 FUN_0804a070
+FUNC 0804a0a0 FUN_0804a0a0
+FUNC 0804a0cc FUN_0804a0cc
+FUNC 0804a121 FUN_0804a121
+FUNC 0804a1c2 FUN_0804a1c2
+FUNC 0804a20a FUN_0804a20a
+FUNC 0804a259 FUN_0804a259
+FUNC 0804a43d FUN_0804a43d
+FUNC 0804a4ce FUN_0804a4ce
+FUNC 0804a51d FUN_0804a51d
+FUNC 0804a5de FUN_0804a5de
+FUNC 0804db1b FUN_0804db1b
+FUNC 0804dc16 FUN_0804dc16
+FUNC 0804dc70 FUN_0804dc70
+FUNC 0804dcc0 FUN_0804dcc0
+FUNC 0804dd00 FUN_0804dd00
+FUNC 0804dd24 _fini
+FUNC 08052000 <EXTERNAL>::getchar
+FUNC 08052004 libChronosHC12.so::getHC12ModuleSimSaasm_Key_With_Duration
+FUNC 08052008 libChronosHC12.so::getHC12ModuleTest
+FUNC 0805200c libChronosHC12.so::getHC12ModuleGpsTraim
+FUNC 08052010 <EXTERNAL>::usleep
+FUNC 08052014 libChronosHC12.so::setHC12ModuleE1T1_ClearRam
+FUNC 08052018 libChronosHC12.so::setHC12ModuleDST_TimeType
+FUNC 0805201c libChronosHC12.so::getHC12ModuleDST_Settings
+FUNC 08052020 libChronosHC12.so::getHC12ModuleMaxNumInSelectList
+FUNC 08052024 libChronosHC12.so::getHC12ModuleBatteryStatus
+FUNC 08052028 libChronosHC12.so::getHC12ModuleSaasm_MissionDuration
+FUNC 0805202c libChronosHC12.so::setHC12ModuleIrigOutputTimeType
+FUNC 08052030 libChronosHC12.so::getHC12SW_Version
+FUNC 08052034 libChronosHC12.so::getHC12ModuleLocalTimeZoneOffsetInMinutes
+FUNC 08052038 libChronosHC12.so::getHC12ModuleSrcSelectList
+FUNC 0805203c libChronosHC12.so::setHC12ModuleSimSaasm_Key_With_Duration
+FUNC 08052040 libChronosHC12.so::getHC12ModuleNumberOfSats
+FUNC 08052044 <EXTERNAL>::strcmp
+FUNC 08052048 <EXTERNAL>::close
+FUNC 0805204c libChronosHC12.so::getHC12ModuleSaasm_Recv_SerialNumber
+FUNC 08052050 libChronosHC12.so::getHC12ModuleAntStatus
+FUNC 08052054 libChronosHC12.so::setHC12ModuleSystem_AlarmRelay
+FUNC 08052058 libChronosHC12.so::getHC12Module24HrsDrift
+FUNC 0805205c libChronosHC12.so::setHC12ModuleDST_Hour
+FUNC 08052060 libChronosHC12.so::setHC12ModuleOscillatorType
+FUNC 08052064 libChronosHC12.so::getHC12ModuleEnableSelByList
+FUNC 08052068 libChronosHC12.so::setHC12ModuleEnable
+FUNC 0805206c libChronosHC12.so::getHC12ModuleBias
+FUNC 08052070 libChronosHC12.so::setHC12ModuleDST_EndDate
+FUNC 08052074 libChronosHC12.so::getHC12ModuleSimSaasm_Enable
+FUNC 08052078 libChronosHC12.so::setHC12ModuleCurrentPosition
+FUNC 0805207c libChronosHC12.so::getHC12ModuleOscillatorMaxOscNumber
+FUNC 08052080 libChronosHC12.so::setHC12ModuleCableDelay
+FUNC 08052084 libChronosHC12.so::setHC12ModuleIrigAMDC_Mode
+FUNC 08052088 libChronosHC12.so::getHC12ModuleIrigAMDC_Mode
+FUNC 0805208c libChronosHC12.so::getHC12ModuleOscillatorDAC
+FUNC 08052090 libChronosHC12.so::setHC12ModuleE1T1_ResetHW
+FUNC 08052094 <EXTERNAL>::system
+FUNC 08052098 libChronosHC12.so::setHC12ModuleGpsTraim
+FUNC 0805209c <EXTERNAL>::scanf
+FUNC 080520a0 libChronosHC12.so::getHC12ModuleSystem_AlarmRelayOverride
+FUNC 080520a4 libChronosHC12.so::setHC12ModuleUnlockDriftWindow
+FUNC 080520a8 libChronosHC12.so::setHC12ModuleClkMangForcedSrc
+FUNC 080520ac libChronosHC12.so::getHC12ModuleOscillatorType
+FUNC 080520b0 libChronosHC12.so::setHC12ModuleX86Bias
+FUNC 080520b4 libChronosHC12.so::getHC12ModuleRecvOK
+FUNC 080520b8 libChronosHC12.so::setHC12ModuleIrigInputType
+FUNC 080520bc libChronosHC12.so::setHC12ModuleRecvStaticDynMode
+FUNC 080520c0 libChronosHC12.so::getHC12ModuleTAU
+FUNC 080520c4 libChronosHC12.so::getHC12ModuleCurrentPosition
+FUNC 080520c8 libChronosHC12.so::getHC12ModuleTestReadByte
+FUNC 080520cc libChronosHC12.so::setHC12ModuleEnableSelByList
+FUNC 080520d0 libChronosHC12.so::getHC12ModuleIrigInputType
+FUNC 080520d4 libChronosHC12.so::setHC12ModuleSystem_AlarmRelayOverride
+FUNC 080520d8 libChronosHC12.so::setHC12ModuleSaasm_EmergencyZeroize
+FUNC 080520dc libChronosHC12.so::getHC12ModuleClkMangForcedSrc
+FUNC 080520e0 <EXTERNAL>::strlen
+FUNC 080520e4 libChronosHC12.so::setHC12ModuleSimSaasm_Enable
+FUNC 080520e8 libChronosHC12.so::getHC12ModuleE1T1_FreqSelect
+FUNC 080520ec libChronosHC12.so::getHC12ModuleSaasm_RecvVersion_Hardware
+FUNC 080520f0 libChronosHC12.so::getHC12ModuleIrigOutputSettings
+FUNC 080520f4 libChronosHC12.so::getHC12ModuleDST_State
+FUNC 080520f8 libChronosHC12.so::setHC12ModuleLocalTimeZoneOffsetInMinutes
+FUNC 080520fc libChronosHC12.so::setHC12ModuleTestWriteByte
+FUNC 08052100 libChronosHC12.so::getHC12ModuleSRecv_FOM_and_DOP_Info
+FUNC 08052104 libChronosHC12.so::setHC12ModuleOscillatorDAC
+FUNC 08052108 libChronosHC12.so::setHC12ModuleE1T1_FreqSelect
+FUNC 0805210c <EXTERNAL>::__libc_start_main
+FUNC 08052110 libChronosHC12.so::getHC12ModuleOscillatorDescription
+FUNC 08052114 libChronosHC12.so::getHC12ModuleSaasm_AntiSpoofStatus
+FUNC 08052118 <EXTERNAL>::toupper
+FUNC 0805211c libChronosHC12.so::getHC12ModuleSystem_AlarmRelay
+FUNC 08052120 <EXTERNAL>::printf
+FUNC 08052124 libChronosHC12.so::setHC12ModuleSrcSelectList
+FUNC 08052128 libChronosHC12.so::getHC12ModuleLeapSecInfo
+FUNC 0805212c libChronosHC12.so::getHC12ModuleRecvSatList
+FUNC 08052130 libChronosHC12.so::getHC12ModuleUnlockDriftWindow
+FUNC 08052134 libChronosHC12.so::setHC12ModuleGPS_OverrideMode
+FUNC 08052138 libChronosHC12.so::getHC12ModuleCableDelay
+FUNC 0805213c libChronosHC12.so::commandHC12ModuleRecvReset
+FUNC 08052140 <EXTERNAL>::open
+FUNC 08052144 libChronosHC12.so::getHC12ModuleGPS_OverrideMode
+FUNC 08052148 libChronosHC12.so::getHC12ModuleEnable
+FUNC 0805214c libChronosHC12.so::setHC12ModuleDST_StartDate
+FUNC 08052150 <EXTERNAL>::exit
+FUNC 08052154 libChronosHC12.so::setHC12ModuleLeapSecInfo
+FUNC 08052158 libChronosHC12.so::setHC12ModuleDateTime
+FUNC 0805215c libChronosHC12.so::getHC12ModuleLFR_Stats
+FUNC 08052160 libChronosHC12.so::getHC12ModuleSaasm_RecvVersion_Software
+FUNC 08052164 libChronosHC12.so::setHC12ModuleIrigOutputType
+FUNC 08052168 libChronosHC12.so::getHC12ModuleDescString
+FUNC 0805216c libChronosHC12.so::generalGetHC12Data
+FUNC 08052170 libChronosHC12.so::getHC12ModuleSaasm_GpsTrackCode
+FUNC 08052174 libChronosHC12.so::getHC12ModuleRecvStaticDynMode
+FUNC 08052178 libChronosHC12.so::getHC12ModuleChannelLockFlags
+FUNC 0805217c libChronosHC12.so::getHC12ModuleClkMangCurrentSrc
+FUNC 08052180 <EXTERNAL>::sprintf
+FUNC 08052188 libChronosHC12.so::getHC12ModuleOscillatorTypeRbStatus
+FUNC 0805218c <EXTERNAL>::__gmon_start__
+FUNC 08052190 <EXTERNAL>::strcpy
+STR  08048114 /lib/ld-linux.so.2
+STR  08048b45 libChronosBasic.so
+STR  08048b58 _init
+STR  08048b5e _fini
+STR  08048b64 _Jv_RegisterClasses
+STR  08048b78 __gmon_start__
+STR  08048b87 libChronosHC12.so
+STR  08048b99 getHC12ModuleSimSaasm_Key_With_Duration
+STR  08048bc1 getHC12ModuleTest
+STR  08048bd3 getHC12ModuleGpsTraim
+STR  08048be9 setHC12ModuleE1T1_ClearRam
+STR  08048c04 setHC12ModuleDST_TimeType
+STR  08048c1e getHC12ModuleDST_Settings
+STR  08048c38 getHC12ModuleMaxNumInSelectList
+STR  08048c58 getHC12ModuleBatteryStatus
+STR  08048c73 getHC12ModuleSaasm_MissionDuration
+STR  08048c96 setHC12ModuleIrigOutputTimeType
+STR  08048cb6 getHC12SW_Version
+STR  08048cc8 getHC12ModuleLocalTimeZoneOffsetInMinutes
+STR  08048cf2 getHC12ModuleSrcSelectList
+STR  08048d0d setHC12ModuleSimSaasm_Key_With_Duration
+STR  08048d35 getHC12ModuleNumberOfSats
+STR  08048d4f getHC12ModuleSaasm_Recv_SerialNumber
+STR  08048d74 getHC12ModuleAntStatus
+STR  08048d8b setHC12ModuleSystem_AlarmRelay
+STR  08048daa getHC12Module24HrsDrift
+STR  08048dc2 setHC12ModuleDST_Hour
+STR  08048dd8 setHC12ModuleOscillatorType
+STR  08048df4 getHC12ModuleEnableSelByList
+STR  08048e11 setHC12ModuleEnable
+STR  08048e25 getHC12ModuleBias
+STR  08048e37 setHC12ModuleDST_EndDate
+STR  08048e50 getHC12ModuleSimSaasm_Enable
+STR  08048e6d setHC12ModuleCurrentPosition
+STR  08048e8a getHC12ModuleOscillatorMaxOscNumber
+STR  08048eae setHC12ModuleCableDelay
+STR  08048ec6 setHC12ModuleIrigAMDC_Mode
+STR  08048ee1 getHC12ModuleIrigAMDC_Mode
+STR  08048efc getHC12ModuleOscillatorDAC
+STR  08048f17 setHC12ModuleE1T1_ResetHW
+STR  08048f31 setHC12ModuleGpsTraim
+STR  08048f47 getHC12ModuleSystem_AlarmRelayOverride
+STR  08048f6e setHC12ModuleUnlockDriftWindow
+STR  08048f8d setHC12ModuleClkMangForcedSrc
+STR  08048fab getHC12ModuleOscillatorType
+STR  08048fc7 setHC12ModuleX86Bias
+STR  08048fdc getHC12ModuleRecvOK
+STR  08048ff0 setHC12ModuleIrigInputType
+STR  0804900b setHC12ModuleRecvStaticDynMode
+STR  0804902a getHC12ModuleTAU
+STR  0804903b getHC12ModuleCurrentPosition
+STR  08049058 getHC12ModuleTestReadByte
+STR  08049072 setHC12ModuleEnableSelByList
+STR  0804908f getHC12ModuleIrigInputType
+STR  080490aa setHC12ModuleSystem_AlarmRelayOverride
+STR  080490d1 setHC12ModuleSaasm_EmergencyZeroize
+STR  080490f5 getHC12ModuleClkMangForcedSrc
+STR  08049113 setHC12ModuleSimSaasm_Enable
+STR  08049130 getHC12ModuleE1T1_FreqSelect
+STR  0804914d getHC12ModuleSaasm_RecvVersion_Hardware
+STR  08049175 getHC12ModuleIrigOutputSettings
+STR  08049195 getHC12ModuleDST_State
+STR  080491ac setHC12ModuleLocalTimeZoneOffsetInMinutes
+STR  080491d6 setHC12ModuleTestWriteByte
+STR  080491f1 getHC12ModuleSRecv_FOM_and_DOP_Info
+STR  08049215 setHC12ModuleOscillatorDAC
+STR  08049230 setHC12ModuleE1T1_FreqSelect
+STR  0804924d getHC12ModuleOscillatorDescription
+STR  08049270 getHC12ModuleSaasm_AntiSpoofStatus
+STR  08049293 getHC12ModuleSystem_AlarmRelay
+STR  080492b2 setHC12ModuleSrcSelectList
+STR  080492cd getHC12ModuleLeapSecInfo
+STR  080492e6 getHC12ModuleRecvSatList
+STR  080492ff getHC12ModuleUnlockDriftWindow
+STR  0804931e setHC12ModuleGPS_OverrideMode
+STR  0804933c getHC12ModuleCableDelay
+STR  08049354 commandHC12ModuleRecvReset
+STR  0804936f getHC12ModuleGPS_OverrideMode
+STR  0804938d getHC12ModuleEnable
+STR  080493a1 setHC12ModuleDST_StartDate
+STR  080493bc setHC12ModuleLeapSecInfo
+STR  080493d5 setHC12ModuleDateTime
+STR  080493eb getHC12ModuleLFR_Stats
+STR  08049402 getHC12ModuleSaasm_RecvVersion_Software
+STR  0804942a setHC12ModuleIrigOutputType
+STR  08049446 getHC12ModuleDescString
+STR  0804945e generalGetHC12Data
+STR  08049471 getHC12ModuleSaasm_GpsTrackCode
+STR  08049491 getHC12ModuleRecvStaticDynMode
+STR  080494b0 getHC12ModuleChannelLockFlags
+STR  080494ce getHC12ModuleClkMangCurrentSrc
+STR  080494ed getHC12ModuleOscillatorTypeRbStatus
+STR  08049511 libc.so.6
+STR  0804951b _IO_stdin_used
+STR  0804952a strcpy
+STR  08049531 exit
+STR  08049536 sprintf
+STR  0804953e strlen
+STR  08049545 getchar
+STR  0804954d toupper
+STR  08049555 system
+STR  0804955c usleep
+STR  08049563 close
+STR  08049569 open
+STR  0804956e scanf
+STR  08049574 strcmp
+STR  0804957b __libc_start_main
+STR  0804958d _edata
+STR  08049594 __bss_start
+STR  080495a0 _end
+STR  080495a5 GLIBC_2.0
+STR  0804dd48  1. GPS Module              2. Saasm Module\n
+STR  0804dd78  4. NTP  Module             8. IRIG Module\n
+STR  0804dda4  9. WWVB Module            10. DCF77 Module\n
+STR  0804ddd4 11. JJY Module             16. 1PPS Module\n
+STR  0804de00 24. External 10 Mhz        25. E1T1 Module\n
+STR  0804de2c 34. FreqSteer Module\n
+STR  0804ded4  8. IRIG Reader            37. Irig Generator\n
+STR  0804df03 Enter New Irig Type:\n
+STR  0804df19   IRIG E 100Hz AM\n
+STR  0804df2c     E111 =   1, E112 =   2, E115 =   5, E116 =  6\n
+STR  0804df5f   IRIG E DCLS\n
+STR  0804df70     E001 =   9, E002 =  10, E005 =  13, E006 =  14\n
+STR  0804dfa4   IRIG E 1KHz AM\n
+STR  0804dfb8     E121 =  17, E122 =  18, E125 =  21, E126 =  22\n
+STR  0804dfec   IRIG B 1KHz AM\n
+STR  0804e000     B120 =  32, B121 =  33, B122 =  34, B123 =  35\n
+STR  0804e034     B124 =  36, B125 =  37, B126 =  38, B127 =  39\n
+STR  0804e068   IRIG B DCLS\n
+STR  0804e078     B000 =  40, B001 =  41, B002 =  42, B003 =  43\n
+STR  0804e0ac     B004 =  44, B005 =  45, B006 =  46, B007 =  47\n
+STR  0804e0e0   IRIG A 10KHz AM\n
+STR  0804e0f4     A130 =  48, A131 =  49, A132 =  50, A133 =  51\n
+STR  0804e128     A134 =  52, A135 =  53, A136 =  54, A137 =  55\n
+STR  0804e15c   IRIG A DCLS\n
+STR  0804e16c     A000 =  56, A001 =  57, A002 =  58, A003 =  59\n
+STR  0804e1a0     A004 =  60, A005 =  61, A006 =  62, A007 =  63\n
+STR  0804e1d4   IRIG G\n
+STR  0804e1e0     G145 (100KHz,BCD,Yrs,SBS)   =  69, G005 (DCLS)             =  77\n
+STR  0804e226   Misc. Codes\n
+STR  0804e238     TrueTime IrigB = 84  (DCLS) =  92. IRIGB1344 = 100  (DCLS) = 108\n
+STR  0804e280     NASA36 =         116 (DCLS) = 124. XR3 =       132  (DCLS) = 140\n
+STR  0804e2c6     2137 =           148\n
+STR  0804e2e0 Select Irig Type:?
+STR  0804e5b0  2. Saasm Module           32. System Module\n
+STR  0804e5e0 32. System Module          33. Calendar Module\n
+STR  0804e610 34. FreqSteer Module       35. Clock Manager Module\n
+STR  0804e648 37. Irig B Generator       38. Maual Leap Second Module\n
+STR  0804e720 /dev/fpga
+STR  0804e72a failed to open FPGA\n
+STR  0804e740   1. Read Mod ID Str.  2. Get Bias.\n
+STR  0804e768   3. Get Mod Enable.   4. Disable Module.  5. Enable Module.\n
+STR  0804e7a8   7. Get GPS pos.      8. Set GPS pos.     9. Get sat list.\n
+STR  0804e7e8  10. Get Ant Status.  11. Get a lock flag.12. Get the Tau.\n
+STR  0804e824  13. Get cable delay. 14. Set cable delay.\n
+STR  0804e850  15. Get DAC value.   16. Set DAC value.\n
+STR  0804e87c  17. Get Current Steering Src.     18. Get Forced Steering Src\n
+STR  0804e8bc  19. Set Forced Steering Src       20. Set UTC Time & Date\n
+STR  0804e8f8  23. Get Leap Second info.         24. Set Leap Second\n
+STR  0804e930  25. Get Local Time Zone Offset.   26. Set Local Time Zone Offset\n
+STR  0804e974  27. Set DST Start Date.           28. Set DST End Date.\n
+STR  0804e9b0  29. Set DST Start/End Hour.       30. Set DST Time Type.\n
+STR  0804e9ec  31. Get DST Set-up Info.          32. Get DST State\n
+STR  0804ea24  33. Get Recv Time(0)/Dyn(1) Mode  34. Set Recv Time/Dynamic Mode\n
+STR  0804ea68  35. Get the number of sats.       36. Get the Recv Status\n
+STR  0804eaa4  37. Get Running Osc Type.         38. Set Osc Type.\n
+STR  0804eada  39. Get Rb Lock flag.\n
+STR  0804eaf4  40. Get IrigB Reader Setting,     41. Setup the IrigB reader.\n
+STR  0804eb34  42. Set IrigB Output Type.        43. Set IribB Output Time Type\n
+STR  0804eb78  44. Get IrigB Output Setup.       45. Get HC11 Software Version\n
+STR  0804ebbc  46. Get TRAIM Mode.               47. Set TRAIM Mode\n
+STR  0804ebf4  48. Get UTC Time Corr Option      49. Set UTC Time Corr Option\n
+STR  0804ec38  50. Get Enable for Src Steer List 51. Set Enable for Src Steer List\n
+STR  0804ec80  52. Get Source Steer List         53. Set Source Steer List\n
+STR  0804ecc0  54. Get Max Number of Sources for List.\n
+STR  0804ecec  55. Set New NTP bias Value.       56. Reset NTP Steering.\n
+STR  0804ed28  57. Get New Max Drift for Unlock. 58. Set New Max Drift for Unlock.\n
+STR  0804ed70  59. Get a byte from the E1T1 Ram  60. Write a byte from the E1T1 Ram.\n
+STR  0804edb8  61. Get E1T1 Freq Selection.      62. E1T1 Freq Select.\n
+STR  0804edf4  63. E1T1 Hardware Reset.          64. E1T1 Clear Ram.\n
+STR  0804ee2c  65. Get IRIG AM/DC mode.          66. Set IRIG AM/DC mode.\n
+STR  0804ee69  67. Get LFR Statistics.\n
+STR  0804ee84  68. Get Alarm Relay State.        69. Set Alarm Relay State.\n
+STR  0804eec4  70. Get AlarmRelay Override State 71. Set Alarm Relay Override State.\n
+STR  0804ef0c  72. Get Saasm AntiSpoof Status    73. Get Saasm Track Code\n
+STR  0804ef4c  74. Get Battey Status             75. Get Saasm Mission Duration\n
+STR  0804ef90  76. Get Saasm SW Version          77. Get Saasm HW Version\n
+STR  0804efd0  78. Get Saasm Serial Number       79. Get Saasm Key Status\n
+STR  0804f010  80. Get TFOM                      81. Emergency Zeroize\n
+STR  0804f04c  82. Enable/Disable Saasm Sim mode 83. Get Saasm Sim mode\n
+STR  0804f088  84. Active Sim Saasm Key          85. Get Sim Saasm Key State and Duration\n
+STR  0804f0d8   0. Exit the Program........................\n
+STR  0804f107      Select Option: 
+STR  0804f11f Error Code %d for :
+STR  0804f137 Invalid Module\n
+STR  0804f14b Module Enable Flag = %s\n
+STR  0804f164 Bad Module Selection\n
+STR  0804f17e Clear Module Enable Flag\n
+STR  0804f19b Set Module Enable Flag\n
+STR  0804f1b4 Error Code %d for getting the 24 hour drift
+STR  0804f1e0 24 Hour Drift: %e\n
+STR  0804f1f3 Enter Latitude\n
+STR  0804f204    Direction (1 = North, -1 = South):
+STR  0804f22c    Degrees:
+STR  0804f238    Minutes:
+STR  0804f244    Seconds:
+STR  0804f250    MilliSeconds:
+STR  0804f261 Enter Longitude\n
+STR  0804f274    Direction (1 = East, -1 = West):
+STR  0804f298 Enter Altitude:
+STR  0804f2ac  %d %d %d %d %d   %d %d %d %d %d   %ld\n
+STR  0804f2d8 %ld in nanoseconds\n
+STR  0804f2ec enter cable delay in nanoseconds:
+STR  0804f30e cable delay = %ld\n
+STR  0804f321 enter Dac Value :
+STR  0804f33a enter Forced Source :
+STR  0804f350 enter Month (1-12 or -1 to keep original month:
+STR  0804f380 enter day of month (1-31 or -1 to keep original day:
+STR  0804f3b8 enter year (1-31 or -1 to keep original year:
+STR  0804f3e8 enter hour (0-23 or -1 to keep original hour:
+STR  0804f418 enter minute (0-59 or -1 to keep original minute:
+STR  0804f44c enter second (0-59 or -1 to keep original second:
+STR  0804f480 Error Code %d for get leap second info
+STR  0804f4a7 Leap Sec = %d, Pending = %d\n
+STR  0804f4c4 enter New Leap Second Offset (should be negative and always above -100) :
+STR  0804f510 Error Code %d for setting leap second info
+STR  0804f53b Leap Sec Setting OK\n
+STR  0804f550 Error Code %d for get Local Time Zone Offset
+STR  0804f580 Local Time Zone (in Minutes) = %d\n
+STR  0804f5a4 enter Local Time Zone Offset (in Minutes) :
+STR  0804f5d0 Error Code %d for setting the Local Time Zone Offset
+STR  0804f605 enter DST Start Month:
+STR  0804f61c Are you setting the Week-of-month(0) or day-of-month(1):
+STR  0804f655 Enter which week of month\n
+STR  0804f670    0 = last week of the month\n
+STR  0804f690    1 = first week of the month\n
+STR  0804f6b0    2 = second week of the month\n
+STR  0804f6d4    3 = third week of the month\n
+STR  0804f6f4    4 = fourth week of the month\n
+STR  0804f715   please select:
+STR  0804f72c Enter the day of week (Sunday = 0, Monday = 1, Saturday = 6):
+STR  0804f76a Enter DST day of month:
+STR  0804f784 Error Code %d for setting the Start time for DST
+STR  0804f7b5 enter DST End Month:
+STR  0804f7cc Error Code %d for setting the End Date for DST
+STR  0804f7fc Enter the minute of the DST event:
+STR  0804f820 Error Code %d for setting the DST Minute for DST
+STR  0804f854 Enter DST time type (0 = UTC, 1 = Standard, 2 = Local, 3 -= GPS):
+STR  0804f898 Error Code %d for setting the Time Type for DST
+STR  0804f8c8 Error Code %d for getting the DST Boundary Data\n
+STR  0804f8fc DST Start  Month %d  Day of Month %d\n
+STR  0804f924 DST Start  Month %d  Week Number %d  Day of Week %d\n
+STR  0804f95c DST End  Month %d  Day of Month %d\n
+STR  0804f980 DST End  Month %d  Week Number %d  Day of Week %d\n
+STR  0804f9b4   Minute of DST %d,  DST Time Type %d\n
+STR  0804f9dc Error Code %d for getting the DST State\n
+STR  0804fa05 DST State: %d\n
+STR  0804fa14 Error Code %d for getting the Receiver's Static/Dynamic Mode\n
+STR  0804fa52 Time(0)/Dynamic(1): %d\n
+STR  0804fa6c Enter Recv Mode [Continuous = 1, Standy = 2, Time Only = 3]:
+STR  0804faac Enter Recv Mode [time = 0, dynamic =1]:
+STR  0804fad4 Result: <%s>\n
+STR  0804fae4 Error Code %d for getting the Receiver's Status\n
+STR  0804fb15 Result: <%d>\n
+STR  0804fb24 Error Code %d for getting the Osc Type\n
+STR  0804fb4c Error Code %d for getting the Osc Desrc\n
+STR  0804fb78 Error Code %d for getting the Osc Max\n
+STR  0804fb9f Osc Num: %d/%d <%s>\n
+STR  0804fbb4 Enter Oscillator Type [TCXO = 0, OCXO = 1, RB = 2]:
+STR  0804fbe8 Error Code %d for setting the Osc Type\n
+STR  0804fc10 Error Code %d for getting the Rb Status\n
+STR  0804fc39 Rb Status <%s>\n
+STR  0804fc4c Error Code %d for getting the IrigB Reader Setting\n
+STR  0804fc80 Irig Type (Standard = 0; TrueTime = 1, 1344 = 2) : %d Desired %d\n
+STR  0804fcc4 Error Code %d for setting the IrigB State\n
+STR  0804fcf0 Not a valid Irig/TimeCode type\n
+STR  0804fd10 Error Code %d for setting the IrigB Type\n
+STR  0804fd3c Enter New Irig Time Type (UTC = 0; Standard = 1, Local = 2, GPS = 3) :
+STR  0804fd84 Error Code %d for setting the IrigB Output Time Type\n
+STR  0804fdbc Error Code %d for getting the IrigB Type and Time Type\n
+STR  0804fdf4 Irig Type: %d, Time Type %d\n
+STR  0804fe14 Error Code %d for getting the Test String\n
+STR  0804fe3f Version: <%s>\n
+STR  0804fe4e TRAIM: <%s>\n
+STR  0804fe5b enter Traim ON/OFF :
+STR  0804fe73  Enable = %d<%s>\n
+STR  0804fe88 enter UTC Time Correction Enable ON/OFF :
+STR  0804feb2 stopsupvise ntp
+STR  0804fec2 /etc/init.d/ntp stop
+STR  0804fed7 /etc/init.d/ntp start
+STR  0804fef0 ln -s /var/service.d/ntp /var/service/ntp
+STR  0804ff1a Error Code %d\n
+STR  0804ff29  Enable = <%s>\n
+STR  0804ff3c enter Steer By User entered Source Prioriy List Enable ON/OFF :
+STR  0804ff7c Bad ON/OFF Selection\n
+STR  0804ff92 <%s>\n
+STR  0804ff98  Load the highest priority timing source\n
+STR  0804ffc4   Is this source enabled (0 = no, 1= yes:
+STR  0804ffee ,D%d,D%d
+STR  0804fff8  Load the next highest priority timing source\n
+STR  08050027 D%d%s
+STR  08050030 enter NTP Lock Flag (0 = unlock, 1= lock:
+STR  0805005a enter NTP bias:
+STR  08050070 enter Leap Second State (0 = normal, 1 = pending add, 2 = pending sub):
+STR  080500b8 Error in entering leap second pending state.  Setting it to none (0)\n
+STR  080500ff %lu in nanoseconds\n
+STR  08050117 enter E1T1 Address in Hex:
+STR  08050138 enter Hexadecimal E1T1 Data in Hex:
+STR  0805015c E1T1 Freq  and format Select:
+STR  0805017a Enter a 1 for DC, 0 for AM:
+STR  0805019c Relay mode (1 = on, 0 = off): 
+STR  080501bc Enter Relay mode (1 = on, 0 = off):
+STR  080501e0 Relay mode (1 = on, 0 = off, -1 = release relay): 
+STR  08050214 Enter Relay Override mode (1 = on, 0 = off, -1 = release relay):
+STR  08050258 %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld\n
+STR  08050291 Battey Volt = %f  Good = %d\n
+STR  080502ae Mission Duration = %d\n
+STR  080502c5 Key No Data
+STR  080502d1 Key Status Not Keyed
+STR  080502e6 Key Status No Key
+STR  080502f8 Key Status Key Valid
+STR  0805030d Key Status Key Incorect
+STR  08050325 Key Status Wait SV Data
+STR  0805033d Key Status CV Zero Success
+STR  08050358 Key Status CV Zero Fail
+STR  08050370 Key Status Key Loaded
+STR  08050388 FOM %d, TFOM &d, TDOP &d, HDOP &d, VDOP &d, navDataValid &d
+STR  080503c4   Is SAASM Simulation Mode enabled (0 = no, 1= yes):
+STR  080503f9 SAASM Simulation Mode is %d
+STR  08050418    Enter Key duration in minutes (-1 for GUV Key): 
+STR  0805044c Result: OK\n
+STR  08050458 Entry Command String:
+STR  0805046e \n\nexiting......\n\n
+STR  .comment::00000000 
+STR  .comment::00000001 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000041 
+STR  .comment::00000042 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000082 
+STR  .comment::00000083 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::000000c3 
+STR  .comment::000000c4 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000104 
+STR  .comment::00000105 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .comment::00000145 
+STR  .comment::00000146 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-15)
+STR  .comment::00000186 
+STR  .comment::00000187 GCC: (GNU) 3.4.3 (MontaVista 3.4.3-25.0.151.0802310 2008-10-14)
+STR  .shstrtab::00000001 .shstrtab
+STR  .shstrtab::0000000b .interp
+STR  .shstrtab::00000013 .note.ABI-tag
+STR  .shstrtab::00000021 .hash
+STR  .shstrtab::00000027 .dynsym
+STR  .shstrtab::0000002f .dynstr
+STR  .shstrtab::00000037 .gnu.version
+STR  .shstrtab::00000044 .gnu.version_r
+STR  .shstrtab::00000053 .rel.dyn
+STR  .shstrtab::0000005c .rel.plt
+STR  .shstrtab::00000065 .init
+STR  .shstrtab::0000006b .text
+STR  .shstrtab::00000071 .fini
+STR  .shstrtab::00000077 .rodata
+STR  .shstrtab::0000007f .eh_frame
+STR  .shstrtab::00000089 .ctors
+STR  .shstrtab::00000090 .dtors
+STR  .shstrtab::00000097 .jcr
+STR  .shstrtab::0000009c .dynamic
+STR  .shstrtab::000000a5 .got
+STR  .shstrtab::000000aa .got.plt
+STR  .shstrtab::000000b3 .data
+STR  .shstrtab::000000b9 .bss
+STR  .shstrtab::000000be .comment

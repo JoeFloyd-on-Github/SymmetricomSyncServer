@@ -374,6 +374,7 @@ class System:
     def program(self, a, hi, lo):
         ba = self.banked(a)
         self.flash_writes.append((ba, hi, lo))
+        self.cpu.cache.pop(ba, None)
         for i, v in ((0, hi), (1, lo)):
             self.img[ba + i] = self.img.get(ba + i, 0xFF) & v
 
@@ -381,10 +382,26 @@ class System:
         ba = self.banked(a) & ~0x1FF
         for i in range(0x200):
             self.img.pop(ba + i, None)
+            self.cpu.cache.pop(ba + i, None)
         self.flash_writes.append((ba, "erase", 0x200))
 
     def erase_all(self):
-        self.flash_writes.append(("mass-erase",))
+        """Mass erase of the flash block selected by FCNFG BKSEL (bits 1:0).
+        MC9S12DG256: block 0 = pages 3C-3F, 1 = 38-3B, 2 = 34-37, 3 = 30-33.
+        Pages 3E/3F are stored at their fixed CPU addresses (0x4000/0xC000)."""
+        blk = self.regs[0x103] & 3
+        pages = range(0x3C - 4 * blk, 0x40 - 4 * blk)
+        for p in pages:
+            if p == 0x3E:
+                lo, hi = 0x4000, 0x8000
+            elif p == 0x3F:
+                lo, hi = 0xC000, 0x10000
+            else:
+                lo, hi = (p << 16) | 0x8000, (p << 16) | 0xC000
+            for k in [k for k in self.img if lo <= k < hi]:
+                del self.img[k]
+        self.flash_writes.append(("mass-erase", blk))
+        self.cpu.cache.clear()
 
     # ---- address mapping ----------------------------------------------
     def banked(self, a):
@@ -438,6 +455,12 @@ class System:
             return
         if self.in_ram(a):
             self.ram[a & 0x3FFF] = v
+            rc = self.cpu.ram_cached if self.cpu else None
+            if rc:
+                for k in range(a - 5, a + 1):      # an instruction is at most 6 bytes
+                    if k in rc:
+                        rc.discard(k)
+                        self.cpu.cache.pop(k, None)
             if a in self.watch:
                 self.watch[a](a, v)
             return

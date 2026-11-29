@@ -1,0 +1,199 @@
+# 10. Reproducing everything, step by step
+
+Run from the repository root. Times are wall-clock on a 12-core x86-64
+PC. Ghidra steps need `GHIDRA` set (chapter 1).
+
+## 0. Setup
+
+```bash
+pip3 install --user capstone==5.0.7
+```
+
+```bash
+export GHIDRA=~/Downloads/ghidra_12.2
+```
+
+## 1. Check the firmware file (seconds)
+
+```bash
+md5sum firmware/s350/var/hc12/ChronosHc12.sx
+```
+
+Expected: `aa4c3e72150f7acbc909ecc18a8de7fc`.
+
+```bash
+python3 tools/srec.py firmware/s350/var/hc12/ChronosHc12.sx
+```
+
+This prints the S0 header, the entry 0x435D, and the 8 regions.
+
+## 2. Static disassembly (about 10 s)
+
+```bash
+python3 tools/hc12dis.py firmware/s350/var/hc12/ChronosHc12.sx --listing ghidra/export/hc12-listing.txt
+```
+
+Expected: 13,698 instructions, 418 function entries. Prints the I/O
+registers touched and the unresolved indirect jumps.
+
+## 3. Ghidra: Linux binaries (about 5 min)
+
+```bash
+F=firmware/s350; $GHIDRA/support/analyzeHeadless ghidra/projects S350_Linux -import $F/usr/lib/libChronosHC12.so $F/usr/lib/libChronosBasic.so $F/usr/lib/libChronosState.so $F/usr/lib/libChronosUtils.so $F/usr/bin/TimeToHC12d $F/usr/bin/insstated $F/usr/bin/hc12init $F/usr/bin/hc12inits $F/usr/bin/hc12ver $F/usr/bin/hc12mlreader $F/usr/bin/hc12dst $F/usr/bin/hc12tzone $F/home/X86HC12Comm $F/home/manualLeapTest $F/sbin/hc12downld -overwrite -scriptPath ghidra/scripts -postScript ExportDecompiled.java ghidra/export > ghidra/export/linux-headless.log 2>&1
+```
+
+Outputs `ghidra/export/<binary>.c` and `<binary>.symbols.txt`.
+
+Rebuild the list of setter commands that sweeps must skip:
+
+```bash
+python3 - <<'EOF'
+import re, json
+txt = open('ghidra/export/libChronosHC12.so.c').read()
+setters = {}
+for f in re.split(r'^// ---- ', txt, flags=re.M)[1:]:
+    name = f.split(' @', 1)[0]
+    if re.match(r'(set|command|clear|reset|write|start|stop|apply|save|burn|upgrade)', name, re.I):
+        for m in re.finditer(r'generalGetHC12Data\(\w+,(\w+),(\w+)', f):
+            setters.setdefault(str(int(m.group(2), 0)), []).append(name)
+json.dump(setters, open('emulator/host_setters.json', 'w'), indent=1)
+EOF
+```
+
+## 4. Ghidra: first decode cross-check on the raw S-record (about 2 min)
+
+```bash
+$GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12_srec -import firmware/s350/var/hc12/ChronosHc12.sx -loader MotorolaHexLoader -processor HCS-12:BE:24:default -noanalysis -overwrite -scriptPath ghidra/scripts -postScript CompareDisasm.java ghidra/export/hc12-listing.txt ghidra/export/hc12-ghidra-pseudo.txt > ghidra/export/hc12-headless.log 2>&1
+```
+
+```bash
+python3 tools/ghidra_crosscheck.py ghidra/export/hc12-listing.txt ghidra/export/hc12-ghidra-pseudo.txt
+```
+
+Expected: 13,697 compared, 0 mnemonic mismatches. The 60 length
+mismatches are all `CPS #imm`, a Ghidra quirk on banked addresses
+(chapter 9).
+
+## 5. Emulator smoke tests (about 30 s each)
+
+```bash
+python3 emulator/run.py --seconds 3
+```
+
+Expected: "Timing Module Startup" on SCI1, and the init commands on
+SCI0. With no receiver attached nothing answers, so the order is
+`@@Cf`, `@@Gf 000a`, `@@Ge 01`, `@@Aw 01`, `@@Bp 00`, `@@Gd 03`. With a
+replying receiver (scenario runs) it is
+`@@Cf @@Gf 000a @@Aw 01 @@Bp 00 @@Ge 01 @@Gd 03`, as on the real S200.
+
+```bash
+python3 emulator/scenario.py --mode zero --seconds 8 --quiet-ha --query 1,50 --query-every 3
+```
+
+Expected: HC12 `yr-1900=-1900` and `tflags=0`. The query at 2 s comes
+before the first `@@Ha` and reads a blank `01/00/1900`; the query at
+5 s reads `00/00/0000`.
+
+## 6. Coverage run: emulation vs static (about 6 min)
+
+```bash
+python3 tools/emu_coverage.py --seconds 30
+```
+
+Writes:
+- `analysis/emulation-runs/coverage.md`;
+- `ghidra/export/hc12-executed.txt`;
+- `ghidra/export/hc12-dynamic-functions.txt`.
+
+## 7. Ghidra: HC12 decompilation (about 3 min)
+
+```bash
+python3 tools/hc12_linear.py firmware/s350/var/hc12/ChronosHc12.sx ghidra/export/ChronosHc12.linear.bin ghidra/export/hc12-functions.txt
+```
+
+```bash
+sort -u ghidra/export/hc12-functions.txt ghidra/export/hc12-dynamic-functions.txt > ghidra/export/hc12-all-functions.txt
+```
+
+```bash
+$GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12 -import ghidra/export/ChronosHc12.linear.bin -loader BinaryLoader -loader-baseAddr 0 -processor HCS-12:BE:24:default -noanalysis -overwrite -scriptPath ghidra/scripts -postScript SetupHC12.java ghidra/export/hc12-all-functions.txt ghidra/hc12-labels.txt -postScript ExportDecompiled.java ghidra/export -postScript CompareDisasm.java ghidra/export/hc12-executed.txt ghidra/export/hc12-executed-ghidra.txt > ghidra/export/hc12-linear-headless.log 2>&1
+```
+
+```bash
+python3 tools/ghidra_crosscheck.py ghidra/export/hc12-executed.txt ghidra/export/hc12-executed-ghidra.txt
+```
+
+Outputs `ghidra/export/ChronosHc12.linear.bin.c` (decompiled C) and the
+cross-check of every executed instruction against Ghidra (chapter 9).
+
+Expected:
+- "functions created/named: 567";
+- 596 functions decompiled, 1 failure (`f_329135`);
+- cross-check: 10,918 compared, 0 mnemonic mismatches, 32 length
+  mismatches, all `CPS`.
+
+## 8. Date-mode experiments (about 25 min, four runs in parallel)
+
+```bash
+for m in valid rollover; do python3 emulator/experiment.py $m 300 /tmp/$m.json & done
+python3 emulator/experiment.py zero 300 /tmp/zero.json &
+python3 emulator/experiment.py zero 300 /tmp/zero-utcvalid.json --co valid --gj valid &
+wait
+python3 emulator/compare.py /tmp/valid.json /tmp/rollover.json /tmp/zero.json /tmp/zero-utcvalid.json
+```
+
+Expected output: as in `analysis/emulation-runs/2026-11-28-date-modes-300s.txt`.
+
+## 9. Build and verify the patch (seconds)
+
+```bash
+for h in bp gd both; do python3 tools/gb_patch.py firmware/s350/var/hc12/ChronosHc12.sx firmware/patched/ChronosHc12-gb-$h.sx --hook $h; done
+```
+
+```bash
+md5sum firmware/patched/*.sx
+```
+
+Expected:
+
+| Image | MD5 |
+|---|---|
+| bp | `5b857e5bd227c9a3d4b18c78ddc7fc9c` |
+| gd | `14ca4c9fb7c439f3df41e38924a12d05` |
+| both | `48737aab6ba086e8145b0cfb4b00f7ce` |
+
+## 10. Patch test suite (about 25 min)
+
+```bash
+python3 emulator/tests/gb_patch_tests.py --out analysis/emulation-runs/gb-patch-tests.md
+```
+
+Expected: "ALL PASS", with B4/gd and B5/gd reported as the expected
+limitation of the `gd` hook.
+
+## 11. Flash the patched image through the emulated bootloader (about 20 min)
+
+```bash
+python3 emulator/tests/download_test.py firmware/patched/ChronosHc12-gb-bp.sx --receiver gt8036 --seconds 15
+```
+
+Expected: every step PASS, 2,365 S-records, then Linux reads GPS date
+11/29/2026.
+
+## 12. Ghidra view of the patch (about 2 min)
+
+```bash
+python3 tools/hc12_linear.py firmware/patched/ChronosHc12-gb-bp.sx ghidra/export/ChronosHc12-gb-bp.linear.bin ghidra/export/hc12-gb-bp-functions.txt
+```
+
+```bash
+printf 'fa600 006600\n' >> ghidra/export/hc12-gb-bp-functions.txt; printf 'fa600 gb_patch_append_and_queue patch routine\ncfe40 gps_send_bp_hooked hook site 33:BE40\n' > ghidra/export/hc12-gb-bp-labels.txt
+```
+
+```bash
+$GHIDRA/support/analyzeHeadless ghidra/projects S350_HC12_gb -import ghidra/export/ChronosHc12-gb-bp.linear.bin -loader BinaryLoader -loader-baseAddr 0 -processor HCS-12:BE:24:default -noanalysis -overwrite -scriptPath ghidra/scripts -postScript SetupHC12.java ghidra/export/hc12-gb-bp-functions.txt ghidra/export/hc12-gb-bp-labels.txt -postScript ExportDecompiled.java ghidra/export/gb-bp > ghidra/export/hc12-gb-bp-headless.log 2>&1
+```
+
+Output: `ghidra/export/gb-bp/ChronosHc12-gb-bp.linear.bin.c`. Its
+`gb_patch_append_and_queue` function is the patch routine as Ghidra
+decompiles it (chapter 9, 9.3).

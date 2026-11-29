@@ -41,6 +41,9 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 - **Read-only by default.** No config changes, restarts, flash writes,
   firmware loads or receiver commands that change state unless the user
   explicitly asks for that specific action.
+- **Patched HC12 images** (`firmware/patched/`) are for the emulator and
+  bench only. Flashing one (`hc12burn`/`hc12downld`) is a state-changing
+  action that needs the owner's explicit approval for that specific step.
 - **Dangerous tools on the device:** `/home/X86HC12Comm` (interactive, has
   set-leap, set-UTC and override options), `/home/manualLeapTest` (sets
   manual leap params), `/home/hc12burn` (reflashes the HC12 and reboots),
@@ -63,7 +66,9 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 | `analysis/` | Root-cause analysis, hypotheses, timelines |
 | `bench/` | Bench tests of the removed receivers (procedure, captures, results) |
 | `firmware/` | Files recovered from the S350 (HC12 image, host tools, libs), with provenance README and MD5 manifest |
-| `emulator/` | HC12 emulator (CPU12 core, MC9S12 peripherals, M12 receiver simulator, scenarios) |
+| `emulator/` | HC12 emulator (CPU12 core, MC9S12 peripherals, M12 receiver/FPGA/host simulators, experiments, `tests/`) |
+| `docs/hc12-re/` | Full reproducible documentation of the HC12 reverse engineering, emulator, Ghidra work and `@@Gb` patch |
+| `firmware/patched/` | Patched HC12 images built by `tools/gb_patch.py` (gitignored; **never flash without the owner's explicit go-ahead**) |
 | `ghidra/scripts/` | Ghidra headless scripts (`projects/` and `export/` are local, gitignored) |
 | `tools/` | Host-side analysis tools (`srec.py`, `hc12dis.py`) |
 | `docs/sources.md` | Index of every external source and whether it was read |
