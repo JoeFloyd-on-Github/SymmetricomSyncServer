@@ -14,6 +14,35 @@ this repo grants a licence to them. The repo's own notes and scripts are
 separate from these files. If you are a rights holder and want them removed,
 open an issue on the repo.
 
+## Legal basis
+This is the project's position, not legal advice.
+- **Purpose.** The files are kept unmodified and used only to document how
+  the device works, its HC12 software API and interoperability with
+  replacement GPS receivers, and to support maintenance and repair of a
+  discontinued product affected by the GPS week-number rollover. Nothing
+  here is sold or offered as a substitute product.
+- **Source.** The owner reports that these files ship in the S350's own
+  publicly distributed firmware. *Not yet cited: the release or package
+  name still needs to be recorded here.*
+- **No circumvention (17 U.S.C. §1201).** No technical protection measure
+  was bypassed. The files were read through the device's normal shell
+  access. The HC12 image is a plain Motorola S-record, and the HCS12 is not
+  code-protected. If §1201 did apply, §1201(f) (reverse engineering for
+  interoperability) and the Copyright Office's exemption for diagnosis,
+  maintenance and repair of software-enabled devices (37 C.F.R. §201.40)
+  would be relevant.
+- **Fair use (17 U.S.C. §107).** Courts have held that copying and
+  disassembling a program for a legitimate purpose, such as interoperability,
+  is fair use when that is the only way to reach its unprotected functional
+  elements: *Sega Enterprises v. Accolade*, 977 F.2d 1510 (9th Cir. 1992);
+  *Sony Computer Entertainment v. Connectix*, 203 F.3d 596 (9th Cir. 2000).
+  The use here is non-commercial and is research and documentation. The
+  product is discontinued, and the files are already publicly distributed,
+  so publishing them has little effect on any market for them.
+- **Removal.** If a rights holder objects, open an issue and the files will
+  be removed. The analysis and the MD5 manifest will stay, so readers can
+  check copies they get from the official firmware.
+
 **Do not flash or run these on a device unless you know exactly what you
 are doing.** Several are service tools that change device state:
 `hc12burn`/`hc12downld` reflash the HC12, and `manualLeapTest` and
