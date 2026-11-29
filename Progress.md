@@ -161,6 +161,29 @@ still unexplained (H-L1/H-L4).
 - Found and worked around a Capstone CPU12 bug (indirect `CALL`
   decoded one byte too long).
 
+### 2026-11-28: Session 1 (continued), tracing the bad date
+- Notes: `analysis/hc12-bad-date-trace.md`. Raw comparison:
+  `analysis/emulation-runs/2026-11-28-date-modes-300s.txt`.
+- The `@@Ha` handler range-checks the date (year ≥ 2002, month ≤ 11, …).
+  - The GT-8036's zeroed date is rejected: GPS time is never accepted, and
+    Linux sees GPS date `00/00/0000`.
+  - A 1024-week-early date (2007) passes and is accepted as valid.
+- The leap path is decoded:
+  - `@@Co` → 8-bit WN_LSF computation (34:8616) → offset and pending →
+    `33,32` LeapSecInfo to Linux;
+  - with zeroed `@@Co`/`@@Gj` the HC12 holds dtls 0 / dtlsf 0 / event date
+    0, with no plausibility check.
+- Host link decoded: SBus ASCII packets via the FPGA dual-port mailbox
+  (SPI, address 0x400, timer ch2 doorbell, port P7 reply strobe). Module
+  map: 1 GPS, 33 Calendar, 35 Clock Manager, and the rest.
+- Emulator fixes: a second Capstone bug (F0–FB decoded as accumulator A)
+  and PC-relative accumulator indexing. Every reachable instruction now
+  matches Ghidra's decode. Runs are about 2x faster (batched peripheral
+  servicing).
+- Open: the GPS reference is "Disabled" without Linux's boot
+  configuration (`hc12init`), so the published leap info and lock path
+  aren't exercised yet. The spurious leap alarm is not reproduced yet.
+
 ## Lessons for on-device sessions
 - The bash shell is uid 504 (admin), not root. Outbound TCP from the S350
   is blocked (netcat test 2026-11-28; filter table loaded). Copy files off
@@ -202,14 +225,14 @@ still unexplained (H-L1/H-L4).
   Guide.
 
 ## Next steps
-1. Emulator: model the FPGA on SPI0 and find the host (SBus) link; add a
-   host simulator using the `libChronosHC12.so` command strings.
-2. Emulator: follow the bad date (who reads `$1E8F-$1E93`, `@@Co`/`@@Gj`
-   handling, lock qualification, leap scheduling) over minutes of
-   simulated time; speed up the core if needed.
-3. Patch experiment in the emulator: add a `@@Gb` emitter (after `@@Cf` and
-   after `@@Gd`), verify the frame, then bench-test on the GT-8036. Also
-   reverse `hc12downld` and plan BDM recovery before any reflash.
+1. Emulator: replay `hc12init`'s boot configuration (enable GPS, set
+   reference priority), then rerun the date modes and watch the Calendar
+   date, leap info (`33,32`), lock flags and alarms.
+2. Leap experiments: ΔtLS ≠ ΔtLSF, WN_LSF aliasing, and a wrong HC12
+   "now"; find what publishes a spurious insertion/deletion.
+3. FPGA TIC/phase model for lock qualification; then the `@@Gb` patch
+   experiment (after `@@Cf` and after `@@Gd`), and bench-test on the
+   GT-8036 before any reflash.
 4. Bench-test the spare GT-8036: zeroed date, then `sethint` after `@@Cf`
    and after `@@Gd`.
 5. Owner: the exact error text and the approximate failure date with the

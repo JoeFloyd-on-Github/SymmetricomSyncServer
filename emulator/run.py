@@ -75,29 +75,41 @@ def build(bus_hz=4_915_200, verbose_io=False):
 
 def default_signals(s, pps=True):
     """External timing inputs seen by the ECT (hypothesis, see analysis/hc12-emulation.md):
-    IC0 = 1 kHz tick, IC1 / IC2 = 1PPS edges."""
+    IC0 = 1 kHz tick, IC1 = receiver 1PPS. (IC2 is the FPGA host-mailbox doorbell.)"""
     s.every(0.001, lambda: s.timer.capture(0), "IC0 1kHz")
     if pps:
         s.every(1.0, lambda: s.timer.capture(1), "IC1 1PPS", phase=0.5)
-        s.every(1.0, lambda: s.timer.capture(2), "IC2 1PPS", phase=0.5)
 
 
-def run(s, cpu, max_cycles, hooks=None, stop=None):
-    """Main loop: step, peripherals, interrupts. hooks: {banked_pc: fn(cpu)}."""
+def run(s, cpu, max_cycles, hooks=None, stop=None, batch=16):
+    """Main loop: step, peripherals, interrupts. hooks: {banked_pc: fn(cpu)}.
+
+    Peripherals and interrupts are serviced every `batch` instructions (a
+    few microseconds of simulated time); that is plenty for this firmware
+    and much faster than checking after every instruction.
+    """
     hooks = hooks or {}
+    step = cpu.step
+    tick = s.tick
     while cpu.cycles < max_cycles:
         if stop and stop():
             break
         if cpu.halted:
-            cpu.cycles += 10
-        else:
-            if hooks:
-                bpc = s.banked(cpu.pc)
-                h = hooks.get(bpc)
+            cpu.cycles += 10 * batch
+        elif hooks:
+            for _ in range(batch):
+                h = hooks.get(s.banked(cpu.pc))
                 if h:
                     h(cpu)
-            cpu.step()
-        s.tick()
+                step()
+                if cpu.halted:
+                    break
+        else:
+            for _ in range(batch):
+                step()
+                if cpu.halted:
+                    break
+        tick()
         if not (cpu.ccr & I):
             v = s.pending_vector()
             if v is not None:

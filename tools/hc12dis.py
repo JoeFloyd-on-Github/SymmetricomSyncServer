@@ -17,6 +17,8 @@ import capstone as cs
 sys.path.insert(0, os.path.dirname(__file__))
 import srec  # noqa: E402
 
+FX_B_FIX = {0xF0: "subb", 0xF1: "cmpb", 0xF2: "sbcb", 0xF4: "andb", 0xF5: "bitb",
+            0xF6: "ldab", 0xF8: "eorb", 0xF9: "adcb", 0xFA: "orab", 0xFB: "addb"}
 MD = cs.Cs(cs.CS_ARCH_M680X, cs.CS_MODE_M680X_CPU12)
 MD.detail = True
 M = cs.m680x
@@ -51,6 +53,9 @@ class Image:
             # a bogus page byte; the real instruction is one byte shorter.
             if code[0] == 0x4B and code[1] in (0xE3, 0xEB, 0xF3, 0xFB, 0xE7, 0xEF, 0xF7, 0xFF):
                 return _Fixed(ins, ins.size - 1, ins.op_str.rsplit(";", 1)[0])
+            # Capstone decodes F0-FB (acc B, extended) as the acc-A opcodes
+            if code[0] in FX_B_FIX:
+                return _Fixed(ins, ins.size, ins.op_str, FX_B_FIX[code[0]])
             return ins
         return None
 
@@ -58,8 +63,9 @@ class Image:
 class _Fixed:
     """Capstone instruction with corrected size/operand text."""
 
-    def __init__(self, ins, size, op_str):
+    def __init__(self, ins, size, op_str, mnemonic=None):
         self._i, self.size, self.op_str = ins, size, op_str
+        self.mnemonic = mnemonic or ins.mnemonic
         self.bytes = ins.bytes[:size]
 
     def __getattr__(self, k):

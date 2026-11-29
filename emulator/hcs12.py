@@ -25,6 +25,10 @@ _MD = cs.Cs(cs.CS_ARCH_M680X, cs.CS_MODE_M680X_CPU12)
 _MD.detail = True
 
 
+FX_B_FIX = {0xF0: "subb", 0xF1: "cmpb", 0xF2: "sbcb", 0xF4: "andb", 0xF5: "bitb",
+            0xF6: "ldab", 0xF8: "eorb", 0xF9: "adcb", 0xFA: "orab", 0xFB: "addb"}
+
+
 class EmuError(Exception):
     pass
 
@@ -60,6 +64,13 @@ class Decoded:
                                     x.offset_addr, x.inc_dec, x.flags), o.size))
             else:
                 raise EmuError(f"operand type {t} in {self.text}")
+        # Capstone bug workaround: opcodes F0-FB (accumulator B, extended
+        # addressing) are decoded as their accumulator-A twins (F6 shows as
+        # "ldaa" instead of "ldab"). F3 (addd) and F7 (tst) are correct.
+        if self.raw[0] in FX_B_FIX:
+            self.mn = FX_B_FIX[self.raw[0]]
+            ops = [("reg", "B", 1) if o[0] == "reg" and o[1] == "A" else o for o in ops]
+            self.text = self.mn + " " + self.text.split(" ", 1)[1]
         # Capstone bug workaround: CALL [idx] (indexed-indirect) has no page
         # byte -- the page is read from memory -- but Capstone decodes one.
         if self.mn == "call" and ops and ops[0][0] == "idx" and ops[0][1][5] & IDX_INDIRECT:
@@ -170,7 +181,9 @@ class CPU:
             return val
         base, offr, off, offaddr, incdec, flags = val
         if base == "PC":
-            a = offaddr
+            # PC-relative: Capstone resolves constant offsets; accumulator
+            # offsets ([D,PC], B,PC ...) are relative to the next instruction
+            a = self.pc + self.getr(offr) if offr != "INVALID" else offaddr
         else:
             b = self.getr(base)
             if incdec and not (flags & IDX_POST):     # pre inc/dec

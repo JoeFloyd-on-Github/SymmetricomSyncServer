@@ -1,0 +1,112 @@
+runs: [0] valid(co=valid,gj=valid) end=349.7s, [1] rollover(co=valid,gj=valid) end=349.7s, [2] zero(co=zero,gj=zero) end=349.7s, [3] zero(co=valid,gj=valid) end=349.7s
+
+== HC12 variables at the last 1 s snapshot
+[0] mon=10 day=28 yr-1900=126 hh=12 mm=5 ss=48 fix=7 ant=0 vis=10 trk=8 utcok=1 leap=18 gpsstate=8 tflags=24 baddates=0 gjdir=0
+[1] mon=3 day=14 yr-1900=107 hh=12 mm=5 ss=48 fix=7 ant=0 vis=10 trk=8 utcok=1 leap=18 gpsstate=8 tflags=24 baddates=0 gjdir=0
+[2] mon=-1 day=0 yr-1900=-1900 hh=12 mm=5 ss=48 fix=7 ant=0 vis=10 trk=8 utcok=0 leap=18 gpsstate=8 tflags=0 baddates=347 gjdir=0
+[3] mon=-1 day=0 yr-1900=-1900 hh=12 mm=5 ss=48 fix=7 ant=0 vis=10 trk=8 utcok=0 leap=18 gpsstate=8 tflags=0 baddates=347 gjdir=0
+
+== polled host queries (value changes over time)
+1,5
+   [0] 2s:'U'
+   [1] 2s:'U'
+   [2] 2s:'U'
+   [3] 2s:'U'
+1,11
+   [0] 2s:'1' -> 17s:'8'
+   [1] 2s:'1' -> 17s:'8'
+   [2] 2s:'1' -> 17s:'8'
+   [3] 2s:'1' -> 17s:'8'
+1,12
+   [0] 2s:'0'
+   [1] 2s:'0'
+   [2] 2s:'0'
+   [3] 2s:'0'
+1,49
+   [0] 2s:'Error: Not a defined command for this module'
+   [1] 2s:'Error: Not a defined command for this module'
+   [2] 2s:'Error: Not a defined command for this module'
+   [3] 2s:'Error: Not a defined command for this module'
+1,87
+   [0] 2s:'0 0 0'
+   [1] 2s:'0 0 0'
+   [2] 2s:'0 0 0'
+   [3] 2s:'0 0 0'
+33,32
+   [0] 2s:'0,0'
+   [1] 2s:'0,0'
+   [2] 2s:'0,0'
+   [3] 2s:'0,0'
+33,66
+   [0] 2s:'0'
+   [1] 2s:'0'
+   [2] 2s:'0'
+   [3] 2s:'0'
+33,183
+   [0] 2s:'0'
+   [1] 2s:'0'
+   [2] 2s:'0'
+   [3] 2s:'0'
+33,184
+   [0] 2s:'0'
+   [1] 2s:'0'
+   [2] 2s:'0'
+   [3] 2s:'0'
+38,181
+   [0] 2s:'0 0 2010' -> 319s:'9827 99 9827'
+   [1] 2s:'0 0 2010' -> 319s:'0 100 9828'
+   [2] 2s:'0 0 2010' -> 319s:'9827 0 9829'
+   [3] 2s:'0 0 2010' -> 319s:'9825 97 9825'
+
+== sweep replies that differ between runs
+1,50
+   [0] '11/28/2026 12:05:00'
+   [1] '04/14/2007 12:05:00'
+   [2] '00/00/0000 12:05:00'
+   [3] '00/00/0000 12:05:00'
+1,106
+   [0] 'dtls 18 dtlsf 18'
+   [1] 'dtls 18 dtlsf 18'
+   [2] 'dtls 0 dtlsf 0'
+   [3] 'dtls 18 dtlsf 18'
+1,107
+   [0] 'yy 2016 mon 12 day 31 leap_sec 23 frac_ls 993787904 hr 0 min 0 sec 0'
+   [1] 'yy 2016 mon 12 day 31 leap_sec 23 frac_ls 993787904 hr 0 min 0 sec 0'
+   [2] 'yy 0 mon 0 day 0 leap_sec 0 frac_ls 0 hr 0 min 0 sec 0'
+   [3] 'yy 2016 mon 12 day 31 leap_sec 23 frac_ls 993787904 hr 0 min 0 sec 0'
+38,100
+   [0] 'Mode = 9827'
+   [1] 'Mode = 0'
+   [2] 'Mode = 9827'
+   [3] 'Mode = 9825'
+38,101
+   [0] 'Leap Sec Dir = 99'
+   [1] 'Leap Sec Dir = 100'
+   [2] 'Leap Sec Dir = 0'
+   [3] 'Leap Sec Dir = 97'
+38,102
+   [0] 'Leap Sec Year = 9827'
+   [1] 'Leap Sec Year = 9828'
+   [2] 'Leap Sec Year = 9829'
+   [3] 'Leap Sec Year = 9825'
+38,104
+   [0] 'Mde 9827 Dir 99 Year 9827 Test 0 0 0 Cal 0 0 Enable 0 HaveLSPend 0 Dur 0 Diff 0'
+   [1] 'Mde 0 Dir 100 Year 9828 Test 0 0 0 Cal 0 0 Enable 0 HaveLSPend 0 Dur 0 Diff 0'
+   [2] 'Mde 9827 Dir 0 Year 9829 Test 0 0 0 Cal 0 0 Enable 0 HaveLSPend 0 Dur 0 Diff 0'
+   [3] 'Mde 9825 Dir 97 Year 9825 Test 0 0 0 Cal 0 0 Enable 0 HaveLSPend 0 Dur 0 Diff 0'
+38,105
+   [0] 'Mde 9827 Dir 99 Year 9827 Enable Bit Field 83010f01, check 0'
+   [1] 'Mde 0 Dir 100 Year 9828 Enable Bit Field 83010f01, check 0'
+   [2] 'Mde 9827 Dir 0 Year 9829 Enable Bit Field 83010f01, check 0'
+   [3] 'Mde 9825 Dir 97 Year 9825 Enable Bit Field 83010f01, check 0'
+38,181
+   [0] '9827 99 9827'
+   [1] '0 100 9828'
+   [2] '9827 0 9829'
+   [3] '9825 97 9825'
+
+== GPS commands sent by the HC12 (first 25 distinct)
+[0] 0.1:@@Cf   0.1:@@Gf 000a  0.1:@@Aw 01  0.1:@@Bp 00  0.2:@@Ge 01  0.2:@@Gd 03  7.5:@@Bj 00  9.5:@@Gj 
+[1] 0.1:@@Cf   0.1:@@Gf 000a  0.1:@@Aw 01  0.1:@@Bp 00  0.2:@@Ge 01  0.2:@@Gd 03  7.5:@@Bj 00  9.5:@@Gj 
+[2] 0.1:@@Cf   0.1:@@Gf 000a  0.1:@@Aw 01  0.1:@@Bp 00  0.2:@@Ge 01  0.2:@@Gd 03  7.5:@@Bj 00  9.5:@@Gj 
+[3] 0.1:@@Cf   0.1:@@Gf 000a  0.1:@@Aw 01  0.1:@@Bp 00  0.2:@@Ge 01  0.2:@@Gd 03  7.5:@@Bj 00  9.5:@@Gj 

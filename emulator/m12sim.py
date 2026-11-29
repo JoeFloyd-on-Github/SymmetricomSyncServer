@@ -39,10 +39,15 @@ CMD_LEN.update({b"Bp": 1, b"Cf": 0, b"Cj": 0, b"Gj": 0, b"Bj": 1, b"Ha": 1, b"Hn
 
 
 class M12Sim:
-    def __init__(self, sysm, utc_start, date_mode="valid", sats=8, log=None):
+    def __init__(self, sysm, utc_start, date_mode="valid", sats=8, log=None,
+                 co_mode=None, gj_mode=None):
         self.s = sysm
         self.t0 = utc_start                # UTC at simulated t=0
         self.mode = date_mode
+        # UTC/leap data sources can be set independently of the date:
+        # "valid" (broadcast values) or "zero" (all zero); default follows date_mode
+        self.co_mode = co_mode or ("zero" if date_mode == "zero" else "valid")
+        self.gj_mode = gj_mode or ("zero" if date_mode == "zero" else "valid")
         self.sats = sats
         self.buf = bytearray()
         self.ha_rate = 1                   # M12 timing receivers power up with @@Ha at 1 Hz (assumed)
@@ -147,23 +152,29 @@ class M12Sim:
             o = 53 + 6 * ch
             if ch < self.sats:
                 p[o:o + 6] = bytes([ch + 1, 8, 45, 0, 0x00, 0xA2])
-        p[125] = 0xE0 if self.sats >= 4 else 0x20             # 3D fix (bits 7:5)
+        # receiver status bits 15:13: 111 3D fix, 100 position hold (@@Gd 1)
+        if self.sats < 4:
+            p[125] = 0x60                                     # acquiring
+        elif self.state[b"Gd"][:1] == b"\x01":
+            p[125] = 0x80                                     # position hold
+        else:
+            p[125] = 0xE0                                     # 3D fix / survey
         p[126] = 0x00                                         # antenna OK
         p[137] = (LEAP << 2) | (1 if self.mode != "zero" else 0)
         return bytes(p)
 
     def co_params(self):
         p = bytearray(22)
-        if self.mode == "zero":
+        if self.co_mode == "zero":
             return bytes(p)
         # dtls, tot, WNt, WN_LSF, DN, dtlsf (8-bit weeks)
-        t = self.utc_now()
+        t = self.reported_date(self.utc_now())
         wnt = ((t - GPS_EPOCH).days // 7) & 0xFF
         p[16:22] = struct.pack(">bBBBBb", LEAP, 0x90, wnt, 137, 7, LEAP)
         return bytes(p)
 
     def gj_params(self):
-        if self.mode == "zero":
+        if self.gj_mode == "zero":
             return bytes(14)
         # present offset, future offset, date of the (last) event, time
         return struct.pack(">bbHBBBBBB", LEAP, LEAP, 2016, 12, 31, 23, 59, 60, 0) + bytes(4)

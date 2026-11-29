@@ -339,8 +339,14 @@ class System:
         self.atd = {}                       # channel -> 10-bit value
         self.flash_writes = []
         self.irq_line = False
+        self.fpga = None                    # set by attach_fpga()
+        self.watch = {}                     # RAM write watchpoints: addr -> fn(addr, value)
         self.events = []                    # [next_cycle, period_cycles, fn, name]
         self.next_event = None
+
+    def attach_fpga(self, fpga):
+        self.fpga = fpga
+        self.spi0.device = fpga.xfer
 
     # ---- external signals ------------------------------------------------
     def every(self, seconds, fn, name, phase=0.0):
@@ -432,6 +438,8 @@ class System:
             return
         if self.in_ram(a):
             self.ram[a & 0x3FFF] = v
+            if a in self.watch:
+                self.watch[a](a, v)
             return
         if self.in_ee(a):
             self.ee_ctl.array_write(a & 0xFFF, v)
@@ -466,6 +474,15 @@ class System:
         if 0xD8 <= a < 0xE0: self.spi0.write(a - 0xD8, v); return
         if a in (0x100, 0x105, 0x106): self.fl_ctl.write(a - 0x100, v); return
         if a in (0x110, 0x115, 0x116): self.ee_ctl.write(a - 0x110, v); return
+        if a == 0x250 and self.fpga:
+            self.regs[a] = v
+            self.fpga.ptm(v)
+            return
+        if a == 0x258 and self.fpga:
+            old = self.regs[a]
+            self.regs[a] = v
+            self.fpga.ptp(old, v)
+            return
         if a == 0x10: self.initrm = v
         if a == 0x12: self.initee = v
         if a == 0x30:

@@ -20,6 +20,10 @@ Labels: **confirmed** (seen in the image or in an emulator run),
 | Receiver simulator | `emulator/m12sim.py` | Answers the HC12's Motorola commands; outputs `@@Ha` at 1 Hz; date modes `valid`, `rollover`, `zero` |
 | Scenario runner | `emulator/scenario.py` | HC12 + simulated receiver + 1 kHz / 1PPS stimulus; prints the GPS dialogue and the HC12's decoded date each second |
 | Ghidra export | `ghidra/scripts/ExportDecompiled.java` | Headless: decompiles every function of a program to C plus a symbol/string list |
+| FPGA model | `emulator/fpga.py` | SPI framing, dual-port RAM, host mailbox at 0x400, ch2 doorbell, port P bit 7 reply strobe |
+| Host simulator | `emulator/host.py` | Builds and parses SBus packets (`module,cmd[,args]`) |
+| Experiments | `emulator/experiment.py`, `emulator/compare.py` | Long runs with host polling and a command sweep; side-by-side diff |
+| Ghidra cross-check | `ghidra/scripts/CompareDisasm.java` | Pseudo-disassembles every address the static walk reached, to compare with Capstone |
 
 How to run (from the repo root):
 
@@ -77,12 +81,15 @@ regenerable and gitignored (`ghidra/projects/`, `ghidra/export/`).
     queued GPS byte every 2 ms**;
   - ch1 ISR (0x40FB) captures TC1 with the overflow count, i.e. it
     timestamps an edge (hypothesis: the receiver's 1PPS);
-  - ch2, ch4 and ch5 handlers are not yet analysed (ch4/ch5 trigger on both
-    edges).
+  - ch2 is the FPGA host-mailbox doorbell (session 2). The ch4 and ch5
+    handlers are not yet analysed (both trigger on both edges).
 - **Serial ports** (confirmed):
   - **SCI0, 9600 baud: GPS receiver** (Motorola binary);
-  - **SCI1, 38400 baud: text** (prints `Timing Module Startup\n` at boot)
-    and the bootloader link.
+  - **SCI1, 38400 baud: debug console** (prints `Timing Module Startup\n`
+    at boot) and the bootloader link.
+  - **Update (session 2):** Linux talks to the HC12 through an FPGA
+    mailbox over SPI0, with timer ch2 as the doorbell, not through SCI1.
+    See `analysis/hc12-bad-date-trace.md` §4.
 - **SPI0** is busy from boot: hundreds of transfers a second, with
   command-like bytes (`80 07 …`, `10 07 …`, `1f …`). *Hypothesis:* this is
   the FPGA register interface (the HC12 steering the oscillator DAC and
@@ -98,7 +105,7 @@ regenerable and gitignored (`ghidra/projects/`, `ghidra/export/`).
 ## The receiver driver (confirmed by emulation)
 The emulated HC12 sends this power-up sequence on SCI0:
 
-`@@Cf` → `@@Gf 000a` → `@@Aw 01` → `@@Bp 00` → `@@Ge ff` → `@@Gd 03` → (later) `@@Bp`, `@@Bj`, `@@Gj`, and `@@Aw` polls
+`@@Cf` → `@@Gf 000a` → `@@Aw 01` → `@@Bp 00` → `@@Ge 01` → `@@Gd 03` → (later) `@@Bp`, `@@Bj`, `@@Gj`, and `@@Aw` polls
 
 That is the same `Cf Gf Aw Bp Ge Gd` order Verbeure captured on an S200,
 so the S350 firmware matches.
@@ -165,6 +172,10 @@ from (H-L1/H-L4 in `analysis/root-cause-hypotheses.md`).
 - The receiver simulator's `@@Co`, `@@Gj` and `@@Hn` layouts are best
   guesses until the HC12 handlers for them are decoded. `@@Ha` follows the
   firmware's own parser.
+- **Second Capstone bug (session 2):** opcodes F0–FB (accumulator B,
+  extended addressing) decode as the accumulator-A instruction. Both the
+  emulator and the disassembler patch this. All reachable instructions now
+  match Ghidra's SLEIGH decode.
 - **Capstone bug found:** it decodes CPU12 `CALL [idx]` (indexed-indirect)
   with a page byte that doesn't exist (5 bytes instead of 4). Both the
   emulator and `tools/hc12dis.py` correct this. Before the fix, the

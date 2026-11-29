@@ -1,0 +1,122 @@
+{
+ "4": [
+  "setHC12ModuleEnable"
+ ],
+ "7": [
+  "setHC12ModuleCableDelay"
+ ],
+ "37": [
+  "setHC12ModuleUnlockDriftWindow"
+ ],
+ "16": [
+  "setHC12ModuleRecvStaticDynMode"
+ ],
+ "18": [
+  "commandHC12ModuleRecvReset"
+ ],
+ "22": [
+  "setHC12ModuleOscillatorDAC"
+ ],
+ "24": [
+  "setHC12ModuleOscillatorType"
+ ],
+ "29": [
+  "setHC12ModuleIrigInputType"
+ ],
+ "70": [
+  "setHC12ModuleIrigOutputType"
+ ],
+ "71": [
+  "setHC12ModuleIrigOutputTimeType"
+ ],
+ "33": [
+  "setHC12ModuleLeapSecInfo"
+ ],
+ "42": [
+  "setHC12ModuleClkMangForcedSrc"
+ ],
+ "81": [
+  "setHC12ModuleCurrentPosition"
+ ],
+ "55": [
+  "setHC12ModuleLocalTimeZoneOffsetInMinutes"
+ ],
+ "56": [
+  "setHC12ModuleDST_StartDate"
+ ],
+ "57": [
+  "setHC12ModuleDST_EndDate"
+ ],
+ "58": [
+  "setHC12ModuleDST_Hour"
+ ],
+ "59": [
+  "setHC12ModuleDST_TimeType"
+ ],
+ "98": [
+  "setHC12ModuleTestWriteByte"
+ ],
+ "86": [
+  "setHC12ModuleGpsTraim"
+ ],
+ "62": [
+  "setHC12ModuleClkEpochTime"
+ ],
+ "63": [
+  "setHC12ModuleDateTime"
+ ],
+ "53": [
+  "setHC12ModuleClkYear"
+ ],
+ "67": [
+  "setHC12ModuleGPS_OverrideMode"
+ ],
+ "45": [
+  "setHC12ModuleEnableSelByList"
+ ],
+ "47": [
+  "setHC12ModuleSrcSelectList"
+ ],
+ "14": [
+  "setHC12ModuleX86Bias"
+ ],
+ "89": [
+  "setHC12ModuleE1T1_FreqSelect"
+ ],
+ "90": [
+  "setHC12ModuleE1T1_ResetHW"
+ ],
+ "91": [
+  "setHC12ModuleE1T1_ClearRam"
+ ],
+ "93": [
+  "setHC12ModuleIrigAMDC_Mode"
+ ],
+ "110": [
+  "setHC12ModuleSystem_AlarmRelay"
+ ],
+ "112": [
+  "setHC12ModuleSystem_AlarmRelayOverride"
+ ],
+ "135": [
+  "setHC12ModuleSaasm_AntiSpoofZeroize"
+ ],
+ "136": [
+  "setHC12ModuleSaasm_EmergencyZeroize"
+ ],
+ "140": [
+  "setHC12ModuleSaasm_AntiSpoofSelect"
+ ],
+ "150": [
+  "setHC12ModuleSimSaasm_Enable"
+ ],
+ "152": [
+  "setHC12ModuleSimSaasm_Key_With_Duration"
+ ],
+ "180": [
+  "setHC12ModuleSystem_LeapSec_Params"
+ ],
+ "182": [
+  "clearHC12ModuleLeapSecondHistory"
+ ]
+}
