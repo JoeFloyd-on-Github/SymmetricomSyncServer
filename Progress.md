@@ -379,6 +379,13 @@ still unexplained (H-L1/H-L4).
             - Chain: 1PPS → FPGA event → lock → reference. It breaks at
               the FPGA event.
             - Remaining question: why. Scope M12 pin 4 / FPGA input.
+          - **ntpq on the S350:**
+            - the only peer is the FPGA refclock (`127.127.45.0`); the
+              configured Caltech server isn't in the peer list;
+            - stratum 1, frequency −79.7 ppm.
+            - So it is a closed loop: ntpd ← FPGA clock ← HC12 steering
+              from the NTP bias. Nothing external disciplines it, and GPS
+              gives the time of day only.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

@@ -272,6 +272,30 @@ listing):
   - So the S350's time of day is right to within a few ms. This
     snapshot can't show whether its phase is GPS-disciplined or
     free-running; that would need a long series or a 1PPS comparison.
+- **`ntpq` on the S350** (2026-11-29 15:26 EST, owner-run, read-only;
+  raw `on-device/raw/2026-11-29T2026Z-ntpq-owner-paste.txt`):
+  - **Peers (confirmed):** `ntpq -p` lists **one** peer,
+    `127.127.45.0 .GPS.`, st 0, reach 377, offset 0.002 ms, jitter
+    0.001 ms.
+  - **Caltech server missing (confirmed):** the configured
+    `server montpelier.ilan.caltech.edu burst minpoll 4 maxpoll 4` is
+    **not in the peer list at all**. *Hypothesis:* ntpd 4.2.4 drops a
+    server whose name doesn't resolve at startup, and this ntpd has run
+    since the 2026-07-12 boot.
+  - **ntpd state:** stratum 1, refid GPS, peer 18264, frequency −79.701
+    ppm (the Linux PC clock's correction to follow the FPGA), rootdisp
+    0.340 ms.
+  - **Conclusion (confirmed structurally):**
+    - ntpd's only reference is the FPGA timing engine.
+    - The HC12 steers the FPGA oscillator from the Linux-vs-FPGA bias
+      (`Src 4`), which ntpd in turn drives to zero against that same
+      FPGA clock.
+    - **No external reference disciplines frequency or 1PPS phase.**
+    - GPS contributes the time of day only (`@@Ha`).
+    - The S350 advertises stratum 1 throughout.
+  - The refclock query `ntpq -c "cv 127.127.45.0"` failed ("Illegal
+    integer value"). This ntpq needs the association ID:
+    `ntpq -c "cv 18264"`.
 - **Read-only checks to confirm the loop:**
   - on the S350: `ntpq -p`, `ntpq -c rv`,
     `ntpq -c "cv 127.127.45.0"` (the refclock flags and timecode);
