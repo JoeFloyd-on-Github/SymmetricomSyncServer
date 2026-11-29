@@ -1,0 +1,24 @@
+# emulator/tests/gps_query_sweep.py, 2026-11-29: every non-setter GPS-module (1,N) host query, N = 0..199
+# receiver @@Ha channel SVIDs set to 41,43,47,53,59,61,67,71 with the simulator's default channel status (0x00A2, no bit 11)
+# Only commands the HC12 defines are listed below (all others reply 'Error: Not a defined command for this module').
+commands asked: 160 answered: 160
+replies containing a test SVID: {}
+0 'GPS'
+3 'Disabled'
+5 'U'
+6 '0'
+11 '8'
+12 '0'
+13 '0.000000e+00'
+15 '0'
+17 '0'
+19 'Short'
+50 '11/29/2026 12:00:11'
+80 '1 37 24 0 0 -1 122 6 0 0 30'
+85 'ON'
+87 '0 0 0'
+99 '1 37 24 0 0 -1 122 6 0 0 30'
+104 'Leap Offset 0 TodaysLeapSecChange 0 TimeToLeapSecondEvent 0 SchedLeapSecEvent 0'
+105 'GPS rst: 0 Age:pkt cnt 3:0 Mode 4, AcqModeState 1 Test 0 0 Max 3'
+106 'dtls 18 dtlsf 18'
+107 'yy 2016 mon 12 day 31 leap_sec 23 frac_ls 993787904 hr 0 min 0 sec 0'

@@ -1,7 +1,13 @@
 # Plan: read-only check whether the installed GT-8736 reports GLONASS satellites
 
-**Status:** planned, not run. It needs the owner to log in (telnet, then
-the bash shell). Claude doesn't type passwords.
+**Status:** **run 2026-11-29; inconclusive.** Results in
+`on-device/triage/2026-11-29-glonass-check-findings.md`. The receiver
+reports no "used for time solution" channels, so the list is empty.
+
+**Correction found while running:** `X86HC12Comm` opens its menu only
+when started as **`/home/X86HC12Comm -d`**. Without `-d` it ignores stdin
+and only reads the timecode module's test string (`8,99`). The commands
+below are corrected.
 
 ## Why
 Furuno's GT-87 eSIP spec (`docs/datasheets/furuno-gt87-esip-protocol.md`)
@@ -49,13 +55,13 @@ for GLONASS satellites in what the receiver reports.
 3. One sample: getters only, piped input. `head` caps the output in case
    the tool loops at end of input.
    ```sh
-   date; printf '9\n1\n36\n35\n1\n0\n' | /home/X86HC12Comm 2>&1 | grep -v '^ *[0-9]*\. ' | head -n 60
+   date; printf '9\n1\n36\n35\n1\n0\n' | /home/X86HC12Comm -d 2>&1 | grep -v '^ *[0-9]*\. ' | head -n 60
    ```
    (The `grep -v` drops the repeated menu lines.)
 4. Repeat every 5 minutes for 30 minutes (6 samples), because the set of
    satellites changes:
    ```sh
-   for i in 1 2 3 4 5 6; do date; printf '9\n1\n36\n0\n' | /home/X86HC12Comm 2>&1 | grep -v '^ *[0-9]*\. ' | head -n 40; sleep 300; done
+   for i in 1 2 3 4 5 6; do date; printf '9\n1\n36\n0\n' | /home/X86HC12Comm -d 2>&1 | grep -v '^ *[0-9]*\. ' | head -n 40; sleep 300; done
    ```
 5. Optional, no device access: screenshot the web UI's GPS status page
    if it lists satellites, as a second view.

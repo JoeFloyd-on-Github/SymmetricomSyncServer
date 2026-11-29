@@ -331,6 +331,18 @@ still unexplained (H-L1/H-L4).
           Linux unchanged (`emulator/tests/satlist_probe.py`).
         - `X86HC12Comm`'s menu labels for 35 and 36 are swapped relative
           to its code.
+      - **Ran 2026-11-29; inconclusive**
+        (`on-device/triage/2026-11-29-glonass-check-findings.md`):
+        - `1,17` satellite list `0` and `1,12` count `0` while `1,11` = 8
+          (timing valid). The owner sees the same in the UI.
+        - The HC12 lists only channels with `@@Ha` status bit 11 set, and
+          the GT-8736 apparently never sets it.
+        - No other host query exposes satellite IDs (emulator sweep of
+          160 queries).
+        - `X86HC12Comm` needs `-d` for its menu; without it, it only reads
+          `8,99`.
+        - **Next ways to answer:** a passive tap on the receiver TX (M12
+          pin 1), Furuno, or a bench test.
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder

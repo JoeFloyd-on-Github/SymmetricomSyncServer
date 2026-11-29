@@ -1,0 +1,9 @@
+Script started on 2026-11-29 05:29:22-05:00 [COMMAND="telnet 192.168.1.35" TERM="xterm-256color" TTY="/dev/pts/5" COLUMNS="120" LINES="30"]
+Trying 192.168.1.35...
+Connected to 192.168.1.35.
+Escape character is '^]'.
+SyncServer login: roo   admin	
+Login timed out after 60 seconds.
+Connection closed by foreign host.
+
+Script done on 2026-11-29 05:30:22-05:00 [COMMAND_EXIT_CODE="0"]
