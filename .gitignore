@@ -8,3 +8,4 @@ ghidra/projects/
 ghidra/export/*.bin
 ghidra/export/trace.txt
 firmware/patched/
+docs/references/*.pdf

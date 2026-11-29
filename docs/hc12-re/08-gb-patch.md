@@ -90,8 +90,17 @@ every 8 s, forever.
   - Motorola's own VP Oncore reference says its time and date set
     commands are **ignored while at least one satellite is tracked**
     (`docs/datasheets/oncore-vp-command-reference.md`).
-  - So for a receiver that follows Motorola's behaviour, the risk is
-    small. Furuno's emulation is not documented. If it took the hint as its clock even briefly, the HC12 would
+  - The M12+ User's Guide says the same for `@@Gb` itself: it is an
+    initial estimate and is **ignored while at least one satellite is
+    tracked** (p. 140, `docs/datasheets/m12plus-users-guide-gb-cf.md`).
+  - Furuno's GT-87 protocol says time setting is ignored once the time
+    is decided from the satellites, but the rollover *era* is still
+    accepted. It also asks for the set date to be within ±1 year of the
+    true date (`docs/datasheets/furuno-gt87-pfec-protocol.md`).
+  - So for a receiver that follows these documents, a repeated hint
+    can't move a locked receiver's time. But a hint more than about a
+    year off could still change the era. Furuno's M12-mode behaviour isn't
+    documented either way. If it took the hint as its clock even briefly, the HC12 would
   accept a wrong date between hints. Suite case D1 shows this with a
   worst-case receiver model.
 
@@ -132,6 +141,15 @@ year − 1900; it is written by `gps_ha_handler` before its range check
   patch is still 49 bytes in total.
 - **Registers:** X is free, because the append path already overwrote
   it. D (the length) and the stack are untouched on the skip path.
+- **Hint age (open issue):** Furuno's GT-87 protocol asks for a set
+  date within ±1 year of the true date. The rollover notice shows a
+  ±512-week window.
+  - A fixed 2026-11-29 hint is within Furuno's stated limit only until
+    about 2027-11-29.
+  - It probably works beyond that, but that isn't guaranteed.
+  - A **rolling hint** would remove the issue: for example, the HC12's
+    last accepted GPS date saved in its EEPROM and used as the next
+    hint. That isn't implemented.
 - **Assumption:** the hint date is not later than the real date. Build
   with the build date or earlier. Replay R2 (chapter 13) shows what
   happens otherwise: the hint is sent every 8 s, which is the `always`

@@ -60,7 +60,8 @@ not in Linux. Details: `on-device/triage/2026-11-28-triage2-findings.md`.
 | `on-device/triage/` | Per-area findings from the shell (hardware, OS, services, GPS) |
 | `web-inspection/` | Web UI notes, saved pages, screenshots |
 | `docs/manufacturer/` | Symmetricom/Microsemi manuals, release notes, bulletins |
-| `docs/datasheets/` | M12/M12M receiver docs, Oncore binary protocol references |
+| `docs/datasheets/` | M12/M12M receiver docs, Oncore binary protocol references (summaries in our own words) |
+| `docs/references/` | Local copies of the reference PDFs (**gitignored**: copyrighted, Furuno forbids redistribution); `README.md` manifest with sources and MD5s is committed |
 | `community/eevblog/` | EEVBlog thread notes (summaries + links, no bulk copying) |
 | `community/other/` | Other forums, blogs, time-nuts list |
 | `analysis/` | Root-cause analysis, hypotheses, timelines |

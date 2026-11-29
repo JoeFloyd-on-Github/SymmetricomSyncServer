@@ -55,10 +55,11 @@
    must keep the hint at least as an era reference, even while tracking.
    Whether it also touches the clock is still unknown. The conditional
    patch avoids the question either way.
-2. **`@@Cf` doesn't clear the clock on a Motorola receiver.** If the
-   GT-8036 behaves the same, the simulator option `cf_clears_hint=True`
-   (test B2/B5) is also pessimistic. Furuno's hint storage is unknown, so
-   both settings stay in the test suite.
+2. **On the VP, `@@Cf` keeps the clock.** The later M12+ guide says the
+   M12's `@@Cf` *clears* time and date
+   (`m12plus-users-guide-gb-cf.md`). So for the M12-compatible receivers
+   in this S350, the simulator option `cf_clears_hint=True` (tests B2/B5)
+   is the realistic case.
 3. **The hint's time of day mainly matters before the first satellite
    is tracked** (TTFF). A hint of 00:00:00 on the right date gives a
    wrong time of day by up to 24 h for that first search. On a Motorola

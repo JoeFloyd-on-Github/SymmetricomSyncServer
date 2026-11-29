@@ -34,7 +34,11 @@ the linked files. Last updated 2026-11-29.
 | 27 | NTP Pool "NTP-disciplined Rubidium?" (GT-8736 supply, S350) | Community | Read | same |
 | 28 | Furuno GT-8036/GT-8037 product page, https://www.furuno.com/en/products/gnss-timing/gt-8036-gt-8037/index.html | Manufacturer | Read 2026-11-29 (owner's link) | No summary file. **Discontinued**; Motorola M12M-compatible "Binary" protocol, same footprint as the M12M; 12 ch L1 C/A; backup supply 2.1–3.6 V (1 mA). No documents linked, and nothing about `@@Gb`, rollover or what the backup supply retains. The GNSS download list (JavaScript) has no GT-8036 entry. |
 | 30 | Synergy Systems, *VP Oncore Command Reference* (2001-10-02, from Motorola TRM0001 v7.0), https://www.febo.com/pages/hardware/VPCommands.pdf | Vendor (distributor) | Read 2026-11-29 (owner's link) | `docs/datasheets/oncore-vp-command-reference.md`: time and date set commands are ignored while a satellite is tracked; `@@Cf` keeps the clock |
-| 29 | Furuno GT-87 family downloads (GT-8736's family): Hardware Spec SE16-410-013-01, Protocol Spec PFEC SE16-600-004-04, Protocol Spec eSIP SE17-600-002-04, plus #18 | Manufacturer | **Not read**: the PDFs are served behind Furuno's manual-download terms-of-use page | https://www.furuno.com/en/products/gnss-timing/gt-87/index.html?tab=manual#download. These cover Furuno's own protocols (PFEC, eSIP), not the M12 mode. The PFEC spec should describe the native date-setting command that #18 calls "TIME". |
+| 29 | Furuno GT-87 family downloads (GT-8736's family): Hardware Spec SE16-410-013-01, Protocol Spec PFEC SE16-600-004-04, Protocol Spec eSIP SE17-600-002-04, plus #18 | Manufacturer | **PFEC spec read** 2026-11-29 (the owner accepted Furuno's download terms; summary `docs/datasheets/furuno-gt87-pfec-protocol.md`); hardware spec and eSIP not read | https://www.furuno.com/en/products/gnss-timing/gt-87/index.html?tab=manual#download. These cover Furuno's own protocols (PFEC, eSIP), not the M12 mode. The PFEC spec should describe the native date-setting command that #18 calls "TIME". |
+| 31 | Motorola M12+ GPS Receiver User's Guide rev 6.X (09FEB05) | Manufacturer | Read 2026-11-29 (`@@Gb`, `@@Cf`) | `docs/datasheets/m12plus-users-guide-gb-cf.md` |
+
+Local copies of the PDFs: `docs/references/` (not in git; manifest in
+`docs/references/README.md`).
 
 Note: one fetched 404 page contained text addressed to AI assistants. It was
 ignored as page content, not followed.

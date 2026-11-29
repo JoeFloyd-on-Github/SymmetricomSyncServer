@@ -293,6 +293,22 @@ still unexplained (H-L1/H-L4).
 
     That is Motorola's design, not Furuno's emulation. The conditional
     patch is the default either way.
+  - **Update 2:**
+    - The **M12+ User's Guide** says `@@Gb` is an initial estimate,
+      ignored while at least one satellite is tracked (p. 140).
+    - Its `@@Cf` clears almanac, ephemeris, time and date (p. 124).
+    - **Furuno's GT-87 PFEC spec** (SE16-600-004-04) says:
+      - date setting is ignored once satellite time is decided, except
+        the rollover era;
+      - the set date should be within **±1 year** of the true date;
+      - with backup power the receiver keeps the correct date to 2099
+        across power cycles.
+    - **Consequence:** a fixed hint is within Furuno's stated limit for
+      only about a year after it is built. A rolling hint (last good
+      date kept in HC12 EEPROM) is the robust design. Also: does the
+      S350 feed the receiver's backup pin?
+    - The PDFs are kept locally in `docs/references/` (gitignored; the
+      manifest is committed).
 
 ### 2026-11-29: Session 1 (continued), conditional `@@Gb` patch and a Ghidra bug
 - **Repo renamed** by the owner to `SymmetricomSyncServer` (local folder
